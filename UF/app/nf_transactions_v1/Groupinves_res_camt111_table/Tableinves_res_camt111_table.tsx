@@ -1467,9 +1467,51 @@ const Tableinves_res_camt111_table = ({ headerButtonsRenders=()=>{return<></>},h
       tableName={tableName}
     />
   }, [allData, setRefetch, encryptionFlagCompData, inves_res_camt111_table0f401Props?.selectedIds]);
-////////////////////////
+  const progressBarIndicator = (keyValue:any=[], comingValue:any) => {
+    const bands = (keyValue||[]).filter((band:any)=>band && band?.endValue!==undefined && band?.endValue!==null && band?.endValue!=='')
+    if(bands.length===0) return comingValue
+
+    const numericValue = typeof comingValue === 'number'
+      ? comingValue
+      : parseFloat(String(comingValue ?? '').replace(/[^0-9.-]/g, ''))
+    if(numericValue===null || numericValue===undefined || isNaN(numericValue)) return comingValue
+
+    const sortedBands = [...bands].sort((a:any,b:any)=>(Number(a?.endValue)||0)-(Number(b?.endValue)||0))
+    const maxValue = Number(sortedBands[sortedBands.length-1]?.endValue)||0
+    const activeBand = sortedBands.find((band:any)=> numericValue <= (Number(band?.endValue)||0)) || sortedBands[sortedBands.length-1]
+
+    const percentage = maxValue>0 ? Math.min(100, Math.max(0,(numericValue/maxValue)*100)) : 0
+
+    // 0% => red, 50% => yellow, 100% => green (continuous hue sweep 0 -> 120)
+    const hue = (percentage/100)*120
+    const barColor = 'hsl('+hue+', 72%, 48%)'
+    const trackColor = 'hsla('+hue+', 72%, 48%, 0.16)'
+
+    const unitLabel = activeBand?.description || ''
+
+    return (
+      <Tooltip title={[String(comingValue ?? ''), unitLabel].filter(Boolean).join(' ')} placement="top-start">
+        <div className="flex flex-col justify-center gap-1 w-full min-w-[6.25rem] max-w-[11rem] py-1">
+          <div className="h-1.5 w-full rounded-full overflow-hidden" style={{ backgroundColor: trackColor }}>
+            <div
+              className="h-full rounded-full transition-all duration-300"
+              style={{ width: percentage+'%', backgroundColor: barColor }}
+            />
+          </div>
+          <span className="flex items-center gap-1 text-xs font-semibold leading-none whitespace-nowrap">
+            {activeBand?.icon ? <Icon data={activeBand?.icon} size={14} fillContainer={false}/> : null}
+            {comingValue}
+            {unitLabel ? <span className="font-normal opacity-70">{unitLabel}</span> : null}
+          </span>
+        </div>
+      </Tooltip>
+    )
+  };
 const colurIndicator = (keyValue:any=[], comingValue:any,ColourIndicatorType:any) => {
     let customeUI: JSX.Element | null = null;
+    if(ColourIndicatorType == "progressBar"){
+      return progressBarIndicator(keyValue, comingValue)
+    }
     for (let i = 0; i < keyValue.length; i++) {
       if (keyValue[i]?.key == comingValue) {
         if(ColourIndicatorType == "rectangle"){
@@ -1618,6 +1660,15 @@ const colurIndicator = (keyValue:any=[], comingValue:any,ColourIndicatorType:any
       filterPropsData = effectiveFilterProps;
     } else {
         effectiveFilterProps = filterPropsData;
+    }
+    if(inves_res_camt111_table0f401Props?.itsrefreshElementtriggered==true)
+    {
+
+      effectiveFilterProps = []
+      setinves_res_camt111_table0f401Props((pre:any)=>({
+        ...pre,
+        itsrefreshElementtriggered:false,
+      }));
     }
     fetchData(paginationData.page , paginationData.pageSize,{},DFkeyAndRule,DFkeyAndRule?.isRulePresent,true,effectiveFilterProps,effectiveFilterProps?true:false);
     setLoading(false)

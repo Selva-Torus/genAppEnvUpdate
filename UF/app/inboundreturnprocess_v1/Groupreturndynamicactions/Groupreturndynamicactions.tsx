@@ -40,6 +40,8 @@ const Groupreturndynamicactions = ({lockedData={},setLockedData,primaryTableData
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -114,9 +116,13 @@ const Groupreturndynamicactions = ({lockedData={},setLockedData,primaryTableData
   const {returndynamicactions87eb7, setreturndynamicactions87eb7}= useContext(TotalContext) as TotalContextProps;
   const {returndynamicactions87eb7Props, setreturndynamicactions87eb7Props}= useContext(TotalContext) as TotalContextProps;
   const {return_close1890d, setreturn_close1890d}= useContext(TotalContext) as TotalContextProps;
+  const {return_close1890dProps, setreturn_close1890dProps}= useContext(TotalContext) as TotalContextProps;
   const {return_reject6b8cc, setreturn_reject6b8cc}= useContext(TotalContext) as TotalContextProps;
+  const {return_reject6b8ccProps, setreturn_reject6b8ccProps}= useContext(TotalContext) as TotalContextProps;
   const {return_approveaa4d9, setreturn_approveaa4d9}= useContext(TotalContext) as TotalContextProps;
+  const {return_approveaa4d9Props, setreturn_approveaa4d9Props}= useContext(TotalContext) as TotalContextProps;
   const {return_save03b4e, setreturn_save03b4e}= useContext(TotalContext) as TotalContextProps;
+  const {return_save03b4eProps, setreturn_save03b4eProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -214,16 +220,51 @@ const Groupreturndynamicactions = ({lockedData={},setLockedData,primaryTableData
         codeStates['setreturndynamicactions87eb7'] = setreturndynamicactions87eb7Props,
         codeStates['return_close'] = return_close1890d,
         codeStates['setreturn_close'] = setreturn_close1890d,
+        codeStates['return_close1890d'] = return_close1890dProps,
+        codeStates['setreturn_close1890d'] = setreturn_close1890dProps,
         codeStates['return_reject'] = return_reject6b8cc,
         codeStates['setreturn_reject'] = setreturn_reject6b8cc,
+        codeStates['return_reject6b8cc'] = return_reject6b8ccProps,
+        codeStates['setreturn_reject6b8cc'] = setreturn_reject6b8ccProps,
         codeStates['return_approve'] = return_approveaa4d9,
         codeStates['setreturn_approve'] = setreturn_approveaa4d9,
+        codeStates['return_approveaa4d9'] = return_approveaa4d9Props,
+        codeStates['setreturn_approveaa4d9'] = setreturn_approveaa4d9Props,
         codeStates['return_save'] = return_save03b4e,
         codeStates['setreturn_save'] = setreturn_save03b4e,
+        codeStates['return_save03b4e'] = return_save03b4eProps,
+        codeStates['setreturn_save03b4e'] = setreturn_save03b4eProps,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(returndynamicactions87eb7Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setreturndynamicactions87eb7Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setreturn_close1890d((pre:any)=>({...pre,isDisabled:null}));
+       setreturn_reject6b8cc((pre:any)=>({...pre,isDisabled:null}));
+       setreturn_approveaa4d9((pre:any)=>({...pre,isDisabled:null}));
+       setreturn_save03b4e((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = returndynamicactions87eb7Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = returndynamicactions87eb7Props?.isDisabled === true;
+      setreturn_close1890d((pre:any)=>({...pre,isDisabled:disabled}));
+      setreturn_reject6b8cc((pre:any)=>({...pre,isDisabled:disabled}));
+      setreturn_approveaa4d9((pre:any)=>({...pre,isDisabled:disabled}));
+      setreturn_save03b4e((pre:any)=>({...pre,isDisabled:disabled}));
+},[returndynamicactions87eb7Props?.isDisabled, returndynamicactions87eb7Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -271,12 +312,20 @@ const Groupreturndynamicactions = ({lockedData={},setLockedData,primaryTableData
         codeStates['setreturndynamicactions87eb7'] = setreturndynamicactions87eb7Props,
         codeStates['return_close'] = return_close1890d,
         codeStates['setreturn_close'] = setreturn_close1890d,
+        codeStates['return_close1890d'] = return_close1890dProps,
+        codeStates['setreturn_close1890d'] = setreturn_close1890dProps,
         codeStates['return_reject'] = return_reject6b8cc,
         codeStates['setreturn_reject'] = setreturn_reject6b8cc,
+        codeStates['return_reject6b8cc'] = return_reject6b8ccProps,
+        codeStates['setreturn_reject6b8cc'] = setreturn_reject6b8ccProps,
         codeStates['return_approve'] = return_approveaa4d9,
         codeStates['setreturn_approve'] = setreturn_approveaa4d9,
+        codeStates['return_approveaa4d9'] = return_approveaa4d9Props,
+        codeStates['setreturn_approveaa4d9'] = setreturn_approveaa4d9Props,
         codeStates['return_save'] = return_save03b4e,
         codeStates['setreturn_save'] = setreturn_save03b4e,
+        codeStates['return_save03b4e'] = return_save03b4eProps,
+        codeStates['setreturn_save03b4e'] = setreturn_save03b4eProps,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

@@ -93,7 +93,6 @@ import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { getRedisConnectionOptions } from './redis.config';
 import { FusionAuthModule } from './Torus/v1/fusionauth/fusionauth.module';
 
-
 @Module({
   imports: [
     BullModule.forRoot({

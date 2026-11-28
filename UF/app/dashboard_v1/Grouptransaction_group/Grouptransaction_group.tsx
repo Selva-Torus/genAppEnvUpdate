@@ -39,6 +39,8 @@ const Grouptransaction_group = ({lockedData={},setLockedData,primaryTableData={}
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -137,8 +139,11 @@ const Grouptransaction_group = ({lockedData={},setLockedData,primaryTableData={}
   const {transaction_group6c6f2, settransaction_group6c6f2}= useContext(TotalContext) as TotalContextProps;
   const {transaction_group6c6f2Props, settransaction_group6c6f2Props}= useContext(TotalContext) as TotalContextProps;
   const {product_icon07465, setproduct_icon07465}= useContext(TotalContext) as TotalContextProps;
+  const {product_icon07465Props, setproduct_icon07465Props}= useContext(TotalContext) as TotalContextProps;
   const {transactions_labelf64b1, settransactions_labelf64b1}= useContext(TotalContext) as TotalContextProps;
+  const {transactions_labelf64b1Props, settransactions_labelf64b1Props}= useContext(TotalContext) as TotalContextProps;
   const {transaction_countc3fd5, settransaction_countc3fd5}= useContext(TotalContext) as TotalContextProps;
+  const {transaction_countc3fd5Props, settransaction_countc3fd5Props}= useContext(TotalContext) as TotalContextProps;
   const {total_value_group9d783, settotal_value_group9d783}= useContext(TotalContext) as TotalContextProps;
   const {total_value_group9d783Props, settotal_value_group9d783Props}= useContext(TotalContext) as TotalContextProps;
   const {online_offline_processing_group7ad24, setonline_offline_processing_group7ad24}= useContext(TotalContext) as TotalContextProps;
@@ -250,10 +255,16 @@ const Grouptransaction_group = ({lockedData={},setLockedData,primaryTableData={}
         codeStates['settransaction_group6c6f2'] = settransaction_group6c6f2Props,
         codeStates['product_icon'] = product_icon07465,
         codeStates['setproduct_icon'] = setproduct_icon07465,
+        codeStates['product_icon07465'] = product_icon07465Props,
+        codeStates['setproduct_icon07465'] = setproduct_icon07465Props,
         codeStates['transactions_label'] = transactions_labelf64b1,
         codeStates['settransactions_label'] = settransactions_labelf64b1,
+        codeStates['transactions_labelf64b1'] = transactions_labelf64b1Props,
+        codeStates['settransactions_labelf64b1'] = settransactions_labelf64b1Props,
         codeStates['transaction_count'] = transaction_countc3fd5,
         codeStates['settransaction_count'] = settransaction_countc3fd5,
+        codeStates['transaction_countc3fd5'] = transaction_countc3fd5Props,
+        codeStates['settransaction_countc3fd5'] = settransaction_countc3fd5Props,
         codeStates['total_value_group'] = total_value_group9d783,
         codeStates['settotal_value_group'] = settotal_value_group9d783,
         codeStates['total_value_group9d783'] = total_value_group9d783Props,
@@ -282,6 +293,31 @@ const Grouptransaction_group = ({lockedData={},setLockedData,primaryTableData={}
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(transaction_group6c6f2Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    settransaction_group6c6f2Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setproduct_icon07465((pre:any)=>({...pre,isDisabled:null}));
+       settransactions_labelf64b1((pre:any)=>({...pre,isDisabled:null}));
+       settransaction_countc3fd5((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = transaction_group6c6f2Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = transaction_group6c6f2Props?.isDisabled === true;
+      setproduct_icon07465((pre:any)=>({...pre,isDisabled:disabled}));
+      settransactions_labelf64b1((pre:any)=>({...pre,isDisabled:disabled}));
+      settransaction_countc3fd5((pre:any)=>({...pre,isDisabled:disabled}));
+},[transaction_group6c6f2Props?.isDisabled, transaction_group6c6f2Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -337,10 +373,16 @@ const Grouptransaction_group = ({lockedData={},setLockedData,primaryTableData={}
         codeStates['settransaction_group6c6f2'] = settransaction_group6c6f2Props,
         codeStates['product_icon'] = product_icon07465,
         codeStates['setproduct_icon'] = setproduct_icon07465,
+        codeStates['product_icon07465'] = product_icon07465Props,
+        codeStates['setproduct_icon07465'] = setproduct_icon07465Props,
         codeStates['transactions_label'] = transactions_labelf64b1,
         codeStates['settransactions_label'] = settransactions_labelf64b1,
+        codeStates['transactions_labelf64b1'] = transactions_labelf64b1Props,
+        codeStates['settransactions_labelf64b1'] = settransactions_labelf64b1Props,
         codeStates['transaction_count'] = transaction_countc3fd5,
         codeStates['settransaction_count'] = settransaction_countc3fd5,
+        codeStates['transaction_countc3fd5'] = transaction_countc3fd5Props,
+        codeStates['settransaction_countc3fd5'] = settransaction_countc3fd5Props,
         codeStates['total_value_group'] = total_value_group9d783,
         codeStates['settotal_value_group'] = settotal_value_group9d783,
         codeStates['total_value_group9d783'] = total_value_group9d783Props,

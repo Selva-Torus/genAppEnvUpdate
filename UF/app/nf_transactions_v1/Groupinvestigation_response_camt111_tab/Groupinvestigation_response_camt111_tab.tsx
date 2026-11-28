@@ -38,6 +38,8 @@ const Groupinvestigation_response_camt111_tab = ({lockedData={},setLockedData,pr
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -272,6 +274,29 @@ const Groupinvestigation_response_camt111_tab = ({lockedData={},setLockedData,pr
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(investigation_response_camt111_tabf6177Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setinvestigation_response_camt111_tabf6177Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+        setinves_res_camt111_table0f401Props((pre:any)=>({...pre,isDisabled:null}));
+       setinves_res_camt111_journey_group785d4((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = investigation_response_camt111_tabf6177Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = investigation_response_camt111_tabf6177Props?.isDisabled === true;
+      setinves_res_camt111_table0f401Props((pre:any)=>({...pre,isDisabled:disabled}));
+      setinves_res_camt111_journey_group785d4((pre:any)=>({...pre,isDisabled:disabled}));
+},[investigation_response_camt111_tabf6177Props?.isDisabled, investigation_response_camt111_tabf6177Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();

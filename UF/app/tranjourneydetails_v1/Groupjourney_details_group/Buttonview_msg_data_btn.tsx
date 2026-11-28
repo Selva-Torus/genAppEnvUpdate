@@ -275,11 +275,15 @@ const Buttonview_msg_data_btn = ({ lockedData, setLockedData, tableData, setTabl
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (view_msg_data_btne6a88?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!view_msg_data_btne6a88?.trigger) return;
+      if(view_msg_data_btne6a88?.trigger){
       setview_msg_data_btne6a88((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[view_msg_data_btne6a88?.trigger])
 

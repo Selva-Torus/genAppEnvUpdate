@@ -281,11 +281,15 @@ const Buttonview_tran_log_btn = ({ lockedData, setLockedData, tableData, setTabl
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (view_tran_log_btn9cd8c?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!view_tran_log_btn9cd8c?.trigger) return;
+      if(view_tran_log_btn9cd8c?.trigger){
       setview_tran_log_btn9cd8c((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[view_tran_log_btn9cd8c?.trigger])
 

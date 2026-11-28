@@ -50,6 +50,8 @@ const Groupmain_group = ({lockedData={},setLockedData,primaryTableData={},tableD
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -137,19 +139,33 @@ const Groupmain_group = ({lockedData={},setLockedData,primaryTableData={},tableD
   const {main_group9066f, setmain_group9066f}= useContext(TotalContext) as TotalContextProps;
   const {main_group9066fProps, setmain_group9066fProps}= useContext(TotalContext) as TotalContextProps;
   const {top_divider52f90, settop_divider52f90}= useContext(TotalContext) as TotalContextProps;
+  const {top_divider52f90Props, settop_divider52f90Props}= useContext(TotalContext) as TotalContextProps;
   const {trs_created_date2cea8, settrs_created_date2cea8}= useContext(TotalContext) as TotalContextProps;
+  const {trs_created_date2cea8Props, settrs_created_date2cea8Props}= useContext(TotalContext) as TotalContextProps;
   const {debtor_account_no963e4, setdebtor_account_no963e4}= useContext(TotalContext) as TotalContextProps;
+  const {debtor_account_no963e4Props, setdebtor_account_no963e4Props}= useContext(TotalContext) as TotalContextProps;
   const {debtor_namee2d9f, setdebtor_namee2d9f}= useContext(TotalContext) as TotalContextProps;
+  const {debtor_namee2d9fProps, setdebtor_namee2d9fProps}= useContext(TotalContext) as TotalContextProps;
   const {creditor_account_noca692, setcreditor_account_noca692}= useContext(TotalContext) as TotalContextProps;
+  const {creditor_account_noca692Props, setcreditor_account_noca692Props}= useContext(TotalContext) as TotalContextProps;
   const {payment_currency703d2, setpayment_currency703d2}= useContext(TotalContext) as TotalContextProps;
+  const {payment_currency703d2Props, setpayment_currency703d2Props}= useContext(TotalContext) as TotalContextProps;
   const {payment_amount042b1, setpayment_amount042b1}= useContext(TotalContext) as TotalContextProps;
+  const {payment_amount042b1Props, setpayment_amount042b1Props}= useContext(TotalContext) as TotalContextProps;
   const {uuid29c9f, setuuid29c9f}= useContext(TotalContext) as TotalContextProps;
+  const {uuid29c9fProps, setuuid29c9fProps}= useContext(TotalContext) as TotalContextProps;
   const {channel95601, setchannel95601}= useContext(TotalContext) as TotalContextProps;
+  const {channel95601Props, setchannel95601Props}= useContext(TotalContext) as TotalContextProps;
   const {processstatus28eca, setprocessstatus28eca}= useContext(TotalContext) as TotalContextProps;
+  const {processstatus28ecaProps, setprocessstatus28ecaProps}= useContext(TotalContext) as TotalContextProps;
   const {status4bd75, setstatus4bd75}= useContext(TotalContext) as TotalContextProps;
+  const {status4bd75Props, setstatus4bd75Props}= useContext(TotalContext) as TotalContextProps;
   const {bottom_dividerb9220, setbottom_dividerb9220}= useContext(TotalContext) as TotalContextProps;
+  const {bottom_dividerb9220Props, setbottom_dividerb9220Props}= useContext(TotalContext) as TotalContextProps;
   const {search0e695, setsearch0e695}= useContext(TotalContext) as TotalContextProps;
+  const {search0e695Props, setsearch0e695Props}= useContext(TotalContext) as TotalContextProps;
   const {cleareddfa, setcleareddfa}= useContext(TotalContext) as TotalContextProps;
+  const {cleareddfaProps, setcleareddfaProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -343,36 +359,111 @@ const Groupmain_group = ({lockedData={},setLockedData,primaryTableData={},tableD
         codeStates['setmain_group9066f'] = setmain_group9066fProps,
         codeStates['top_divider'] = top_divider52f90,
         codeStates['settop_divider'] = settop_divider52f90,
+        codeStates['top_divider52f90'] = top_divider52f90Props,
+        codeStates['settop_divider52f90'] = settop_divider52f90Props,
         codeStates['trs_created_date'] = trs_created_date2cea8,
         codeStates['settrs_created_date'] = settrs_created_date2cea8,
+        codeStates['trs_created_date2cea8'] = trs_created_date2cea8Props,
+        codeStates['settrs_created_date2cea8'] = settrs_created_date2cea8Props,
         codeStates['debtor_account_no'] = debtor_account_no963e4,
         codeStates['setdebtor_account_no'] = setdebtor_account_no963e4,
+        codeStates['debtor_account_no963e4'] = debtor_account_no963e4Props,
+        codeStates['setdebtor_account_no963e4'] = setdebtor_account_no963e4Props,
         codeStates['debtor_name'] = debtor_namee2d9f,
         codeStates['setdebtor_name'] = setdebtor_namee2d9f,
+        codeStates['debtor_namee2d9f'] = debtor_namee2d9fProps,
+        codeStates['setdebtor_namee2d9f'] = setdebtor_namee2d9fProps,
         codeStates['creditor_account_no'] = creditor_account_noca692,
         codeStates['setcreditor_account_no'] = setcreditor_account_noca692,
+        codeStates['creditor_account_noca692'] = creditor_account_noca692Props,
+        codeStates['setcreditor_account_noca692'] = setcreditor_account_noca692Props,
         codeStates['payment_currency'] = payment_currency703d2,
         codeStates['setpayment_currency'] = setpayment_currency703d2,
+        codeStates['payment_currency703d2'] = payment_currency703d2Props,
+        codeStates['setpayment_currency703d2'] = setpayment_currency703d2Props,
         codeStates['payment_amount'] = payment_amount042b1,
         codeStates['setpayment_amount'] = setpayment_amount042b1,
+        codeStates['payment_amount042b1'] = payment_amount042b1Props,
+        codeStates['setpayment_amount042b1'] = setpayment_amount042b1Props,
         codeStates['uuid'] = uuid29c9f,
         codeStates['setuuid'] = setuuid29c9f,
+        codeStates['uuid29c9f'] = uuid29c9fProps,
+        codeStates['setuuid29c9f'] = setuuid29c9fProps,
         codeStates['channel'] = channel95601,
         codeStates['setchannel'] = setchannel95601,
+        codeStates['channel95601'] = channel95601Props,
+        codeStates['setchannel95601'] = setchannel95601Props,
         codeStates['processstatus'] = processstatus28eca,
         codeStates['setprocessstatus'] = setprocessstatus28eca,
+        codeStates['processstatus28eca'] = processstatus28ecaProps,
+        codeStates['setprocessstatus28eca'] = setprocessstatus28ecaProps,
         codeStates['status'] = status4bd75,
         codeStates['setstatus'] = setstatus4bd75,
+        codeStates['status4bd75'] = status4bd75Props,
+        codeStates['setstatus4bd75'] = setstatus4bd75Props,
         codeStates['bottom_divider'] = bottom_dividerb9220,
         codeStates['setbottom_divider'] = setbottom_dividerb9220,
+        codeStates['bottom_dividerb9220'] = bottom_dividerb9220Props,
+        codeStates['setbottom_dividerb9220'] = setbottom_dividerb9220Props,
         codeStates['search'] = search0e695,
         codeStates['setsearch'] = setsearch0e695,
+        codeStates['search0e695'] = search0e695Props,
+        codeStates['setsearch0e695'] = setsearch0e695Props,
         codeStates['clear'] = cleareddfa,
         codeStates['setclear'] = setcleareddfa,
+        codeStates['cleareddfa'] = cleareddfaProps,
+        codeStates['setcleareddfa'] = setcleareddfaProps,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(main_group9066fProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setmain_group9066fProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       settop_divider52f90((pre:any)=>({...pre,isDisabled:null}));
+       settrs_created_date2cea8((pre:any)=>({...pre,isDisabled:null}));
+       setdebtor_account_no963e4((pre:any)=>({...pre,isDisabled:null}));
+       setdebtor_namee2d9f((pre:any)=>({...pre,isDisabled:null}));
+       setcreditor_account_noca692((pre:any)=>({...pre,isDisabled:null}));
+       setpayment_currency703d2((pre:any)=>({...pre,isDisabled:null}));
+       setpayment_amount042b1((pre:any)=>({...pre,isDisabled:null}));
+       setuuid29c9f((pre:any)=>({...pre,isDisabled:null}));
+       setchannel95601((pre:any)=>({...pre,isDisabled:null}));
+       setprocessstatus28eca((pre:any)=>({...pre,isDisabled:null}));
+       setstatus4bd75((pre:any)=>({...pre,isDisabled:null}));
+       setbottom_dividerb9220((pre:any)=>({...pre,isDisabled:null}));
+       setsearch0e695((pre:any)=>({...pre,isDisabled:null}));
+       setcleareddfa((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = main_group9066fProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = main_group9066fProps?.isDisabled === true;
+      settop_divider52f90((pre:any)=>({...pre,isDisabled:disabled}));
+      settrs_created_date2cea8((pre:any)=>({...pre,isDisabled:disabled}));
+      setdebtor_account_no963e4((pre:any)=>({...pre,isDisabled:disabled}));
+      setdebtor_namee2d9f((pre:any)=>({...pre,isDisabled:disabled}));
+      setcreditor_account_noca692((pre:any)=>({...pre,isDisabled:disabled}));
+      setpayment_currency703d2((pre:any)=>({...pre,isDisabled:disabled}));
+      setpayment_amount042b1((pre:any)=>({...pre,isDisabled:disabled}));
+      setuuid29c9f((pre:any)=>({...pre,isDisabled:disabled}));
+      setchannel95601((pre:any)=>({...pre,isDisabled:disabled}));
+      setprocessstatus28eca((pre:any)=>({...pre,isDisabled:disabled}));
+      setstatus4bd75((pre:any)=>({...pre,isDisabled:disabled}));
+      setbottom_dividerb9220((pre:any)=>({...pre,isDisabled:disabled}));
+      setsearch0e695((pre:any)=>({...pre,isDisabled:disabled}));
+      setcleareddfa((pre:any)=>({...pre,isDisabled:disabled}));
+},[main_group9066fProps?.isDisabled, main_group9066fProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -412,32 +503,60 @@ const Groupmain_group = ({lockedData={},setLockedData,primaryTableData={},tableD
         codeStates['setmain_group9066f'] = setmain_group9066fProps,
         codeStates['top_divider'] = top_divider52f90,
         codeStates['settop_divider'] = settop_divider52f90,
+        codeStates['top_divider52f90'] = top_divider52f90Props,
+        codeStates['settop_divider52f90'] = settop_divider52f90Props,
         codeStates['trs_created_date'] = trs_created_date2cea8,
         codeStates['settrs_created_date'] = settrs_created_date2cea8,
+        codeStates['trs_created_date2cea8'] = trs_created_date2cea8Props,
+        codeStates['settrs_created_date2cea8'] = settrs_created_date2cea8Props,
         codeStates['debtor_account_no'] = debtor_account_no963e4,
         codeStates['setdebtor_account_no'] = setdebtor_account_no963e4,
+        codeStates['debtor_account_no963e4'] = debtor_account_no963e4Props,
+        codeStates['setdebtor_account_no963e4'] = setdebtor_account_no963e4Props,
         codeStates['debtor_name'] = debtor_namee2d9f,
         codeStates['setdebtor_name'] = setdebtor_namee2d9f,
+        codeStates['debtor_namee2d9f'] = debtor_namee2d9fProps,
+        codeStates['setdebtor_namee2d9f'] = setdebtor_namee2d9fProps,
         codeStates['creditor_account_no'] = creditor_account_noca692,
         codeStates['setcreditor_account_no'] = setcreditor_account_noca692,
+        codeStates['creditor_account_noca692'] = creditor_account_noca692Props,
+        codeStates['setcreditor_account_noca692'] = setcreditor_account_noca692Props,
         codeStates['payment_currency'] = payment_currency703d2,
         codeStates['setpayment_currency'] = setpayment_currency703d2,
+        codeStates['payment_currency703d2'] = payment_currency703d2Props,
+        codeStates['setpayment_currency703d2'] = setpayment_currency703d2Props,
         codeStates['payment_amount'] = payment_amount042b1,
         codeStates['setpayment_amount'] = setpayment_amount042b1,
+        codeStates['payment_amount042b1'] = payment_amount042b1Props,
+        codeStates['setpayment_amount042b1'] = setpayment_amount042b1Props,
         codeStates['uuid'] = uuid29c9f,
         codeStates['setuuid'] = setuuid29c9f,
+        codeStates['uuid29c9f'] = uuid29c9fProps,
+        codeStates['setuuid29c9f'] = setuuid29c9fProps,
         codeStates['channel'] = channel95601,
         codeStates['setchannel'] = setchannel95601,
+        codeStates['channel95601'] = channel95601Props,
+        codeStates['setchannel95601'] = setchannel95601Props,
         codeStates['processstatus'] = processstatus28eca,
         codeStates['setprocessstatus'] = setprocessstatus28eca,
+        codeStates['processstatus28eca'] = processstatus28ecaProps,
+        codeStates['setprocessstatus28eca'] = setprocessstatus28ecaProps,
         codeStates['status'] = status4bd75,
         codeStates['setstatus'] = setstatus4bd75,
+        codeStates['status4bd75'] = status4bd75Props,
+        codeStates['setstatus4bd75'] = setstatus4bd75Props,
         codeStates['bottom_divider'] = bottom_dividerb9220,
         codeStates['setbottom_divider'] = setbottom_dividerb9220,
+        codeStates['bottom_dividerb9220'] = bottom_dividerb9220Props,
+        codeStates['setbottom_dividerb9220'] = setbottom_dividerb9220Props,
         codeStates['search'] = search0e695,
         codeStates['setsearch'] = setsearch0e695,
+        codeStates['search0e695'] = search0e695Props,
+        codeStates['setsearch0e695'] = setsearch0e695Props,
         codeStates['clear'] = cleareddfa,
         codeStates['setclear'] = setcleareddfa,
+        codeStates['cleareddfa'] = cleareddfaProps,
+        codeStates['setcleareddfa'] = setcleareddfaProps,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

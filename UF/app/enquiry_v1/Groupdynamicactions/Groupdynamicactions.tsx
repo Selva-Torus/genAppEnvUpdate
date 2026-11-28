@@ -37,6 +37,8 @@ const Groupdynamicactions = ({lockedData={},setLockedData,primaryTableData={},ta
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -99,6 +101,7 @@ const Groupdynamicactions = ({lockedData={},setLockedData,primaryTableData={},ta
   const {dynamicactions13e5e, setdynamicactions13e5e}= useContext(TotalContext) as TotalContextProps;
   const {dynamicactions13e5eProps, setdynamicactions13e5eProps}= useContext(TotalContext) as TotalContextProps;
   const {enquiry_sendfcaa9, setenquiry_sendfcaa9}= useContext(TotalContext) as TotalContextProps;
+  const {enquiry_sendfcaa9Props, setenquiry_sendfcaa9Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -166,10 +169,33 @@ const Groupdynamicactions = ({lockedData={},setLockedData,primaryTableData={},ta
         codeStates['setdynamicactions13e5e'] = setdynamicactions13e5eProps,
         codeStates['enquiry_send'] = enquiry_sendfcaa9,
         codeStates['setenquiry_send'] = setenquiry_sendfcaa9,
+        codeStates['enquiry_sendfcaa9'] = enquiry_sendfcaa9Props,
+        codeStates['setenquiry_sendfcaa9'] = setenquiry_sendfcaa9Props,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(dynamicactions13e5eProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setdynamicactions13e5eProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setenquiry_sendfcaa9((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = dynamicactions13e5eProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = dynamicactions13e5eProps?.isDisabled === true;
+      setenquiry_sendfcaa9((pre:any)=>({...pre,isDisabled:disabled}));
+},[dynamicactions13e5eProps?.isDisabled, dynamicactions13e5eProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -217,6 +243,8 @@ const Groupdynamicactions = ({lockedData={},setLockedData,primaryTableData={},ta
         codeStates['setdynamicactions13e5e'] = setdynamicactions13e5eProps,
         codeStates['enquiry_send'] = enquiry_sendfcaa9,
         codeStates['setenquiry_send'] = setenquiry_sendfcaa9,
+        codeStates['enquiry_sendfcaa9'] = enquiry_sendfcaa9Props,
+        codeStates['setenquiry_sendfcaa9'] = setenquiry_sendfcaa9Props,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

@@ -40,6 +40,8 @@ const Groupreturnreasonsubgroup = ({lockedData={},setLockedData,primaryTableData
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -114,9 +116,13 @@ const Groupreturnreasonsubgroup = ({lockedData={},setLockedData,primaryTableData
   const {returnreasonsubgroup63981, setreturnreasonsubgroup63981}= useContext(TotalContext) as TotalContextProps;
   const {returnreasonsubgroup63981Props, setreturnreasonsubgroup63981Props}= useContext(TotalContext) as TotalContextProps;
   const {return_reason38055, setreturn_reason38055}= useContext(TotalContext) as TotalContextProps;
+  const {return_reason38055Props, setreturn_reason38055Props}= useContext(TotalContext) as TotalContextProps;
   const {return_reason_code06fe7, setreturn_reason_code06fe7}= useContext(TotalContext) as TotalContextProps;
+  const {return_reason_code06fe7Props, setreturn_reason_code06fe7Props}= useContext(TotalContext) as TotalContextProps;
   const {return_currency5d707, setreturn_currency5d707}= useContext(TotalContext) as TotalContextProps;
+  const {return_currency5d707Props, setreturn_currency5d707Props}= useContext(TotalContext) as TotalContextProps;
   const {return_amount7f000, setreturn_amount7f000}= useContext(TotalContext) as TotalContextProps;
+  const {return_amount7f000Props, setreturn_amount7f000Props}= useContext(TotalContext) as TotalContextProps;
   const {returndynamicactions87eb7, setreturndynamicactions87eb7}= useContext(TotalContext) as TotalContextProps;
   const {returndynamicactions87eb7Props, setreturndynamicactions87eb7Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
@@ -216,12 +222,20 @@ const Groupreturnreasonsubgroup = ({lockedData={},setLockedData,primaryTableData
         codeStates['setreturnreasonsubgroup63981'] = setreturnreasonsubgroup63981Props,
         codeStates['return_reason'] = return_reason38055,
         codeStates['setreturn_reason'] = setreturn_reason38055,
+        codeStates['return_reason38055'] = return_reason38055Props,
+        codeStates['setreturn_reason38055'] = setreturn_reason38055Props,
         codeStates['return_reason_code'] = return_reason_code06fe7,
         codeStates['setreturn_reason_code'] = setreturn_reason_code06fe7,
+        codeStates['return_reason_code06fe7'] = return_reason_code06fe7Props,
+        codeStates['setreturn_reason_code06fe7'] = setreturn_reason_code06fe7Props,
         codeStates['return_currency'] = return_currency5d707,
         codeStates['setreturn_currency'] = setreturn_currency5d707,
+        codeStates['return_currency5d707'] = return_currency5d707Props,
+        codeStates['setreturn_currency5d707'] = setreturn_currency5d707Props,
         codeStates['return_amount'] = return_amount7f000,
         codeStates['setreturn_amount'] = setreturn_amount7f000,
+        codeStates['return_amount7f000'] = return_amount7f000Props,
+        codeStates['setreturn_amount7f000'] = setreturn_amount7f000Props,
         codeStates['returndynamicactions'] = returndynamicactions87eb7,
         codeStates['setreturndynamicactions'] = setreturndynamicactions87eb7,
         codeStates['returndynamicactions87eb7'] = returndynamicactions87eb7Props,
@@ -230,6 +244,33 @@ const Groupreturnreasonsubgroup = ({lockedData={},setLockedData,primaryTableData
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(returnreasonsubgroup63981Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setreturnreasonsubgroup63981Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setreturn_reason38055((pre:any)=>({...pre,isDisabled:null}));
+       setreturn_reason_code06fe7((pre:any)=>({...pre,isDisabled:null}));
+       setreturn_currency5d707((pre:any)=>({...pre,isDisabled:null}));
+       setreturn_amount7f000((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = returnreasonsubgroup63981Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = returnreasonsubgroup63981Props?.isDisabled === true;
+      setreturn_reason38055((pre:any)=>({...pre,isDisabled:disabled}));
+      setreturn_reason_code06fe7((pre:any)=>({...pre,isDisabled:disabled}));
+      setreturn_currency5d707((pre:any)=>({...pre,isDisabled:disabled}));
+      setreturn_amount7f000((pre:any)=>({...pre,isDisabled:disabled}));
+},[returnreasonsubgroup63981Props?.isDisabled, returnreasonsubgroup63981Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -277,12 +318,20 @@ const Groupreturnreasonsubgroup = ({lockedData={},setLockedData,primaryTableData
         codeStates['setreturnreasonsubgroup63981'] = setreturnreasonsubgroup63981Props,
         codeStates['return_reason'] = return_reason38055,
         codeStates['setreturn_reason'] = setreturn_reason38055,
+        codeStates['return_reason38055'] = return_reason38055Props,
+        codeStates['setreturn_reason38055'] = setreturn_reason38055Props,
         codeStates['return_reason_code'] = return_reason_code06fe7,
         codeStates['setreturn_reason_code'] = setreturn_reason_code06fe7,
+        codeStates['return_reason_code06fe7'] = return_reason_code06fe7Props,
+        codeStates['setreturn_reason_code06fe7'] = setreturn_reason_code06fe7Props,
         codeStates['return_currency'] = return_currency5d707,
         codeStates['setreturn_currency'] = setreturn_currency5d707,
+        codeStates['return_currency5d707'] = return_currency5d707Props,
+        codeStates['setreturn_currency5d707'] = setreturn_currency5d707Props,
         codeStates['return_amount'] = return_amount7f000,
         codeStates['setreturn_amount'] = setreturn_amount7f000,
+        codeStates['return_amount7f000'] = return_amount7f000Props,
+        codeStates['setreturn_amount7f000'] = setreturn_amount7f000Props,
         codeStates['returndynamicactions'] = returndynamicactions87eb7,
         codeStates['setreturndynamicactions'] = setreturndynamicactions87eb7,
         codeStates['returndynamicactions87eb7'] = returndynamicactions87eb7Props,

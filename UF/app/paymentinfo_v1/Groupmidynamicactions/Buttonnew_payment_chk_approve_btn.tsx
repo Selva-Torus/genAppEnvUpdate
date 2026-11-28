@@ -314,11 +314,15 @@ const Buttonnew_payment_chk_approve_btn = ({ lockedData, setLockedData, tableDat
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (new_payment_chk_approve_btncb94c?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!new_payment_chk_approve_btncb94c?.trigger) return;
+      if(new_payment_chk_approve_btncb94c?.trigger){
       setnew_payment_chk_approve_btncb94c((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[new_payment_chk_approve_btncb94c?.trigger])
 
@@ -1233,6 +1237,7 @@ const Buttonnew_payment_chk_approve_btn = ({ lockedData, setLockedData, tableDat
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

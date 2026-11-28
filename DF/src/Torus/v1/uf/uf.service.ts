@@ -58,8 +58,7 @@ const app = process.env.APPCODE;
 const appName = process.env.APPNAME;
 const version = process.env.VERSION;
 const schemaName = new URL(process.env.PG_URL).searchParams.get('schema')
-const oprTemplate : "standard"| "wallet" = 'wallet'
-
+const oprTemplate : "standard"| "wallet" ="wallet"
 @Injectable()
 export class UfService implements OnModuleInit, OnModuleDestroy {
   constructor(
@@ -4990,7 +4989,7 @@ getConfig(): FusionAuthConfig {
     return currentDate > expiryDate;
   }
 
-async signIntoTorus(
+   async signIntoTorus(
   username: string,
   password: string,
   ufClientType: string,
@@ -5474,7 +5473,6 @@ async signIntoTorus(
     await this.throwCustomException(error);
   }
 }
-
 
   async getApplicationTenantFusionauthDetails (app_tenant : string | undefined = undefined) {
       const config = this.getConfig();

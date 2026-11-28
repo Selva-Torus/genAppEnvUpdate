@@ -37,6 +37,8 @@ const Groupnotification_pending_table = ({lockedData={},setLockedData,primaryTab
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -209,18 +211,31 @@ const Groupnotification_pending_table = ({lockedData={},setLockedData,primaryTab
   const {notification_pending_table45836, setnotification_pending_table45836}= useContext(TotalContext) as TotalContextProps;
   const {notification_pending_table45836Props, setnotification_pending_table45836Props}= useContext(TotalContext) as TotalContextProps;
   const {value_date_notification_pendinga37ed, setvalue_date_notification_pendinga37ed}= useContext(TotalContext) as TotalContextProps;
+  const {value_date_notification_pendinga37edProps, setvalue_date_notification_pendinga37edProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_account_notification_pendinge066b, setdr_account_notification_pendinge066b}= useContext(TotalContext) as TotalContextProps;
+  const {dr_account_notification_pendinge066bProps, setdr_account_notification_pendinge066bProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_name_notification_pending23ac6, setdr_name_notification_pending23ac6}= useContext(TotalContext) as TotalContextProps;
+  const {dr_name_notification_pending23ac6Props, setdr_name_notification_pending23ac6Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_currency_notification_pendingeabf3, setdr_currency_notification_pendingeabf3}= useContext(TotalContext) as TotalContextProps;
+  const {dr_currency_notification_pendingeabf3Props, setdr_currency_notification_pendingeabf3Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_amount_notification_pendingd808b, setdr_amount_notification_pendingd808b}= useContext(TotalContext) as TotalContextProps;
+  const {dr_amount_notification_pendingd808bProps, setdr_amount_notification_pendingd808bProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_account_notification_pending7feb9, setcr_account_notification_pending7feb9}= useContext(TotalContext) as TotalContextProps;
+  const {cr_account_notification_pending7feb9Props, setcr_account_notification_pending7feb9Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_name_notification_pendingfcab8, setcr_name_notification_pendingfcab8}= useContext(TotalContext) as TotalContextProps;
+  const {cr_name_notification_pendingfcab8Props, setcr_name_notification_pendingfcab8Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_currency_notification_pending587a1, setcr_currency_notification_pending587a1}= useContext(TotalContext) as TotalContextProps;
+  const {cr_currency_notification_pending587a1Props, setcr_currency_notification_pending587a1Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_amount_notification_pendingde11a, setcr_amount_notification_pendingde11a}= useContext(TotalContext) as TotalContextProps;
+  const {cr_amount_notification_pendingde11aProps, setcr_amount_notification_pendingde11aProps}= useContext(TotalContext) as TotalContextProps;
   const {uuid_notification_pending2ba49, setuuid_notification_pending2ba49}= useContext(TotalContext) as TotalContextProps;
+  const {uuid_notification_pending2ba49Props, setuuid_notification_pending2ba49Props}= useContext(TotalContext) as TotalContextProps;
   const {non_pending_mk_retry_btnf5b0b, setnon_pending_mk_retry_btnf5b0b}= useContext(TotalContext) as TotalContextProps;
+  const {non_pending_mk_retry_btnf5b0bProps, setnon_pending_mk_retry_btnf5b0bProps}= useContext(TotalContext) as TotalContextProps;
   const {non_pending_chk_approve_btnb3cbf, setnon_pending_chk_approve_btnb3cbf}= useContext(TotalContext) as TotalContextProps;
+  const {non_pending_chk_approve_btnb3cbfProps, setnon_pending_chk_approve_btnb3cbfProps}= useContext(TotalContext) as TotalContextProps;
   const {non_pending_chk_reject_btn16cba, setnon_pending_chk_reject_btn16cba}= useContext(TotalContext) as TotalContextProps;
+  const {non_pending_chk_reject_btn16cbaProps, setnon_pending_chk_reject_btn16cbaProps}= useContext(TotalContext) as TotalContextProps;
   const {notification_pending_journey_groupc9534, setnotification_pending_journey_groupc9534}= useContext(TotalContext) as TotalContextProps;
   const {notification_pending_journey_groupc9534Props, setnotification_pending_journey_groupc9534Props}= useContext(TotalContext) as TotalContextProps;
   const {enquiry_tabfb252, setenquiry_tabfb252}= useContext(TotalContext) as TotalContextProps;
@@ -406,6 +421,51 @@ const Groupnotification_pending_table = ({lockedData={},setLockedData,primaryTab
   //////////////
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(notification_pending_table45836Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setnotification_pending_table45836Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setvalue_date_notification_pendinga37ed((pre:any)=>({...pre,isDisabled:null}));
+       setdr_account_notification_pendinge066b((pre:any)=>({...pre,isDisabled:null}));
+       setdr_name_notification_pending23ac6((pre:any)=>({...pre,isDisabled:null}));
+       setdr_currency_notification_pendingeabf3((pre:any)=>({...pre,isDisabled:null}));
+       setdr_amount_notification_pendingd808b((pre:any)=>({...pre,isDisabled:null}));
+       setcr_account_notification_pending7feb9((pre:any)=>({...pre,isDisabled:null}));
+       setcr_name_notification_pendingfcab8((pre:any)=>({...pre,isDisabled:null}));
+       setcr_currency_notification_pending587a1((pre:any)=>({...pre,isDisabled:null}));
+       setcr_amount_notification_pendingde11a((pre:any)=>({...pre,isDisabled:null}));
+       setuuid_notification_pending2ba49((pre:any)=>({...pre,isDisabled:null}));
+       setnon_pending_mk_retry_btnf5b0b((pre:any)=>({...pre,isDisabled:null}));
+       setnon_pending_chk_approve_btnb3cbf((pre:any)=>({...pre,isDisabled:null}));
+       setnon_pending_chk_reject_btn16cba((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = notification_pending_table45836Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = notification_pending_table45836Props?.isDisabled === true;
+      setvalue_date_notification_pendinga37ed((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_account_notification_pendinge066b((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_name_notification_pending23ac6((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_currency_notification_pendingeabf3((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_amount_notification_pendingd808b((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_account_notification_pending7feb9((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_name_notification_pendingfcab8((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_currency_notification_pending587a1((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_amount_notification_pendingde11a((pre:any)=>({...pre,isDisabled:disabled}));
+      setuuid_notification_pending2ba49((pre:any)=>({...pre,isDisabled:disabled}));
+      setnon_pending_mk_retry_btnf5b0b((pre:any)=>({...pre,isDisabled:disabled}));
+      setnon_pending_chk_approve_btnb3cbf((pre:any)=>({...pre,isDisabled:disabled}));
+      setnon_pending_chk_reject_btn16cba((pre:any)=>({...pre,isDisabled:disabled}));
+},[notification_pending_table45836Props?.isDisabled, notification_pending_table45836Props?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "63775c1c94e94da1bb53a047e9145836");
@@ -528,30 +588,56 @@ const Groupnotification_pending_table = ({lockedData={},setLockedData,primaryTab
         codeStates['setnotification_pending_table45836'] = setnotification_pending_table45836Props,
         codeStates['value_date_notification_pending'] = value_date_notification_pendinga37ed,
         codeStates['setvalue_date_notification_pending'] = setvalue_date_notification_pendinga37ed,
+        codeStates['value_date_notification_pendinga37ed'] = value_date_notification_pendinga37edProps,
+        codeStates['setvalue_date_notification_pendinga37ed'] = setvalue_date_notification_pendinga37edProps,
         codeStates['dr_account_notification_pending'] = dr_account_notification_pendinge066b,
         codeStates['setdr_account_notification_pending'] = setdr_account_notification_pendinge066b,
+        codeStates['dr_account_notification_pendinge066b'] = dr_account_notification_pendinge066bProps,
+        codeStates['setdr_account_notification_pendinge066b'] = setdr_account_notification_pendinge066bProps,
         codeStates['dr_name_notification_pending'] = dr_name_notification_pending23ac6,
         codeStates['setdr_name_notification_pending'] = setdr_name_notification_pending23ac6,
+        codeStates['dr_name_notification_pending23ac6'] = dr_name_notification_pending23ac6Props,
+        codeStates['setdr_name_notification_pending23ac6'] = setdr_name_notification_pending23ac6Props,
         codeStates['dr_currency_notification_pending'] = dr_currency_notification_pendingeabf3,
         codeStates['setdr_currency_notification_pending'] = setdr_currency_notification_pendingeabf3,
+        codeStates['dr_currency_notification_pendingeabf3'] = dr_currency_notification_pendingeabf3Props,
+        codeStates['setdr_currency_notification_pendingeabf3'] = setdr_currency_notification_pendingeabf3Props,
         codeStates['dr_amount_notification_pending'] = dr_amount_notification_pendingd808b,
         codeStates['setdr_amount_notification_pending'] = setdr_amount_notification_pendingd808b,
+        codeStates['dr_amount_notification_pendingd808b'] = dr_amount_notification_pendingd808bProps,
+        codeStates['setdr_amount_notification_pendingd808b'] = setdr_amount_notification_pendingd808bProps,
         codeStates['cr_account_notification_pending'] = cr_account_notification_pending7feb9,
         codeStates['setcr_account_notification_pending'] = setcr_account_notification_pending7feb9,
+        codeStates['cr_account_notification_pending7feb9'] = cr_account_notification_pending7feb9Props,
+        codeStates['setcr_account_notification_pending7feb9'] = setcr_account_notification_pending7feb9Props,
         codeStates['cr_name_notification_pending'] = cr_name_notification_pendingfcab8,
         codeStates['setcr_name_notification_pending'] = setcr_name_notification_pendingfcab8,
+        codeStates['cr_name_notification_pendingfcab8'] = cr_name_notification_pendingfcab8Props,
+        codeStates['setcr_name_notification_pendingfcab8'] = setcr_name_notification_pendingfcab8Props,
         codeStates['cr_currency_notification_pending'] = cr_currency_notification_pending587a1,
         codeStates['setcr_currency_notification_pending'] = setcr_currency_notification_pending587a1,
+        codeStates['cr_currency_notification_pending587a1'] = cr_currency_notification_pending587a1Props,
+        codeStates['setcr_currency_notification_pending587a1'] = setcr_currency_notification_pending587a1Props,
         codeStates['cr_amount_notification_pending'] = cr_amount_notification_pendingde11a,
         codeStates['setcr_amount_notification_pending'] = setcr_amount_notification_pendingde11a,
+        codeStates['cr_amount_notification_pendingde11a'] = cr_amount_notification_pendingde11aProps,
+        codeStates['setcr_amount_notification_pendingde11a'] = setcr_amount_notification_pendingde11aProps,
         codeStates['uuid_notification_pending'] = uuid_notification_pending2ba49,
         codeStates['setuuid_notification_pending'] = setuuid_notification_pending2ba49,
+        codeStates['uuid_notification_pending2ba49'] = uuid_notification_pending2ba49Props,
+        codeStates['setuuid_notification_pending2ba49'] = setuuid_notification_pending2ba49Props,
         codeStates['non_pending_mk_retry_btn'] = non_pending_mk_retry_btnf5b0b,
         codeStates['setnon_pending_mk_retry_btn'] = setnon_pending_mk_retry_btnf5b0b,
+        codeStates['non_pending_mk_retry_btnf5b0b'] = non_pending_mk_retry_btnf5b0bProps,
+        codeStates['setnon_pending_mk_retry_btnf5b0b'] = setnon_pending_mk_retry_btnf5b0bProps,
         codeStates['non_pending_chk_approve_btn'] = non_pending_chk_approve_btnb3cbf,
         codeStates['setnon_pending_chk_approve_btn'] = setnon_pending_chk_approve_btnb3cbf,
+        codeStates['non_pending_chk_approve_btnb3cbf'] = non_pending_chk_approve_btnb3cbfProps,
+        codeStates['setnon_pending_chk_approve_btnb3cbf'] = setnon_pending_chk_approve_btnb3cbfProps,
         codeStates['non_pending_chk_reject_btn'] = non_pending_chk_reject_btn16cba,
         codeStates['setnon_pending_chk_reject_btn'] = setnon_pending_chk_reject_btn16cba,
+        codeStates['non_pending_chk_reject_btn16cba'] = non_pending_chk_reject_btn16cbaProps,
+        codeStates['setnon_pending_chk_reject_btn16cba'] = setnon_pending_chk_reject_btn16cbaProps,
         codeStates['notification_pending_journey_group'] = notification_pending_journey_groupc9534,
         codeStates['setnotification_pending_journey_group'] = setnotification_pending_journey_groupc9534,
         codeStates['notification_pending_journey_groupc9534'] = notification_pending_journey_groupc9534Props,

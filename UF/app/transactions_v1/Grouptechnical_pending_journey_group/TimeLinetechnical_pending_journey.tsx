@@ -12,13 +12,16 @@ import { eventDecisionTable } from '@/app/utils/evaluateDecisionTable';
 import decodeToken from '@/app/components/decodeToken';
 import { useRouter } from 'next/navigation'
 import filterdata from '@/context/filterdata.json';
+import { getControlOrchestrationData } from '@/app/utils/Orchestration';
 import PageTranjourneydetailspage4 from '@/app/tranjourneydetails_v1/tranjourneydetails_v1page';
-const TimeLinetechnical_pending_journey = ({checkToAdd,setCheckToAdd,refetch,setRefetch,encryptionFlagCompData,setIsProcessing}:any) => { 
+const TimeLinetechnical_pending_journey = ({checkToAdd,setCheckToAdd,refetch,setRefetch,encryptionFlagCompData,setIsProcessing,controlData}:any) => { 
   const { token } = useGlobal();
   const decodedTokenObj:any = decodeToken(token);
   const routes = useRouter();
   const {dfd_journey_v1Props, setdfd_journey_v1Props} = useContext(TotalContext) as TotalContextProps; 
   const {accessProfile, setAccessProfile} = useContext(TotalContext) as TotalContextProps;
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   const encryptionFlagCont: boolean = encryptionFlagCompData.flag || false ;
   let encryptionDpd: string = "";
   encryptionDpd = encryptionDpd !=='' ? encryptionDpd: encryptionFlagCompData.dpd
@@ -125,27 +128,14 @@ const statusMap: Record<string, { icon: any; color: string }> = {
       setIsInitialLoaded(true)
       return
     }
-    let orchestrationBody : any = {
-      key: "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:transactionProduct:AFVK:v1",
-      componentId: "c7d2a9c0c8474e86a5fc7d3544be4f03",
-      controlId: "f23ecfbf57734c84892474e797f6601c",
-      isTable: false,
-      accessProfile:accessProfile,
-      from:"TimeLine"
+    const orchestrationData : any = getControlOrchestrationData(
+      controlData,
+      "c7d2a9c0c8474e86a5fc7d3544be4f03",
+      "f23ecfbf57734c84892474e797f6601c"
+    );
+    if(orchestrationData?.data?.error == true){
+      return
     }
-    if(encryptionFlagCont) {
-    orchestrationBody["dpdKey"] = encryptionDpd
-    orchestrationBody["method"] = encryptionMethod
-    } 
-    const orchestrationData: any = await AxiosService.post(
-      '/UF/Orchestration',
-      orchestrationBody,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-      }
-    )
     setAllCode(orchestrationData?.data?.code)
     
     let key = orchestrationData.data?.mapper[0]?.sourceKey[0]?.split('|')[0] + ':' || ''

@@ -277,11 +277,15 @@ const Buttoncancelrequestcamt055_close = ({ lockedData, setLockedData, tableData
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (cancelrequestcamt055_closed99be?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!cancelrequestcamt055_closed99be?.trigger) return;
+      if(cancelrequestcamt055_closed99be?.trigger){
       setcancelrequestcamt055_closed99be((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[cancelrequestcamt055_closed99be?.trigger])
 

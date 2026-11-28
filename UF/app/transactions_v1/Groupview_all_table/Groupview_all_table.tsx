@@ -37,6 +37,8 @@ const Groupview_all_table = ({lockedData={},setLockedData,primaryTableData={},ta
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -167,15 +169,25 @@ const Groupview_all_table = ({lockedData={},setLockedData,primaryTableData={},ta
   const {view_all_tablec9e87, setview_all_tablec9e87}= useContext(TotalContext) as TotalContextProps;
   const {view_all_tablec9e87Props, setview_all_tablec9e87Props}= useContext(TotalContext) as TotalContextProps;
   const {value_date_view_allb0df6, setvalue_date_view_allb0df6}= useContext(TotalContext) as TotalContextProps;
+  const {value_date_view_allb0df6Props, setvalue_date_view_allb0df6Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_account_view_all33724, setdr_account_view_all33724}= useContext(TotalContext) as TotalContextProps;
+  const {dr_account_view_all33724Props, setdr_account_view_all33724Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_name_view_allc0a46, setdr_name_view_allc0a46}= useContext(TotalContext) as TotalContextProps;
+  const {dr_name_view_allc0a46Props, setdr_name_view_allc0a46Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_currency_view_all54da6, setdr_currency_view_all54da6}= useContext(TotalContext) as TotalContextProps;
+  const {dr_currency_view_all54da6Props, setdr_currency_view_all54da6Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_amount_view_alls88d6b, setdr_amount_view_alls88d6b}= useContext(TotalContext) as TotalContextProps;
+  const {dr_amount_view_alls88d6bProps, setdr_amount_view_alls88d6bProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_account_view_alld4b39, setcr_account_view_alld4b39}= useContext(TotalContext) as TotalContextProps;
+  const {cr_account_view_alld4b39Props, setcr_account_view_alld4b39Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_name_view_all19d14, setcr_name_view_all19d14}= useContext(TotalContext) as TotalContextProps;
+  const {cr_name_view_all19d14Props, setcr_name_view_all19d14Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_currency_view_all82afd, setcr_currency_view_all82afd}= useContext(TotalContext) as TotalContextProps;
+  const {cr_currency_view_all82afdProps, setcr_currency_view_all82afdProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_amount_view_all47e6b, setcr_amount_view_all47e6b}= useContext(TotalContext) as TotalContextProps;
+  const {cr_amount_view_all47e6bProps, setcr_amount_view_all47e6bProps}= useContext(TotalContext) as TotalContextProps;
   const {uuid_view_alldb6f0, setuuid_view_alldb6f0}= useContext(TotalContext) as TotalContextProps;
+  const {uuid_view_alldb6f0Props, setuuid_view_alldb6f0Props}= useContext(TotalContext) as TotalContextProps;
   const {view_all_journey_group67ce4, setview_all_journey_group67ce4}= useContext(TotalContext) as TotalContextProps;
   const {view_all_journey_group67ce4Props, setview_all_journey_group67ce4Props}= useContext(TotalContext) as TotalContextProps;
   const {failure_queue_tab69f01, setfailure_queue_tab69f01}= useContext(TotalContext) as TotalContextProps;
@@ -367,6 +379,45 @@ const Groupview_all_table = ({lockedData={},setLockedData,primaryTableData={},ta
   //////////////
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(view_all_tablec9e87Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setview_all_tablec9e87Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setvalue_date_view_allb0df6((pre:any)=>({...pre,isDisabled:null}));
+       setdr_account_view_all33724((pre:any)=>({...pre,isDisabled:null}));
+       setdr_name_view_allc0a46((pre:any)=>({...pre,isDisabled:null}));
+       setdr_currency_view_all54da6((pre:any)=>({...pre,isDisabled:null}));
+       setdr_amount_view_alls88d6b((pre:any)=>({...pre,isDisabled:null}));
+       setcr_account_view_alld4b39((pre:any)=>({...pre,isDisabled:null}));
+       setcr_name_view_all19d14((pre:any)=>({...pre,isDisabled:null}));
+       setcr_currency_view_all82afd((pre:any)=>({...pre,isDisabled:null}));
+       setcr_amount_view_all47e6b((pre:any)=>({...pre,isDisabled:null}));
+       setuuid_view_alldb6f0((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = view_all_tablec9e87Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = view_all_tablec9e87Props?.isDisabled === true;
+      setvalue_date_view_allb0df6((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_account_view_all33724((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_name_view_allc0a46((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_currency_view_all54da6((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_amount_view_alls88d6b((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_account_view_alld4b39((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_name_view_all19d14((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_currency_view_all82afd((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_amount_view_all47e6b((pre:any)=>({...pre,isDisabled:disabled}));
+      setuuid_view_alldb6f0((pre:any)=>({...pre,isDisabled:disabled}));
+},[view_all_tablec9e87Props?.isDisabled, view_all_tablec9e87Props?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "07c6ad4e30df44ddb49e3e9542ac9e87");
@@ -417,24 +468,44 @@ const Groupview_all_table = ({lockedData={},setLockedData,primaryTableData={},ta
         codeStates['setview_all_tablec9e87'] = setview_all_tablec9e87Props,
         codeStates['value_date_view_all'] = value_date_view_allb0df6,
         codeStates['setvalue_date_view_all'] = setvalue_date_view_allb0df6,
+        codeStates['value_date_view_allb0df6'] = value_date_view_allb0df6Props,
+        codeStates['setvalue_date_view_allb0df6'] = setvalue_date_view_allb0df6Props,
         codeStates['dr_account_view_all'] = dr_account_view_all33724,
         codeStates['setdr_account_view_all'] = setdr_account_view_all33724,
+        codeStates['dr_account_view_all33724'] = dr_account_view_all33724Props,
+        codeStates['setdr_account_view_all33724'] = setdr_account_view_all33724Props,
         codeStates['dr_name_view_all'] = dr_name_view_allc0a46,
         codeStates['setdr_name_view_all'] = setdr_name_view_allc0a46,
+        codeStates['dr_name_view_allc0a46'] = dr_name_view_allc0a46Props,
+        codeStates['setdr_name_view_allc0a46'] = setdr_name_view_allc0a46Props,
         codeStates['dr_currency_view_all'] = dr_currency_view_all54da6,
         codeStates['setdr_currency_view_all'] = setdr_currency_view_all54da6,
+        codeStates['dr_currency_view_all54da6'] = dr_currency_view_all54da6Props,
+        codeStates['setdr_currency_view_all54da6'] = setdr_currency_view_all54da6Props,
         codeStates['dr_amount_view_alls'] = dr_amount_view_alls88d6b,
         codeStates['setdr_amount_view_alls'] = setdr_amount_view_alls88d6b,
+        codeStates['dr_amount_view_alls88d6b'] = dr_amount_view_alls88d6bProps,
+        codeStates['setdr_amount_view_alls88d6b'] = setdr_amount_view_alls88d6bProps,
         codeStates['cr_account_view_all'] = cr_account_view_alld4b39,
         codeStates['setcr_account_view_all'] = setcr_account_view_alld4b39,
+        codeStates['cr_account_view_alld4b39'] = cr_account_view_alld4b39Props,
+        codeStates['setcr_account_view_alld4b39'] = setcr_account_view_alld4b39Props,
         codeStates['cr_name_view_all'] = cr_name_view_all19d14,
         codeStates['setcr_name_view_all'] = setcr_name_view_all19d14,
+        codeStates['cr_name_view_all19d14'] = cr_name_view_all19d14Props,
+        codeStates['setcr_name_view_all19d14'] = setcr_name_view_all19d14Props,
         codeStates['cr_currency_view_all'] = cr_currency_view_all82afd,
         codeStates['setcr_currency_view_all'] = setcr_currency_view_all82afd,
+        codeStates['cr_currency_view_all82afd'] = cr_currency_view_all82afdProps,
+        codeStates['setcr_currency_view_all82afd'] = setcr_currency_view_all82afdProps,
         codeStates['cr_amount_view_all'] = cr_amount_view_all47e6b,
         codeStates['setcr_amount_view_all'] = setcr_amount_view_all47e6b,
+        codeStates['cr_amount_view_all47e6b'] = cr_amount_view_all47e6bProps,
+        codeStates['setcr_amount_view_all47e6b'] = setcr_amount_view_all47e6bProps,
         codeStates['uuid_view_all'] = uuid_view_alldb6f0,
         codeStates['setuuid_view_all'] = setuuid_view_alldb6f0,
+        codeStates['uuid_view_alldb6f0'] = uuid_view_alldb6f0Props,
+        codeStates['setuuid_view_alldb6f0'] = setuuid_view_alldb6f0Props,
         codeStates['view_all_journey_group'] = view_all_journey_group67ce4,
         codeStates['setview_all_journey_group'] = setview_all_journey_group67ce4,
         codeStates['view_all_journey_group67ce4'] = view_all_journey_group67ce4Props,

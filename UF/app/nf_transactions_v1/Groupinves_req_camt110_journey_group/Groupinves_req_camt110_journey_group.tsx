@@ -37,6 +37,8 @@ const Groupinves_req_camt110_journey_group = ({lockedData={},setLockedData,prima
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -143,6 +145,7 @@ const Groupinves_req_camt110_journey_group = ({lockedData={},setLockedData,prima
   const {inves_req_camt110_journey_groupca738, setinves_req_camt110_journey_groupca738}= useContext(TotalContext) as TotalContextProps;
   const {inves_req_camt110_journey_groupca738Props, setinves_req_camt110_journey_groupca738Props}= useContext(TotalContext) as TotalContextProps;
   const {inves_req_camt110_journey28ae2, setinves_req_camt110_journey28ae2}= useContext(TotalContext) as TotalContextProps;
+  const {inves_req_camt110_journey28ae2Props, setinves_req_camt110_journey28ae2Props}= useContext(TotalContext) as TotalContextProps;
   const {investigation_response_camt111_tabf6177, setinvestigation_response_camt111_tabf6177}= useContext(TotalContext) as TotalContextProps;
   const {investigation_response_camt111_tabf6177Props, setinvestigation_response_camt111_tabf6177Props}= useContext(TotalContext) as TotalContextProps;
   const {inves_res_camt111_table0f401, setinves_res_camt111_table0f401}= useContext(TotalContext) as TotalContextProps;
@@ -252,6 +255,8 @@ const Groupinves_req_camt110_journey_group = ({lockedData={},setLockedData,prima
         codeStates['setinves_req_camt110_journey_groupca738'] = setinves_req_camt110_journey_groupca738Props,
         codeStates['inves_req_camt110_journey'] = inves_req_camt110_journey28ae2,
         codeStates['setinves_req_camt110_journey'] = setinves_req_camt110_journey28ae2,
+        codeStates['inves_req_camt110_journey28ae2'] = inves_req_camt110_journey28ae2Props,
+        codeStates['setinves_req_camt110_journey28ae2'] = setinves_req_camt110_journey28ae2Props,
         codeStates['investigation_response_camt111_tab'] = investigation_response_camt111_tabf6177,
         codeStates['setinvestigation_response_camt111_tab'] = setinvestigation_response_camt111_tabf6177,
         codeStates['investigation_response_camt111_tabf6177'] = investigation_response_camt111_tabf6177Props,
@@ -268,6 +273,27 @@ const Groupinves_req_camt110_journey_group = ({lockedData={},setLockedData,prima
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(inves_req_camt110_journey_groupca738Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setinves_req_camt110_journey_groupca738Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setinves_req_camt110_journey28ae2((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = inves_req_camt110_journey_groupca738Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = inves_req_camt110_journey_groupca738Props?.isDisabled === true;
+      setinves_req_camt110_journey28ae2((pre:any)=>({...pre,isDisabled:disabled}));
+},[inves_req_camt110_journey_groupca738Props?.isDisabled, inves_req_camt110_journey_groupca738Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -347,6 +373,8 @@ const Groupinves_req_camt110_journey_group = ({lockedData={},setLockedData,prima
         codeStates['setinves_req_camt110_journey_groupca738'] = setinves_req_camt110_journey_groupca738Props,
         codeStates['inves_req_camt110_journey'] = inves_req_camt110_journey28ae2,
         codeStates['setinves_req_camt110_journey'] = setinves_req_camt110_journey28ae2,
+        codeStates['inves_req_camt110_journey28ae2'] = inves_req_camt110_journey28ae2Props,
+        codeStates['setinves_req_camt110_journey28ae2'] = setinves_req_camt110_journey28ae2Props,
         codeStates['investigation_response_camt111_tab'] = investigation_response_camt111_tabf6177,
         codeStates['setinvestigation_response_camt111_tab'] = setinvestigation_response_camt111_tabf6177,
         codeStates['investigation_response_camt111_tabf6177'] = investigation_response_camt111_tabf6177Props,

@@ -237,11 +237,15 @@ const Buttonclear_button = ({ lockedData, setLockedData, tableData, setTableData
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (clear_button188cc?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!clear_button188cc?.trigger) return;
+      if(clear_button188cc?.trigger){
       setclear_button188cc((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[clear_button188cc?.trigger])
 

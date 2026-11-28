@@ -284,11 +284,15 @@ const Buttoninvesrescamt111_approve = ({ lockedData, setLockedData, tableData, s
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (invesrescamt111_approve0d9a3?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!invesrescamt111_approve0d9a3?.trigger) return;
+      if(invesrescamt111_approve0d9a3?.trigger){
       setinvesrescamt111_approve0d9a3((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[invesrescamt111_approve0d9a3?.trigger])
 
@@ -1114,6 +1118,7 @@ const Buttoninvesrescamt111_approve = ({ lockedData, setLockedData, tableData, s
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

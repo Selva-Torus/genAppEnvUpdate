@@ -37,6 +37,8 @@ const Grouptran_main_group = ({lockedData={},setLockedData,primaryTableData={},t
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -129,6 +131,7 @@ const Grouptran_main_group = ({lockedData={},setLockedData,primaryTableData={},t
   const {tran_main_group9581a, settran_main_group9581a}= useContext(TotalContext) as TotalContextProps;
   const {tran_main_group9581aProps, settran_main_group9581aProps}= useContext(TotalContext) as TotalContextProps;
   const {tran_tab_group2a929, settran_tab_group2a929}= useContext(TotalContext) as TotalContextProps;
+  const {tran_tab_group2a929Props, settran_tab_group2a929Props}= useContext(TotalContext) as TotalContextProps;
   const {view_all_tab9a177, setview_all_tab9a177}= useContext(TotalContext) as TotalContextProps;
   const {view_all_tab9a177Props, setview_all_tab9a177Props}= useContext(TotalContext) as TotalContextProps;
   const {view_all_tableccb40, setview_all_tableccb40}= useContext(TotalContext) as TotalContextProps;
@@ -154,6 +157,7 @@ const Grouptran_main_group = ({lockedData={},setLockedData,primaryTableData={},t
   const {inves_res_camt111_journey_group785d4, setinves_res_camt111_journey_group785d4}= useContext(TotalContext) as TotalContextProps;
   const {inves_res_camt111_journey_group785d4Props, setinves_res_camt111_journey_group785d4Props}= useContext(TotalContext) as TotalContextProps;
   const {search4197d, setsearch4197d}= useContext(TotalContext) as TotalContextProps;
+  const {search4197dProps, setsearch4197dProps}= useContext(TotalContext) as TotalContextProps;
   const {main_group746bf, setmain_group746bf}= useContext(TotalContext) as TotalContextProps;
   const {main_group746bfProps, setmain_group746bfProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
@@ -219,6 +223,8 @@ const Grouptran_main_group = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['settran_main_group9581a'] = settran_main_group9581aProps,
         codeStates['tran_tab_group'] = tran_tab_group2a929,
         codeStates['settran_tab_group'] = settran_tab_group2a929,
+        codeStates['tran_tab_group2a929'] = tran_tab_group2a929Props,
+        codeStates['settran_tab_group2a929'] = settran_tab_group2a929Props,
         codeStates['view_all_tab'] = view_all_tab9a177,
         codeStates['setview_all_tab'] = setview_all_tab9a177,
         codeStates['view_all_tab9a177'] = view_all_tab9a177Props,
@@ -269,6 +275,8 @@ const Grouptran_main_group = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['setinves_res_camt111_journey_group785d4'] = setinves_res_camt111_journey_group785d4Props,
         codeStates['search'] = search4197d,
         codeStates['setsearch'] = setsearch4197d,
+        codeStates['search4197d'] = search4197dProps,
+        codeStates['setsearch4197d'] = setsearch4197dProps,
         codeStates['main_group'] = main_group746bf,
         codeStates['setmain_group'] = setmain_group746bf,
         codeStates['main_group746bf'] = main_group746bfProps,
@@ -277,6 +285,27 @@ const Grouptran_main_group = ({lockedData={},setLockedData,primaryTableData={},t
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(tran_main_group9581aProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    settran_main_group9581aProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       settran_tab_group2a929((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = tran_main_group9581aProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = tran_main_group9581aProps?.isDisabled === true;
+      settran_tab_group2a929((pre:any)=>({...pre,isDisabled:disabled}));
+},[tran_main_group9581aProps?.isDisabled, tran_main_group9581aProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -337,6 +366,8 @@ const Grouptran_main_group = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['settran_main_group9581a'] = settran_main_group9581aProps,
         codeStates['tran_tab_group'] = tran_tab_group2a929,
         codeStates['settran_tab_group'] = settran_tab_group2a929,
+        codeStates['tran_tab_group2a929'] = tran_tab_group2a929Props,
+        codeStates['settran_tab_group2a929'] = settran_tab_group2a929Props,
         codeStates['view_all_tab'] = view_all_tab9a177,
         codeStates['setview_all_tab'] = setview_all_tab9a177,
         codeStates['view_all_tab9a177'] = view_all_tab9a177Props,
@@ -387,6 +418,8 @@ const Grouptran_main_group = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['setinves_res_camt111_journey_group785d4'] = setinves_res_camt111_journey_group785d4Props,
         codeStates['search'] = search4197d,
         codeStates['setsearch'] = setsearch4197d,
+        codeStates['search4197d'] = search4197dProps,
+        codeStates['setsearch4197d'] = setsearch4197dProps,
         codeStates['main_group'] = main_group746bf,
         codeStates['setmain_group'] = setmain_group746bf,
         codeStates['main_group746bf'] = main_group746bfProps,

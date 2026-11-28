@@ -23,4 +23,16 @@ export class FusionAuthController {
     const token = req.headers.authorization?.split(' ')?.[1];
     return this.fusionAuthService.createOrUpdateUser(payload, token);
   }
+
+  @Post('savepin')
+  saveTPIN(@Body() body: any, @Req() req: any) {
+    const token = req.headers.authorization?.split(' ')?.[1];
+    return this.fusionAuthService.saveTPIN(body.pin, token);
+  }
+
+  @Post('verifypin')
+  verifyTPIN(@Body() body: any, @Req() req: any) {
+    const token = req.headers.authorization?.split(' ')?.[1];
+    return this.fusionAuthService.verifyTPIN(body.pin, token);
+  }
 }

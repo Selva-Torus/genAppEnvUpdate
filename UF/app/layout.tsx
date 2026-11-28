@@ -88,18 +88,18 @@
       "encryption": {
         "type": ""
       },
-      "lastBuildOn": "2026-10-28T06:33:50.222Z",
+      "lastBuildOn": "2026-11-26T13:38:31.776Z",
       "lastBuildVersion": "v1",
       "applicationUniqueId": "ae093d5d-f44a-444b-afab-9476f31e7dca",
       "deploymentArtifactKey": "CK:CT005:FNGK:AF:FNK:CDF-DPD:CATK:GSS:AFGK:SMX:AFK:DPD_SMX:AFVK:v1",
-      "isSaasApplication": true,
+      "oprMatrixTemplate": "wallet",
       "appTenants": [
         {
           "at_id": "51",
           "tenant_id": "NPSS",
           "tenant_name": "NPSS",
-          "created_at": "2026-10-28T16:05:39.102Z",
-          "trs_created_date": "2026-10-28T16:05:39.102Z",
+          "created_at": "2026-10-28T16:05:49.906Z",
+          "trs_created_date": "2026-10-28T16:05:49.906Z",
           "trs_created_by": null,
           "trs_modified_date": null,
           "trs_modified_by": null,
@@ -116,7 +116,7 @@
           "trs_locked_by": null,
           "trs_locked_time": null,
           "trs_tenant_id": "CT005",
-          "trs_app_code": "00000",
+          "trs_app_code": "SMX",
           "trs_product_code": "00000_00000",
           "trs_event_process_status": null,
           "trs_event_status": null,
@@ -130,9 +130,14 @@
           "trs_next_process_code": null,
           "trs_next_status": null,
           "trs_next_process_status": null,
-          "trs_version": null
+          "trs_version": null,
+          "aat_id": "28",
+          "tenant_code": "CT005",
+          "ag_code": "GSS",
+          "app_code": "SMX"
         }
       ],
+      "logo": "",
       "appGrpName": "GSS",
       "appGrpCode": "GSS",
       "fusionAuthAppClientSecret": "AKE3Mkrdhezw9vln9mTV-Wnb8WVEivZ3BY0KTxqtmbc"
@@ -210,7 +215,7 @@
     "name": "default",
     "fontSize": {
       "minPx": "6",
-      "preferredVw": "1",
+      "preferredVw": "0.85",
       "maxPx": "12"
     }
   },
@@ -247,13 +252,15 @@
         }
       }
     },
-    "lastActive": "2026-11-24T06:40:30.524Z",
+    "lastActive": "2026-11-28T11:52:03.452Z",
     "client": "CT005",
     "users": "samSam M",
     "noOfProductsService": 0,
     "edit": ""
   },
   "webOnBoarding": {
+    "image": "torus/9.1/CT005/resources/images/Login 1.png",
+    "loginType": "standard",
     "navBarStyle": {
       "activeItems": [
         {
@@ -262,18 +269,18 @@
         },
         {
           "name": "menu items",
-          "gridColumn": "3/8",
-          "gridRow": "1/6"
+          "gridRow": "1/6",
+          "gridColumn": "3/8"
         },
         {
           "name": "profile",
-          "gridColumn": "12/13",
-          "gridRow": "12/13"
+          "gridRow": "12/13",
+          "gridColumn": "12/13"
         },
         {
           "name": "opr matrix",
-          "gridColumn": "9/12",
-          "gridRow": "6/9"
+          "gridRow": "6/9",
+          "gridColumn": "9/12"
         }
       ],
       "deletedItems": [
@@ -283,9 +290,7 @@
         }
       ]
     },
-    "landingScreen": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:transactionProduct:AFVK:v1",
-    "loginType": "standard",
-    "image": "torus/9.1/CT005/resources/images/Login 1.png"
+    "landingScreen": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:transactionProduct:AFVK:v1"
   },
   "allKeyswithScreenNames": [
     {

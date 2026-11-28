@@ -284,11 +284,15 @@ const Buttoncancelrequestcamt055_approve = ({ lockedData, setLockedData, tableDa
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (cancelrequestcamt055_approve510fd?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!cancelrequestcamt055_approve510fd?.trigger) return;
+      if(cancelrequestcamt055_approve510fd?.trigger){
       setcancelrequestcamt055_approve510fd((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[cancelrequestcamt055_approve510fd?.trigger])
 
@@ -1114,6 +1118,7 @@ const Buttoncancelrequestcamt055_approve = ({ lockedData, setLockedData, tableDa
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

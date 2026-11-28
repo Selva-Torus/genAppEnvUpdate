@@ -37,6 +37,8 @@ const Grouptransaction_table = ({lockedData={},setLockedData,primaryTableData={}
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -163,16 +165,27 @@ const Grouptransaction_table = ({lockedData={},setLockedData,primaryTableData={}
   const {transaction_tablef4f34, settransaction_tablef4f34}= useContext(TotalContext) as TotalContextProps;
   const {transaction_tablef4f34Props, settransaction_tablef4f34Props}= useContext(TotalContext) as TotalContextProps;
   const {value_date26f4c, setvalue_date26f4c}= useContext(TotalContext) as TotalContextProps;
+  const {value_date26f4cProps, setvalue_date26f4cProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_accounte2a30, setdr_accounte2a30}= useContext(TotalContext) as TotalContextProps;
+  const {dr_accounte2a30Props, setdr_accounte2a30Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_name59632, setdr_name59632}= useContext(TotalContext) as TotalContextProps;
+  const {dr_name59632Props, setdr_name59632Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_currency39803, setdr_currency39803}= useContext(TotalContext) as TotalContextProps;
+  const {dr_currency39803Props, setdr_currency39803Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_amountc3a1f, setdr_amountc3a1f}= useContext(TotalContext) as TotalContextProps;
+  const {dr_amountc3a1fProps, setdr_amountc3a1fProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_accountcf8bb, setcr_accountcf8bb}= useContext(TotalContext) as TotalContextProps;
+  const {cr_accountcf8bbProps, setcr_accountcf8bbProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_name8be31, setcr_name8be31}= useContext(TotalContext) as TotalContextProps;
+  const {cr_name8be31Props, setcr_name8be31Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_currency5fe15, setcr_currency5fe15}= useContext(TotalContext) as TotalContextProps;
+  const {cr_currency5fe15Props, setcr_currency5fe15Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_amounta66de, setcr_amounta66de}= useContext(TotalContext) as TotalContextProps;
+  const {cr_amounta66deProps, setcr_amounta66deProps}= useContext(TotalContext) as TotalContextProps;
   const {uuid9822d, setuuid9822d}= useContext(TotalContext) as TotalContextProps;
+  const {uuid9822dProps, setuuid9822dProps}= useContext(TotalContext) as TotalContextProps;
   const {statusd47ce, setstatusd47ce}= useContext(TotalContext) as TotalContextProps;
+  const {statusd47ceProps, setstatusd47ceProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -330,6 +343,47 @@ const Grouptransaction_table = ({lockedData={},setLockedData,primaryTableData={}
   //////////////
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(transaction_tablef4f34Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    settransaction_tablef4f34Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setvalue_date26f4c((pre:any)=>({...pre,isDisabled:null}));
+       setdr_accounte2a30((pre:any)=>({...pre,isDisabled:null}));
+       setdr_name59632((pre:any)=>({...pre,isDisabled:null}));
+       setdr_currency39803((pre:any)=>({...pre,isDisabled:null}));
+       setdr_amountc3a1f((pre:any)=>({...pre,isDisabled:null}));
+       setcr_accountcf8bb((pre:any)=>({...pre,isDisabled:null}));
+       setcr_name8be31((pre:any)=>({...pre,isDisabled:null}));
+       setcr_currency5fe15((pre:any)=>({...pre,isDisabled:null}));
+       setcr_amounta66de((pre:any)=>({...pre,isDisabled:null}));
+       setuuid9822d((pre:any)=>({...pre,isDisabled:null}));
+       setstatusd47ce((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = transaction_tablef4f34Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = transaction_tablef4f34Props?.isDisabled === true;
+      setvalue_date26f4c((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_accounte2a30((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_name59632((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_currency39803((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_amountc3a1f((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_accountcf8bb((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_name8be31((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_currency5fe15((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_amounta66de((pre:any)=>({...pre,isDisabled:disabled}));
+      setuuid9822d((pre:any)=>({...pre,isDisabled:disabled}));
+      setstatusd47ce((pre:any)=>({...pre,isDisabled:disabled}));
+},[transaction_tablef4f34Props?.isDisabled, transaction_tablef4f34Props?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "daa7b624a7c04780af6ff0c1f49f4f34");
@@ -408,26 +462,48 @@ const Grouptransaction_table = ({lockedData={},setLockedData,primaryTableData={}
         codeStates['settransaction_tablef4f34'] = settransaction_tablef4f34Props,
         codeStates['value_date'] = value_date26f4c,
         codeStates['setvalue_date'] = setvalue_date26f4c,
+        codeStates['value_date26f4c'] = value_date26f4cProps,
+        codeStates['setvalue_date26f4c'] = setvalue_date26f4cProps,
         codeStates['dr_account'] = dr_accounte2a30,
         codeStates['setdr_account'] = setdr_accounte2a30,
+        codeStates['dr_accounte2a30'] = dr_accounte2a30Props,
+        codeStates['setdr_accounte2a30'] = setdr_accounte2a30Props,
         codeStates['dr_name'] = dr_name59632,
         codeStates['setdr_name'] = setdr_name59632,
+        codeStates['dr_name59632'] = dr_name59632Props,
+        codeStates['setdr_name59632'] = setdr_name59632Props,
         codeStates['dr_currency'] = dr_currency39803,
         codeStates['setdr_currency'] = setdr_currency39803,
+        codeStates['dr_currency39803'] = dr_currency39803Props,
+        codeStates['setdr_currency39803'] = setdr_currency39803Props,
         codeStates['dr_amount'] = dr_amountc3a1f,
         codeStates['setdr_amount'] = setdr_amountc3a1f,
+        codeStates['dr_amountc3a1f'] = dr_amountc3a1fProps,
+        codeStates['setdr_amountc3a1f'] = setdr_amountc3a1fProps,
         codeStates['cr_account'] = cr_accountcf8bb,
         codeStates['setcr_account'] = setcr_accountcf8bb,
+        codeStates['cr_accountcf8bb'] = cr_accountcf8bbProps,
+        codeStates['setcr_accountcf8bb'] = setcr_accountcf8bbProps,
         codeStates['cr_name'] = cr_name8be31,
         codeStates['setcr_name'] = setcr_name8be31,
+        codeStates['cr_name8be31'] = cr_name8be31Props,
+        codeStates['setcr_name8be31'] = setcr_name8be31Props,
         codeStates['cr_currency'] = cr_currency5fe15,
         codeStates['setcr_currency'] = setcr_currency5fe15,
+        codeStates['cr_currency5fe15'] = cr_currency5fe15Props,
+        codeStates['setcr_currency5fe15'] = setcr_currency5fe15Props,
         codeStates['cr_amount'] = cr_amounta66de,
         codeStates['setcr_amount'] = setcr_amounta66de,
+        codeStates['cr_amounta66de'] = cr_amounta66deProps,
+        codeStates['setcr_amounta66de'] = setcr_amounta66deProps,
         codeStates['uuid'] = uuid9822d,
         codeStates['setuuid'] = setuuid9822d,
+        codeStates['uuid9822d'] = uuid9822dProps,
+        codeStates['setuuid9822d'] = setuuid9822dProps,
         codeStates['status'] = statusd47ce,
         codeStates['setstatus'] = setstatusd47ce,
+        codeStates['statusd47ce'] = statusd47ceProps,
+        codeStates['setstatusd47ce'] = setstatusd47ceProps,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

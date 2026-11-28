@@ -279,11 +279,15 @@ const Buttonrefresh = ({ lockedData, setLockedData, tableData, setTableData, pri
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (refreshe9e64?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!refreshe9e64?.trigger) return;
+      if(refreshe9e64?.trigger){
       setrefreshe9e64((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[refreshe9e64?.trigger])
 

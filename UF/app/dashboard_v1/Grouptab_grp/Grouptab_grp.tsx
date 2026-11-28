@@ -48,6 +48,8 @@ const Grouptab_grp = ({lockedData={},setLockedData,primaryTableData={},tableData
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -148,9 +150,13 @@ const Grouptab_grp = ({lockedData={},setLockedData,primaryTableData={},tableData
   const {tab_grpe63f4, settab_grpe63f4}= useContext(TotalContext) as TotalContextProps;
   const {tab_grpe63f4Props, settab_grpe63f4Props}= useContext(TotalContext) as TotalContextProps;
   const {channel_combobox95649, setchannel_combobox95649}= useContext(TotalContext) as TotalContextProps;
+  const {channel_combobox95649Props, setchannel_combobox95649Props}= useContext(TotalContext) as TotalContextProps;
   const {currency_comboboxfbbfc, setcurrency_comboboxfbbfc}= useContext(TotalContext) as TotalContextProps;
+  const {currency_comboboxfbbfcProps, setcurrency_comboboxfbbfcProps}= useContext(TotalContext) as TotalContextProps;
   const {process_category_comboboxbb731, setprocess_category_comboboxbb731}= useContext(TotalContext) as TotalContextProps;
+  const {process_category_comboboxbb731Props, setprocess_category_comboboxbb731Props}= useContext(TotalContext) as TotalContextProps;
   const {offline_online_combobox88add, setoffline_online_combobox88add}= useContext(TotalContext) as TotalContextProps;
+  const {offline_online_combobox88addProps, setoffline_online_combobox88addProps}= useContext(TotalContext) as TotalContextProps;
   const {transaction_group6c6f2, settransaction_group6c6f2}= useContext(TotalContext) as TotalContextProps;
   const {transaction_group6c6f2Props, settransaction_group6c6f2Props}= useContext(TotalContext) as TotalContextProps;
   const {total_value_group9d783, settotal_value_group9d783}= useContext(TotalContext) as TotalContextProps;
@@ -164,6 +170,7 @@ const Grouptab_grp = ({lockedData={},setLockedData,primaryTableData={},tableData
   const {pie_chart_group15067, setpie_chart_group15067}= useContext(TotalContext) as TotalContextProps;
   const {pie_chart_group15067Props, setpie_chart_group15067Props}= useContext(TotalContext) as TotalContextProps;
   const {transaction_table_label9d37f, settransaction_table_label9d37f}= useContext(TotalContext) as TotalContextProps;
+  const {transaction_table_label9d37fProps, settransaction_table_label9d37fProps}= useContext(TotalContext) as TotalContextProps;
   const {transaction_tablef4f34, settransaction_tablef4f34}= useContext(TotalContext) as TotalContextProps;
   const {transaction_tablef4f34Props, settransaction_tablef4f34Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
@@ -351,12 +358,20 @@ const Grouptab_grp = ({lockedData={},setLockedData,primaryTableData={},tableData
         codeStates['settab_grpe63f4'] = settab_grpe63f4Props,
         codeStates['channel_combobox'] = channel_combobox95649,
         codeStates['setchannel_combobox'] = setchannel_combobox95649,
+        codeStates['channel_combobox95649'] = channel_combobox95649Props,
+        codeStates['setchannel_combobox95649'] = setchannel_combobox95649Props,
         codeStates['currency_combobox'] = currency_comboboxfbbfc,
         codeStates['setcurrency_combobox'] = setcurrency_comboboxfbbfc,
+        codeStates['currency_comboboxfbbfc'] = currency_comboboxfbbfcProps,
+        codeStates['setcurrency_comboboxfbbfc'] = setcurrency_comboboxfbbfcProps,
         codeStates['process_category_combobox'] = process_category_comboboxbb731,
         codeStates['setprocess_category_combobox'] = setprocess_category_comboboxbb731,
+        codeStates['process_category_comboboxbb731'] = process_category_comboboxbb731Props,
+        codeStates['setprocess_category_comboboxbb731'] = setprocess_category_comboboxbb731Props,
         codeStates['offline_online_combobox'] = offline_online_combobox88add,
         codeStates['setoffline_online_combobox'] = setoffline_online_combobox88add,
+        codeStates['offline_online_combobox88add'] = offline_online_combobox88addProps,
+        codeStates['setoffline_online_combobox88add'] = setoffline_online_combobox88addProps,
         codeStates['transaction_group'] = transaction_group6c6f2,
         codeStates['settransaction_group'] = settransaction_group6c6f2,
         codeStates['transaction_group6c6f2'] = transaction_group6c6f2Props,
@@ -383,6 +398,8 @@ const Grouptab_grp = ({lockedData={},setLockedData,primaryTableData={},tableData
         codeStates['setpie_chart_group15067'] = setpie_chart_group15067Props,
         codeStates['transaction_table_label'] = transaction_table_label9d37f,
         codeStates['settransaction_table_label'] = settransaction_table_label9d37f,
+        codeStates['transaction_table_label9d37f'] = transaction_table_label9d37fProps,
+        codeStates['settransaction_table_label9d37f'] = settransaction_table_label9d37fProps,
         codeStates['transaction_table'] = transaction_tablef4f34,
         codeStates['settransaction_table'] = settransaction_tablef4f34,
         codeStates['transaction_tablef4f34'] = transaction_tablef4f34Props,
@@ -391,6 +408,49 @@ const Grouptab_grp = ({lockedData={},setLockedData,primaryTableData={},tableData
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(tab_grpe63f4Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    settab_grpe63f4Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setchannel_combobox95649((pre:any)=>({...pre,isDisabled:null}));
+       setcurrency_comboboxfbbfc((pre:any)=>({...pre,isDisabled:null}));
+       setprocess_category_comboboxbb731((pre:any)=>({...pre,isDisabled:null}));
+       setoffline_online_combobox88add((pre:any)=>({...pre,isDisabled:null}));
+       settransaction_group6c6f2((pre:any)=>({...pre,isDisabled:null}));
+       settotal_value_group9d783((pre:any)=>({...pre,isDisabled:null}));
+       setonline_offline_processing_group7ad24((pre:any)=>({...pre,isDisabled:null}));
+       setline_chart_group61ee8((pre:any)=>({...pre,isDisabled:null}));
+       setbar_chart_group737a3((pre:any)=>({...pre,isDisabled:null}));
+       setpie_chart_group15067((pre:any)=>({...pre,isDisabled:null}));
+       settransaction_table_label9d37f((pre:any)=>({...pre,isDisabled:null}));
+        settransaction_tablef4f34Props((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = tab_grpe63f4Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = tab_grpe63f4Props?.isDisabled === true;
+      setchannel_combobox95649((pre:any)=>({...pre,isDisabled:disabled}));
+      setcurrency_comboboxfbbfc((pre:any)=>({...pre,isDisabled:disabled}));
+      setprocess_category_comboboxbb731((pre:any)=>({...pre,isDisabled:disabled}));
+      setoffline_online_combobox88add((pre:any)=>({...pre,isDisabled:disabled}));
+      settransaction_group6c6f2((pre:any)=>({...pre,isDisabled:disabled}));
+      settotal_value_group9d783((pre:any)=>({...pre,isDisabled:disabled}));
+      setonline_offline_processing_group7ad24((pre:any)=>({...pre,isDisabled:disabled}));
+      setline_chart_group61ee8((pre:any)=>({...pre,isDisabled:disabled}));
+      setbar_chart_group737a3((pre:any)=>({...pre,isDisabled:disabled}));
+      setpie_chart_group15067((pre:any)=>({...pre,isDisabled:disabled}));
+      settransaction_table_label9d37f((pre:any)=>({...pre,isDisabled:disabled}));
+      settransaction_tablef4f34Props((pre:any)=>({...pre,isDisabled:disabled}));
+},[tab_grpe63f4Props?.isDisabled, tab_grpe63f4Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -442,12 +502,20 @@ const Grouptab_grp = ({lockedData={},setLockedData,primaryTableData={},tableData
         codeStates['settab_grpe63f4'] = settab_grpe63f4Props,
         codeStates['channel_combobox'] = channel_combobox95649,
         codeStates['setchannel_combobox'] = setchannel_combobox95649,
+        codeStates['channel_combobox95649'] = channel_combobox95649Props,
+        codeStates['setchannel_combobox95649'] = setchannel_combobox95649Props,
         codeStates['currency_combobox'] = currency_comboboxfbbfc,
         codeStates['setcurrency_combobox'] = setcurrency_comboboxfbbfc,
+        codeStates['currency_comboboxfbbfc'] = currency_comboboxfbbfcProps,
+        codeStates['setcurrency_comboboxfbbfc'] = setcurrency_comboboxfbbfcProps,
         codeStates['process_category_combobox'] = process_category_comboboxbb731,
         codeStates['setprocess_category_combobox'] = setprocess_category_comboboxbb731,
+        codeStates['process_category_comboboxbb731'] = process_category_comboboxbb731Props,
+        codeStates['setprocess_category_comboboxbb731'] = setprocess_category_comboboxbb731Props,
         codeStates['offline_online_combobox'] = offline_online_combobox88add,
         codeStates['setoffline_online_combobox'] = setoffline_online_combobox88add,
+        codeStates['offline_online_combobox88add'] = offline_online_combobox88addProps,
+        codeStates['setoffline_online_combobox88add'] = setoffline_online_combobox88addProps,
         codeStates['transaction_group'] = transaction_group6c6f2,
         codeStates['settransaction_group'] = settransaction_group6c6f2,
         codeStates['transaction_group6c6f2'] = transaction_group6c6f2Props,
@@ -474,6 +542,8 @@ const Grouptab_grp = ({lockedData={},setLockedData,primaryTableData={},tableData
         codeStates['setpie_chart_group15067'] = setpie_chart_group15067Props,
         codeStates['transaction_table_label'] = transaction_table_label9d37f,
         codeStates['settransaction_table_label'] = settransaction_table_label9d37f,
+        codeStates['transaction_table_label9d37f'] = transaction_table_label9d37fProps,
+        codeStates['settransaction_table_label9d37f'] = settransaction_table_label9d37fProps,
         codeStates['transaction_table'] = transaction_tablef4f34,
         codeStates['settransaction_table'] = settransaction_tablef4f34,
         codeStates['transaction_tablef4f34'] = transaction_tablef4f34Props,

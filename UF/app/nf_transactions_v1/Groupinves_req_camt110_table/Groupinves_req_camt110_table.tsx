@@ -37,6 +37,8 @@ const Groupinves_req_camt110_table = ({lockedData={},setLockedData,primaryTableD
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -163,17 +165,29 @@ const Groupinves_req_camt110_table = ({lockedData={},setLockedData,primaryTableD
   const {inves_req_camt110_tablefa00e, setinves_req_camt110_tablefa00e}= useContext(TotalContext) as TotalContextProps;
   const {inves_req_camt110_tablefa00eProps, setinves_req_camt110_tablefa00eProps}= useContext(TotalContext) as TotalContextProps;
   const {channel_name_inves_req_camt110026bb, setchannel_name_inves_req_camt110026bb}= useContext(TotalContext) as TotalContextProps;
+  const {channel_name_inves_req_camt110026bbProps, setchannel_name_inves_req_camt110026bbProps}= useContext(TotalContext) as TotalContextProps;
   const {uuid_inves_req_camt110c3172, setuuid_inves_req_camt110c3172}= useContext(TotalContext) as TotalContextProps;
+  const {uuid_inves_req_camt110c3172Props, setuuid_inves_req_camt110c3172Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_account_inves_req_camt110a53ed, setdr_account_inves_req_camt110a53ed}= useContext(TotalContext) as TotalContextProps;
+  const {dr_account_inves_req_camt110a53edProps, setdr_account_inves_req_camt110a53edProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_name_inves_req_camt1101105a, setdr_name_inves_req_camt1101105a}= useContext(TotalContext) as TotalContextProps;
+  const {dr_name_inves_req_camt1101105aProps, setdr_name_inves_req_camt1101105aProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_account_inves_req_camt110492e3, setcr_account_inves_req_camt110492e3}= useContext(TotalContext) as TotalContextProps;
+  const {cr_account_inves_req_camt110492e3Props, setcr_account_inves_req_camt110492e3Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_name_inves_req_camt110dc531, setcr_name_inves_req_camt110dc531}= useContext(TotalContext) as TotalContextProps;
+  const {cr_name_inves_req_camt110dc531Props, setcr_name_inves_req_camt110dc531Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_currency_inves_req_camt110e2b2d, setcr_currency_inves_req_camt110e2b2d}= useContext(TotalContext) as TotalContextProps;
+  const {cr_currency_inves_req_camt110e2b2dProps, setcr_currency_inves_req_camt110e2b2dProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_amount_inves_req_camt11060ab5, setcr_amount_inves_req_camt11060ab5}= useContext(TotalContext) as TotalContextProps;
+  const {cr_amount_inves_req_camt11060ab5Props, setcr_amount_inves_req_camt11060ab5Props}= useContext(TotalContext) as TotalContextProps;
   const {message_code_inves_req_camt11064432, setmessage_code_inves_req_camt11064432}= useContext(TotalContext) as TotalContextProps;
+  const {message_code_inves_req_camt11064432Props, setmessage_code_inves_req_camt11064432Props}= useContext(TotalContext) as TotalContextProps;
   const {tran_date_inves_req_camt110772d7, settran_date_inves_req_camt110772d7}= useContext(TotalContext) as TotalContextProps;
+  const {tran_date_inves_req_camt110772d7Props, settran_date_inves_req_camt110772d7Props}= useContext(TotalContext) as TotalContextProps;
   const {inves_req_camt110_mk_initiate_btn3da3f, setinves_req_camt110_mk_initiate_btn3da3f}= useContext(TotalContext) as TotalContextProps;
+  const {inves_req_camt110_mk_initiate_btn3da3fProps, setinves_req_camt110_mk_initiate_btn3da3fProps}= useContext(TotalContext) as TotalContextProps;
   const {inves_req_camt110_chk_verify_btn97d7c, setinves_req_camt110_chk_verify_btn97d7c}= useContext(TotalContext) as TotalContextProps;
+  const {inves_req_camt110_chk_verify_btn97d7cProps, setinves_req_camt110_chk_verify_btn97d7cProps}= useContext(TotalContext) as TotalContextProps;
   const {inves_req_camt110_journey_groupca738, setinves_req_camt110_journey_groupca738}= useContext(TotalContext) as TotalContextProps;
   const {inves_req_camt110_journey_groupca738Props, setinves_req_camt110_journey_groupca738Props}= useContext(TotalContext) as TotalContextProps;
   const {investigation_response_camt111_tabf6177, setinvestigation_response_camt111_tabf6177}= useContext(TotalContext) as TotalContextProps;
@@ -349,6 +363,49 @@ const Groupinves_req_camt110_table = ({lockedData={},setLockedData,primaryTableD
   //////////////
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(inves_req_camt110_tablefa00eProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setinves_req_camt110_tablefa00eProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setchannel_name_inves_req_camt110026bb((pre:any)=>({...pre,isDisabled:null}));
+       setuuid_inves_req_camt110c3172((pre:any)=>({...pre,isDisabled:null}));
+       setdr_account_inves_req_camt110a53ed((pre:any)=>({...pre,isDisabled:null}));
+       setdr_name_inves_req_camt1101105a((pre:any)=>({...pre,isDisabled:null}));
+       setcr_account_inves_req_camt110492e3((pre:any)=>({...pre,isDisabled:null}));
+       setcr_name_inves_req_camt110dc531((pre:any)=>({...pre,isDisabled:null}));
+       setcr_currency_inves_req_camt110e2b2d((pre:any)=>({...pre,isDisabled:null}));
+       setcr_amount_inves_req_camt11060ab5((pre:any)=>({...pre,isDisabled:null}));
+       setmessage_code_inves_req_camt11064432((pre:any)=>({...pre,isDisabled:null}));
+       settran_date_inves_req_camt110772d7((pre:any)=>({...pre,isDisabled:null}));
+       setinves_req_camt110_mk_initiate_btn3da3f((pre:any)=>({...pre,isDisabled:null}));
+       setinves_req_camt110_chk_verify_btn97d7c((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = inves_req_camt110_tablefa00eProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = inves_req_camt110_tablefa00eProps?.isDisabled === true;
+      setchannel_name_inves_req_camt110026bb((pre:any)=>({...pre,isDisabled:disabled}));
+      setuuid_inves_req_camt110c3172((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_account_inves_req_camt110a53ed((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_name_inves_req_camt1101105a((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_account_inves_req_camt110492e3((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_name_inves_req_camt110dc531((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_currency_inves_req_camt110e2b2d((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_amount_inves_req_camt11060ab5((pre:any)=>({...pre,isDisabled:disabled}));
+      setmessage_code_inves_req_camt11064432((pre:any)=>({...pre,isDisabled:disabled}));
+      settran_date_inves_req_camt110772d7((pre:any)=>({...pre,isDisabled:disabled}));
+      setinves_req_camt110_mk_initiate_btn3da3f((pre:any)=>({...pre,isDisabled:disabled}));
+      setinves_req_camt110_chk_verify_btn97d7c((pre:any)=>({...pre,isDisabled:disabled}));
+},[inves_req_camt110_tablefa00eProps?.isDisabled, inves_req_camt110_tablefa00eProps?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "ecefaaa12a714b72a69e2249cf2fa00e");
@@ -423,28 +480,52 @@ const Groupinves_req_camt110_table = ({lockedData={},setLockedData,primaryTableD
         codeStates['setinves_req_camt110_tablefa00e'] = setinves_req_camt110_tablefa00eProps,
         codeStates['channel_name_inves_req_camt110'] = channel_name_inves_req_camt110026bb,
         codeStates['setchannel_name_inves_req_camt110'] = setchannel_name_inves_req_camt110026bb,
+        codeStates['channel_name_inves_req_camt110026bb'] = channel_name_inves_req_camt110026bbProps,
+        codeStates['setchannel_name_inves_req_camt110026bb'] = setchannel_name_inves_req_camt110026bbProps,
         codeStates['uuid_inves_req_camt110'] = uuid_inves_req_camt110c3172,
         codeStates['setuuid_inves_req_camt110'] = setuuid_inves_req_camt110c3172,
+        codeStates['uuid_inves_req_camt110c3172'] = uuid_inves_req_camt110c3172Props,
+        codeStates['setuuid_inves_req_camt110c3172'] = setuuid_inves_req_camt110c3172Props,
         codeStates['dr_account_inves_req_camt110'] = dr_account_inves_req_camt110a53ed,
         codeStates['setdr_account_inves_req_camt110'] = setdr_account_inves_req_camt110a53ed,
+        codeStates['dr_account_inves_req_camt110a53ed'] = dr_account_inves_req_camt110a53edProps,
+        codeStates['setdr_account_inves_req_camt110a53ed'] = setdr_account_inves_req_camt110a53edProps,
         codeStates['dr_name_inves_req_camt110'] = dr_name_inves_req_camt1101105a,
         codeStates['setdr_name_inves_req_camt110'] = setdr_name_inves_req_camt1101105a,
+        codeStates['dr_name_inves_req_camt1101105a'] = dr_name_inves_req_camt1101105aProps,
+        codeStates['setdr_name_inves_req_camt1101105a'] = setdr_name_inves_req_camt1101105aProps,
         codeStates['cr_account_inves_req_camt110'] = cr_account_inves_req_camt110492e3,
         codeStates['setcr_account_inves_req_camt110'] = setcr_account_inves_req_camt110492e3,
+        codeStates['cr_account_inves_req_camt110492e3'] = cr_account_inves_req_camt110492e3Props,
+        codeStates['setcr_account_inves_req_camt110492e3'] = setcr_account_inves_req_camt110492e3Props,
         codeStates['cr_name_inves_req_camt110'] = cr_name_inves_req_camt110dc531,
         codeStates['setcr_name_inves_req_camt110'] = setcr_name_inves_req_camt110dc531,
+        codeStates['cr_name_inves_req_camt110dc531'] = cr_name_inves_req_camt110dc531Props,
+        codeStates['setcr_name_inves_req_camt110dc531'] = setcr_name_inves_req_camt110dc531Props,
         codeStates['cr_currency_inves_req_camt110'] = cr_currency_inves_req_camt110e2b2d,
         codeStates['setcr_currency_inves_req_camt110'] = setcr_currency_inves_req_camt110e2b2d,
+        codeStates['cr_currency_inves_req_camt110e2b2d'] = cr_currency_inves_req_camt110e2b2dProps,
+        codeStates['setcr_currency_inves_req_camt110e2b2d'] = setcr_currency_inves_req_camt110e2b2dProps,
         codeStates['cr_amount_inves_req_camt110'] = cr_amount_inves_req_camt11060ab5,
         codeStates['setcr_amount_inves_req_camt110'] = setcr_amount_inves_req_camt11060ab5,
+        codeStates['cr_amount_inves_req_camt11060ab5'] = cr_amount_inves_req_camt11060ab5Props,
+        codeStates['setcr_amount_inves_req_camt11060ab5'] = setcr_amount_inves_req_camt11060ab5Props,
         codeStates['message_code_inves_req_camt110'] = message_code_inves_req_camt11064432,
         codeStates['setmessage_code_inves_req_camt110'] = setmessage_code_inves_req_camt11064432,
+        codeStates['message_code_inves_req_camt11064432'] = message_code_inves_req_camt11064432Props,
+        codeStates['setmessage_code_inves_req_camt11064432'] = setmessage_code_inves_req_camt11064432Props,
         codeStates['tran_date_inves_req_camt110'] = tran_date_inves_req_camt110772d7,
         codeStates['settran_date_inves_req_camt110'] = settran_date_inves_req_camt110772d7,
+        codeStates['tran_date_inves_req_camt110772d7'] = tran_date_inves_req_camt110772d7Props,
+        codeStates['settran_date_inves_req_camt110772d7'] = settran_date_inves_req_camt110772d7Props,
         codeStates['inves_req_camt110_mk_initiate_btn'] = inves_req_camt110_mk_initiate_btn3da3f,
         codeStates['setinves_req_camt110_mk_initiate_btn'] = setinves_req_camt110_mk_initiate_btn3da3f,
+        codeStates['inves_req_camt110_mk_initiate_btn3da3f'] = inves_req_camt110_mk_initiate_btn3da3fProps,
+        codeStates['setinves_req_camt110_mk_initiate_btn3da3f'] = setinves_req_camt110_mk_initiate_btn3da3fProps,
         codeStates['inves_req_camt110_chk_verify_btn'] = inves_req_camt110_chk_verify_btn97d7c,
         codeStates['setinves_req_camt110_chk_verify_btn'] = setinves_req_camt110_chk_verify_btn97d7c,
+        codeStates['inves_req_camt110_chk_verify_btn97d7c'] = inves_req_camt110_chk_verify_btn97d7cProps,
+        codeStates['setinves_req_camt110_chk_verify_btn97d7c'] = setinves_req_camt110_chk_verify_btn97d7cProps,
         codeStates['inves_req_camt110_journey_group'] = inves_req_camt110_journey_groupca738,
         codeStates['setinves_req_camt110_journey_group'] = setinves_req_camt110_journey_groupca738,
         codeStates['inves_req_camt110_journey_groupca738'] = inves_req_camt110_journey_groupca738Props,

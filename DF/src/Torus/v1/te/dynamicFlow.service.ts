@@ -8589,6 +8589,8 @@ private getTransport(emailConfig) {
                 targetObj['trs_ps_grp_code'] = defaultValues.SessionToken?.psGrpCode;                   
                 targetObj['trs_sub_org_grp_code'] = defaultValues.SessionToken?.subOrgGrpCode;
                 targetObj['trs_sub_org_code'] = defaultValues.SessionToken?.subOrgCode;  
+                if(!targetObj?.['trs_created_date'])
+                    targetObj['trs_created_date'] = new Date()
                 if(!targetObj?.['trs_product_code'])
                     targetObj['trs_product_code'] = defaultValues.SessionToken?.psCode
                 if(!targetObj?.['trs_tenant_id'])

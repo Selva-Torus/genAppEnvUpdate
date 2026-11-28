@@ -188,6 +188,18 @@ const Buttontech_pending_chk_ip_verify_return_btn = ({ mainData,lockedData,setLo
   const {return_reasonac630, setreturn_reasonac630}= useContext(TotalContext) as TotalContextProps;
   //////////////
 
+  const pendingAutoSearch = useRef(false);
+
+  // keep update group state in ref to access latest state value
+  const technical_pending_table84f30Ref = useRef(technical_pending_table84f30);
+  useEffect(() => {
+    technical_pending_table84f30Ref.current = technical_pending_table84f30;
+    if(pendingAutoSearch.current){
+      pendingAutoSearch.current = false;
+      handleClick();
+    }
+  }, [technical_pending_table84f30]);
+
 
   const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
   let customCode:any;
@@ -370,15 +382,39 @@ const Buttontech_pending_chk_ip_verify_return_btn = ({ mainData,lockedData,setLo
 
   useEffect(()=>{
     handleMapper();
-    eventBus.on("triggerButton", (id:any) => {
+    const handler = (id:any) => {
       if (id === "tech_pending_chk_ip_verify_return_btn54b4c") {
         handleClick();
       }
-    });
+    };
+    eventBus.on("triggerButton", handler);
+    eventBus.emit("buttonReady", "tech_pending_chk_ip_verify_return_btn54b4c");
+    return () => {
+      eventBus.off("triggerButton", handler);
+    };
   },[currentToken,memoryVariables])
+
+
+  useEffect(()=>{
+    if (!tech_pending_chk_ip_verify_return_btn54b4c?.trigger) return;
+      if(tech_pending_chk_ip_verify_return_btn54b4c?.trigger){
+      settech_pending_chk_ip_verify_return_btn54b4c((prev:any) => ({...prev, trigger: false}));
+      (async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
+    }
+  },[tech_pending_chk_ip_verify_return_btn54b4c?.trigger])
 
   useEffect(()=>{
     setShowProfileAsModalOpen2(false)
+    if(tech_pending_chk_ip_verify_return_btn54b4c?.refresh){
+    (async()=>{
+      await handleMapper();
+      pendingAutoSearch.current = true;
+    })();
+    }
   },[tech_pending_chk_ip_verify_return_btn54b4c?.refresh])
 
 

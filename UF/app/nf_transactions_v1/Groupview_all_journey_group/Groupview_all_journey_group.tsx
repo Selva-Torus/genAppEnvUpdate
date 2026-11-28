@@ -37,6 +37,8 @@ const Groupview_all_journey_group = ({lockedData={},setLockedData,primaryTableDa
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -131,6 +133,7 @@ const Groupview_all_journey_group = ({lockedData={},setLockedData,primaryTableDa
   const {view_all_journey_groupca47a, setview_all_journey_groupca47a}= useContext(TotalContext) as TotalContextProps;
   const {view_all_journey_groupca47aProps, setview_all_journey_groupca47aProps}= useContext(TotalContext) as TotalContextProps;
   const {view_all_journey12494, setview_all_journey12494}= useContext(TotalContext) as TotalContextProps;
+  const {view_all_journey12494Props, setview_all_journey12494Props}= useContext(TotalContext) as TotalContextProps;
   const {cancel_equest_camt055_tabf8dc6, setcancel_equest_camt055_tabf8dc6}= useContext(TotalContext) as TotalContextProps;
   const {cancel_equest_camt055_tabf8dc6Props, setcancel_equest_camt055_tabf8dc6Props}= useContext(TotalContext) as TotalContextProps;
   const {cancel_request_camt055_table9e976, setcancel_request_camt055_table9e976}= useContext(TotalContext) as TotalContextProps;
@@ -228,6 +231,8 @@ const Groupview_all_journey_group = ({lockedData={},setLockedData,primaryTableDa
         codeStates['setview_all_journey_groupca47a'] = setview_all_journey_groupca47aProps,
         codeStates['view_all_journey'] = view_all_journey12494,
         codeStates['setview_all_journey'] = setview_all_journey12494,
+        codeStates['view_all_journey12494'] = view_all_journey12494Props,
+        codeStates['setview_all_journey12494'] = setview_all_journey12494Props,
         codeStates['cancel_equest_camt055_tab'] = cancel_equest_camt055_tabf8dc6,
         codeStates['setcancel_equest_camt055_tab'] = setcancel_equest_camt055_tabf8dc6,
         codeStates['cancel_equest_camt055_tabf8dc6'] = cancel_equest_camt055_tabf8dc6Props,
@@ -268,6 +273,27 @@ const Groupview_all_journey_group = ({lockedData={},setLockedData,primaryTableDa
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(view_all_journey_groupca47aProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setview_all_journey_groupca47aProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setview_all_journey12494((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = view_all_journey_groupca47aProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = view_all_journey_groupca47aProps?.isDisabled === true;
+      setview_all_journey12494((pre:any)=>({...pre,isDisabled:disabled}));
+},[view_all_journey_groupca47aProps?.isDisabled, view_all_journey_groupca47aProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -323,6 +349,8 @@ const Groupview_all_journey_group = ({lockedData={},setLockedData,primaryTableDa
         codeStates['setview_all_journey_groupca47a'] = setview_all_journey_groupca47aProps,
         codeStates['view_all_journey'] = view_all_journey12494,
         codeStates['setview_all_journey'] = setview_all_journey12494,
+        codeStates['view_all_journey12494'] = view_all_journey12494Props,
+        codeStates['setview_all_journey12494'] = setview_all_journey12494Props,
         codeStates['cancel_equest_camt055_tab'] = cancel_equest_camt055_tabf8dc6,
         codeStates['setcancel_equest_camt055_tab'] = setcancel_equest_camt055_tabf8dc6,
         codeStates['cancel_equest_camt055_tabf8dc6'] = cancel_equest_camt055_tabf8dc6Props,

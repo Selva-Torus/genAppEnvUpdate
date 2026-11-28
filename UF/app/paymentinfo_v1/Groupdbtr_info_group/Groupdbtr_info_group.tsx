@@ -51,6 +51,8 @@ const Groupdbtr_info_group = ({lockedData={},setLockedData,primaryTableData={},t
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -177,20 +179,35 @@ const Groupdbtr_info_group = ({lockedData={},setLockedData,primaryTableData={},t
   const {dbtr_info_group4e8ea, setdbtr_info_group4e8ea}= useContext(TotalContext) as TotalContextProps;
   const {dbtr_info_group4e8eaProps, setdbtr_info_group4e8eaProps}= useContext(TotalContext) as TotalContextProps;
   const {dbtr_info_text_label1015f, setdbtr_info_text_label1015f}= useContext(TotalContext) as TotalContextProps;
+  const {dbtr_info_text_label1015fProps, setdbtr_info_text_label1015fProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_accounta8f91, setdr_accounta8f91}= useContext(TotalContext) as TotalContextProps;
+  const {dr_accounta8f91Props, setdr_accounta8f91Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_namef1c15, setdr_namef1c15}= useContext(TotalContext) as TotalContextProps;
+  const {dr_namef1c15Props, setdr_namef1c15Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_currency45f51, setdr_currency45f51}= useContext(TotalContext) as TotalContextProps;
+  const {dr_currency45f51Props, setdr_currency45f51Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_account_balancea2246, setdr_account_balancea2246}= useContext(TotalContext) as TotalContextProps;
+  const {dr_account_balancea2246Props, setdr_account_balancea2246Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_ibanbaa1f, setdr_ibanbaa1f}= useContext(TotalContext) as TotalContextProps;
+  const {dr_ibanbaa1fProps, setdr_ibanbaa1fProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_street_name149b0, setdr_street_name149b0}= useContext(TotalContext) as TotalContextProps;
+  const {dr_street_name149b0Props, setdr_street_name149b0Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_building_numberba75a, setdr_building_numberba75a}= useContext(TotalContext) as TotalContextProps;
+  const {dr_building_numberba75aProps, setdr_building_numberba75aProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_pstl_code5ec76, setdr_pstl_code5ec76}= useContext(TotalContext) as TotalContextProps;
+  const {dr_pstl_code5ec76Props, setdr_pstl_code5ec76Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_town_name19970, setdr_town_name19970}= useContext(TotalContext) as TotalContextProps;
+  const {dr_town_name19970Props, setdr_town_name19970Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_countrydd685, setdr_countrydd685}= useContext(TotalContext) as TotalContextProps;
+  const {dr_countrydd685Props, setdr_countrydd685Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_bank_codeffb62, setdr_bank_codeffb62}= useContext(TotalContext) as TotalContextProps;
+  const {dr_bank_codeffb62Props, setdr_bank_codeffb62Props}= useContext(TotalContext) as TotalContextProps;
   const {amount_input_typecd6ed, setamount_input_typecd6ed}= useContext(TotalContext) as TotalContextProps;
+  const {amount_input_typecd6edProps, setamount_input_typecd6edProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_amount178b9, setdr_amount178b9}= useContext(TotalContext) as TotalContextProps;
+  const {dr_amount178b9Props, setdr_amount178b9Props}= useContext(TotalContext) as TotalContextProps;
   const {settlement_amount32b14, setsettlement_amount32b14}= useContext(TotalContext) as TotalContextProps;
+  const {settlement_amount32b14Props, setsettlement_amount32b14Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_info_groupb01e8, setcr_info_groupb01e8}= useContext(TotalContext) as TotalContextProps;
   const {cr_info_groupb01e8Props, setcr_info_groupb01e8Props}= useContext(TotalContext) as TotalContextProps;
   const {chrg_info_group76ab0, setchrg_info_group76ab0}= useContext(TotalContext) as TotalContextProps;
@@ -412,34 +429,64 @@ const Groupdbtr_info_group = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['setdbtr_info_group4e8ea'] = setdbtr_info_group4e8eaProps,
         codeStates['dbtr_info_text_label'] = dbtr_info_text_label1015f,
         codeStates['setdbtr_info_text_label'] = setdbtr_info_text_label1015f,
+        codeStates['dbtr_info_text_label1015f'] = dbtr_info_text_label1015fProps,
+        codeStates['setdbtr_info_text_label1015f'] = setdbtr_info_text_label1015fProps,
         codeStates['dr_account'] = dr_accounta8f91,
         codeStates['setdr_account'] = setdr_accounta8f91,
+        codeStates['dr_accounta8f91'] = dr_accounta8f91Props,
+        codeStates['setdr_accounta8f91'] = setdr_accounta8f91Props,
         codeStates['dr_name'] = dr_namef1c15,
         codeStates['setdr_name'] = setdr_namef1c15,
+        codeStates['dr_namef1c15'] = dr_namef1c15Props,
+        codeStates['setdr_namef1c15'] = setdr_namef1c15Props,
         codeStates['dr_currency'] = dr_currency45f51,
         codeStates['setdr_currency'] = setdr_currency45f51,
+        codeStates['dr_currency45f51'] = dr_currency45f51Props,
+        codeStates['setdr_currency45f51'] = setdr_currency45f51Props,
         codeStates['dr_account_balance'] = dr_account_balancea2246,
         codeStates['setdr_account_balance'] = setdr_account_balancea2246,
+        codeStates['dr_account_balancea2246'] = dr_account_balancea2246Props,
+        codeStates['setdr_account_balancea2246'] = setdr_account_balancea2246Props,
         codeStates['dr_iban'] = dr_ibanbaa1f,
         codeStates['setdr_iban'] = setdr_ibanbaa1f,
+        codeStates['dr_ibanbaa1f'] = dr_ibanbaa1fProps,
+        codeStates['setdr_ibanbaa1f'] = setdr_ibanbaa1fProps,
         codeStates['dr_street_name'] = dr_street_name149b0,
         codeStates['setdr_street_name'] = setdr_street_name149b0,
+        codeStates['dr_street_name149b0'] = dr_street_name149b0Props,
+        codeStates['setdr_street_name149b0'] = setdr_street_name149b0Props,
         codeStates['dr_building_number'] = dr_building_numberba75a,
         codeStates['setdr_building_number'] = setdr_building_numberba75a,
+        codeStates['dr_building_numberba75a'] = dr_building_numberba75aProps,
+        codeStates['setdr_building_numberba75a'] = setdr_building_numberba75aProps,
         codeStates['dr_pstl_code'] = dr_pstl_code5ec76,
         codeStates['setdr_pstl_code'] = setdr_pstl_code5ec76,
+        codeStates['dr_pstl_code5ec76'] = dr_pstl_code5ec76Props,
+        codeStates['setdr_pstl_code5ec76'] = setdr_pstl_code5ec76Props,
         codeStates['dr_town_name'] = dr_town_name19970,
         codeStates['setdr_town_name'] = setdr_town_name19970,
+        codeStates['dr_town_name19970'] = dr_town_name19970Props,
+        codeStates['setdr_town_name19970'] = setdr_town_name19970Props,
         codeStates['dr_country'] = dr_countrydd685,
         codeStates['setdr_country'] = setdr_countrydd685,
+        codeStates['dr_countrydd685'] = dr_countrydd685Props,
+        codeStates['setdr_countrydd685'] = setdr_countrydd685Props,
         codeStates['dr_bank_code'] = dr_bank_codeffb62,
         codeStates['setdr_bank_code'] = setdr_bank_codeffb62,
+        codeStates['dr_bank_codeffb62'] = dr_bank_codeffb62Props,
+        codeStates['setdr_bank_codeffb62'] = setdr_bank_codeffb62Props,
         codeStates['amount_input_type'] = amount_input_typecd6ed,
         codeStates['setamount_input_type'] = setamount_input_typecd6ed,
+        codeStates['amount_input_typecd6ed'] = amount_input_typecd6edProps,
+        codeStates['setamount_input_typecd6ed'] = setamount_input_typecd6edProps,
         codeStates['dr_amount'] = dr_amount178b9,
         codeStates['setdr_amount'] = setdr_amount178b9,
+        codeStates['dr_amount178b9'] = dr_amount178b9Props,
+        codeStates['setdr_amount178b9'] = setdr_amount178b9Props,
         codeStates['settlement_amount'] = settlement_amount32b14,
         codeStates['setsettlement_amount'] = setsettlement_amount32b14,
+        codeStates['settlement_amount32b14'] = settlement_amount32b14Props,
+        codeStates['setsettlement_amount32b14'] = setsettlement_amount32b14Props,
         codeStates['cr_info_group'] = cr_info_groupb01e8,
         codeStates['setcr_info_group'] = setcr_info_groupb01e8,
         codeStates['cr_info_groupb01e8'] = cr_info_groupb01e8Props,
@@ -456,6 +503,55 @@ const Groupdbtr_info_group = ({lockedData={},setLockedData,primaryTableData={},t
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(dbtr_info_group4e8eaProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setdbtr_info_group4e8eaProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setdbtr_info_text_label1015f((pre:any)=>({...pre,isDisabled:null}));
+       setdr_accounta8f91((pre:any)=>({...pre,isDisabled:null}));
+       setdr_namef1c15((pre:any)=>({...pre,isDisabled:null}));
+       setdr_currency45f51((pre:any)=>({...pre,isDisabled:null}));
+       setdr_account_balancea2246((pre:any)=>({...pre,isDisabled:null}));
+       setdr_ibanbaa1f((pre:any)=>({...pre,isDisabled:null}));
+       setdr_street_name149b0((pre:any)=>({...pre,isDisabled:null}));
+       setdr_building_numberba75a((pre:any)=>({...pre,isDisabled:null}));
+       setdr_pstl_code5ec76((pre:any)=>({...pre,isDisabled:null}));
+       setdr_town_name19970((pre:any)=>({...pre,isDisabled:null}));
+       setdr_countrydd685((pre:any)=>({...pre,isDisabled:null}));
+       setdr_bank_codeffb62((pre:any)=>({...pre,isDisabled:null}));
+       setamount_input_typecd6ed((pre:any)=>({...pre,isDisabled:null}));
+       setdr_amount178b9((pre:any)=>({...pre,isDisabled:null}));
+       setsettlement_amount32b14((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = dbtr_info_group4e8eaProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = dbtr_info_group4e8eaProps?.isDisabled === true;
+      setdbtr_info_text_label1015f((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_accounta8f91((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_namef1c15((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_currency45f51((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_account_balancea2246((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_ibanbaa1f((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_street_name149b0((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_building_numberba75a((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_pstl_code5ec76((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_town_name19970((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_countrydd685((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_bank_codeffb62((pre:any)=>({...pre,isDisabled:disabled}));
+      setamount_input_typecd6ed((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_amount178b9((pre:any)=>({...pre,isDisabled:disabled}));
+      setsettlement_amount32b14((pre:any)=>({...pre,isDisabled:disabled}));
+},[dbtr_info_group4e8eaProps?.isDisabled, dbtr_info_group4e8eaProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -510,34 +606,64 @@ const Groupdbtr_info_group = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['setdbtr_info_group4e8ea'] = setdbtr_info_group4e8eaProps,
         codeStates['dbtr_info_text_label'] = dbtr_info_text_label1015f,
         codeStates['setdbtr_info_text_label'] = setdbtr_info_text_label1015f,
+        codeStates['dbtr_info_text_label1015f'] = dbtr_info_text_label1015fProps,
+        codeStates['setdbtr_info_text_label1015f'] = setdbtr_info_text_label1015fProps,
         codeStates['dr_account'] = dr_accounta8f91,
         codeStates['setdr_account'] = setdr_accounta8f91,
+        codeStates['dr_accounta8f91'] = dr_accounta8f91Props,
+        codeStates['setdr_accounta8f91'] = setdr_accounta8f91Props,
         codeStates['dr_name'] = dr_namef1c15,
         codeStates['setdr_name'] = setdr_namef1c15,
+        codeStates['dr_namef1c15'] = dr_namef1c15Props,
+        codeStates['setdr_namef1c15'] = setdr_namef1c15Props,
         codeStates['dr_currency'] = dr_currency45f51,
         codeStates['setdr_currency'] = setdr_currency45f51,
+        codeStates['dr_currency45f51'] = dr_currency45f51Props,
+        codeStates['setdr_currency45f51'] = setdr_currency45f51Props,
         codeStates['dr_account_balance'] = dr_account_balancea2246,
         codeStates['setdr_account_balance'] = setdr_account_balancea2246,
+        codeStates['dr_account_balancea2246'] = dr_account_balancea2246Props,
+        codeStates['setdr_account_balancea2246'] = setdr_account_balancea2246Props,
         codeStates['dr_iban'] = dr_ibanbaa1f,
         codeStates['setdr_iban'] = setdr_ibanbaa1f,
+        codeStates['dr_ibanbaa1f'] = dr_ibanbaa1fProps,
+        codeStates['setdr_ibanbaa1f'] = setdr_ibanbaa1fProps,
         codeStates['dr_street_name'] = dr_street_name149b0,
         codeStates['setdr_street_name'] = setdr_street_name149b0,
+        codeStates['dr_street_name149b0'] = dr_street_name149b0Props,
+        codeStates['setdr_street_name149b0'] = setdr_street_name149b0Props,
         codeStates['dr_building_number'] = dr_building_numberba75a,
         codeStates['setdr_building_number'] = setdr_building_numberba75a,
+        codeStates['dr_building_numberba75a'] = dr_building_numberba75aProps,
+        codeStates['setdr_building_numberba75a'] = setdr_building_numberba75aProps,
         codeStates['dr_pstl_code'] = dr_pstl_code5ec76,
         codeStates['setdr_pstl_code'] = setdr_pstl_code5ec76,
+        codeStates['dr_pstl_code5ec76'] = dr_pstl_code5ec76Props,
+        codeStates['setdr_pstl_code5ec76'] = setdr_pstl_code5ec76Props,
         codeStates['dr_town_name'] = dr_town_name19970,
         codeStates['setdr_town_name'] = setdr_town_name19970,
+        codeStates['dr_town_name19970'] = dr_town_name19970Props,
+        codeStates['setdr_town_name19970'] = setdr_town_name19970Props,
         codeStates['dr_country'] = dr_countrydd685,
         codeStates['setdr_country'] = setdr_countrydd685,
+        codeStates['dr_countrydd685'] = dr_countrydd685Props,
+        codeStates['setdr_countrydd685'] = setdr_countrydd685Props,
         codeStates['dr_bank_code'] = dr_bank_codeffb62,
         codeStates['setdr_bank_code'] = setdr_bank_codeffb62,
+        codeStates['dr_bank_codeffb62'] = dr_bank_codeffb62Props,
+        codeStates['setdr_bank_codeffb62'] = setdr_bank_codeffb62Props,
         codeStates['amount_input_type'] = amount_input_typecd6ed,
         codeStates['setamount_input_type'] = setamount_input_typecd6ed,
+        codeStates['amount_input_typecd6ed'] = amount_input_typecd6edProps,
+        codeStates['setamount_input_typecd6ed'] = setamount_input_typecd6edProps,
         codeStates['dr_amount'] = dr_amount178b9,
         codeStates['setdr_amount'] = setdr_amount178b9,
+        codeStates['dr_amount178b9'] = dr_amount178b9Props,
+        codeStates['setdr_amount178b9'] = setdr_amount178b9Props,
         codeStates['settlement_amount'] = settlement_amount32b14,
         codeStates['setsettlement_amount'] = setsettlement_amount32b14,
+        codeStates['settlement_amount32b14'] = settlement_amount32b14Props,
+        codeStates['setsettlement_amount32b14'] = setsettlement_amount32b14Props,
         codeStates['cr_info_group'] = cr_info_groupb01e8,
         codeStates['setcr_info_group'] = setcr_info_groupb01e8,
         codeStates['cr_info_groupb01e8'] = cr_info_groupb01e8Props,

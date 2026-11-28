@@ -37,6 +37,8 @@ const Groupreturn_queue_table = ({lockedData={},setLockedData,primaryTableData={
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -187,15 +189,25 @@ const Groupreturn_queue_table = ({lockedData={},setLockedData,primaryTableData={
   const {return_queue_table267f0, setreturn_queue_table267f0}= useContext(TotalContext) as TotalContextProps;
   const {return_queue_table267f0Props, setreturn_queue_table267f0Props}= useContext(TotalContext) as TotalContextProps;
   const {value_date_return_queuee5e11, setvalue_date_return_queuee5e11}= useContext(TotalContext) as TotalContextProps;
+  const {value_date_return_queuee5e11Props, setvalue_date_return_queuee5e11Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_account_return_queuebdabb, setdr_account_return_queuebdabb}= useContext(TotalContext) as TotalContextProps;
+  const {dr_account_return_queuebdabbProps, setdr_account_return_queuebdabbProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_name_return_queue958c9, setdr_name_return_queue958c9}= useContext(TotalContext) as TotalContextProps;
+  const {dr_name_return_queue958c9Props, setdr_name_return_queue958c9Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_currency_return_queuee94b2, setdr_currency_return_queuee94b2}= useContext(TotalContext) as TotalContextProps;
+  const {dr_currency_return_queuee94b2Props, setdr_currency_return_queuee94b2Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_amount_return_queue2f324, setdr_amount_return_queue2f324}= useContext(TotalContext) as TotalContextProps;
+  const {dr_amount_return_queue2f324Props, setdr_amount_return_queue2f324Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_account_return_queue21a57, setcr_account_return_queue21a57}= useContext(TotalContext) as TotalContextProps;
+  const {cr_account_return_queue21a57Props, setcr_account_return_queue21a57Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_name_return_queue13fec, setcr_name_return_queue13fec}= useContext(TotalContext) as TotalContextProps;
+  const {cr_name_return_queue13fecProps, setcr_name_return_queue13fecProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_currency_return_queuef37f7, setcr_currency_return_queuef37f7}= useContext(TotalContext) as TotalContextProps;
+  const {cr_currency_return_queuef37f7Props, setcr_currency_return_queuef37f7Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_amount_return_queue95903, setcr_amount_return_queue95903}= useContext(TotalContext) as TotalContextProps;
+  const {cr_amount_return_queue95903Props, setcr_amount_return_queue95903Props}= useContext(TotalContext) as TotalContextProps;
   const {uuid_return_queue2f467, setuuid_return_queue2f467}= useContext(TotalContext) as TotalContextProps;
+  const {uuid_return_queue2f467Props, setuuid_return_queue2f467Props}= useContext(TotalContext) as TotalContextProps;
   const {operational_pending_tab67331, setoperational_pending_tab67331}= useContext(TotalContext) as TotalContextProps;
   const {operational_pending_tab67331Props, setoperational_pending_tab67331Props}= useContext(TotalContext) as TotalContextProps;
   const {operational_pending_table0a253, setoperational_pending_table0a253}= useContext(TotalContext) as TotalContextProps;
@@ -367,6 +379,45 @@ const Groupreturn_queue_table = ({lockedData={},setLockedData,primaryTableData={
   //////////////
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(return_queue_table267f0Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setreturn_queue_table267f0Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setvalue_date_return_queuee5e11((pre:any)=>({...pre,isDisabled:null}));
+       setdr_account_return_queuebdabb((pre:any)=>({...pre,isDisabled:null}));
+       setdr_name_return_queue958c9((pre:any)=>({...pre,isDisabled:null}));
+       setdr_currency_return_queuee94b2((pre:any)=>({...pre,isDisabled:null}));
+       setdr_amount_return_queue2f324((pre:any)=>({...pre,isDisabled:null}));
+       setcr_account_return_queue21a57((pre:any)=>({...pre,isDisabled:null}));
+       setcr_name_return_queue13fec((pre:any)=>({...pre,isDisabled:null}));
+       setcr_currency_return_queuef37f7((pre:any)=>({...pre,isDisabled:null}));
+       setcr_amount_return_queue95903((pre:any)=>({...pre,isDisabled:null}));
+       setuuid_return_queue2f467((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = return_queue_table267f0Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = return_queue_table267f0Props?.isDisabled === true;
+      setvalue_date_return_queuee5e11((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_account_return_queuebdabb((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_name_return_queue958c9((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_currency_return_queuee94b2((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_amount_return_queue2f324((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_account_return_queue21a57((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_name_return_queue13fec((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_currency_return_queuef37f7((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_amount_return_queue95903((pre:any)=>({...pre,isDisabled:disabled}));
+      setuuid_return_queue2f467((pre:any)=>({...pre,isDisabled:disabled}));
+},[return_queue_table267f0Props?.isDisabled, return_queue_table267f0Props?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "ce697643ace84d8d980a6e32820267f0");
@@ -457,24 +508,44 @@ const Groupreturn_queue_table = ({lockedData={},setLockedData,primaryTableData={
         codeStates['setreturn_queue_table267f0'] = setreturn_queue_table267f0Props,
         codeStates['value_date_return_queue'] = value_date_return_queuee5e11,
         codeStates['setvalue_date_return_queue'] = setvalue_date_return_queuee5e11,
+        codeStates['value_date_return_queuee5e11'] = value_date_return_queuee5e11Props,
+        codeStates['setvalue_date_return_queuee5e11'] = setvalue_date_return_queuee5e11Props,
         codeStates['dr_account_return_queue'] = dr_account_return_queuebdabb,
         codeStates['setdr_account_return_queue'] = setdr_account_return_queuebdabb,
+        codeStates['dr_account_return_queuebdabb'] = dr_account_return_queuebdabbProps,
+        codeStates['setdr_account_return_queuebdabb'] = setdr_account_return_queuebdabbProps,
         codeStates['dr_name_return_queue'] = dr_name_return_queue958c9,
         codeStates['setdr_name_return_queue'] = setdr_name_return_queue958c9,
+        codeStates['dr_name_return_queue958c9'] = dr_name_return_queue958c9Props,
+        codeStates['setdr_name_return_queue958c9'] = setdr_name_return_queue958c9Props,
         codeStates['dr_currency_return_queue'] = dr_currency_return_queuee94b2,
         codeStates['setdr_currency_return_queue'] = setdr_currency_return_queuee94b2,
+        codeStates['dr_currency_return_queuee94b2'] = dr_currency_return_queuee94b2Props,
+        codeStates['setdr_currency_return_queuee94b2'] = setdr_currency_return_queuee94b2Props,
         codeStates['dr_amount_return_queue'] = dr_amount_return_queue2f324,
         codeStates['setdr_amount_return_queue'] = setdr_amount_return_queue2f324,
+        codeStates['dr_amount_return_queue2f324'] = dr_amount_return_queue2f324Props,
+        codeStates['setdr_amount_return_queue2f324'] = setdr_amount_return_queue2f324Props,
         codeStates['cr_account_return_queue'] = cr_account_return_queue21a57,
         codeStates['setcr_account_return_queue'] = setcr_account_return_queue21a57,
+        codeStates['cr_account_return_queue21a57'] = cr_account_return_queue21a57Props,
+        codeStates['setcr_account_return_queue21a57'] = setcr_account_return_queue21a57Props,
         codeStates['cr_name_return_queue'] = cr_name_return_queue13fec,
         codeStates['setcr_name_return_queue'] = setcr_name_return_queue13fec,
+        codeStates['cr_name_return_queue13fec'] = cr_name_return_queue13fecProps,
+        codeStates['setcr_name_return_queue13fec'] = setcr_name_return_queue13fecProps,
         codeStates['cr_currency_return_queue'] = cr_currency_return_queuef37f7,
         codeStates['setcr_currency_return_queue'] = setcr_currency_return_queuef37f7,
+        codeStates['cr_currency_return_queuef37f7'] = cr_currency_return_queuef37f7Props,
+        codeStates['setcr_currency_return_queuef37f7'] = setcr_currency_return_queuef37f7Props,
         codeStates['cr_amount_return_queue'] = cr_amount_return_queue95903,
         codeStates['setcr_amount_return_queue'] = setcr_amount_return_queue95903,
+        codeStates['cr_amount_return_queue95903'] = cr_amount_return_queue95903Props,
+        codeStates['setcr_amount_return_queue95903'] = setcr_amount_return_queue95903Props,
         codeStates['uuid_return_queue'] = uuid_return_queue2f467,
         codeStates['setuuid_return_queue'] = setuuid_return_queue2f467,
+        codeStates['uuid_return_queue2f467'] = uuid_return_queue2f467Props,
+        codeStates['setuuid_return_queue2f467'] = setuuid_return_queue2f467Props,
         codeStates['operational_pending_tab'] = operational_pending_tab67331,
         codeStates['setoperational_pending_tab'] = setoperational_pending_tab67331,
         codeStates['operational_pending_tab67331'] = operational_pending_tab67331Props,

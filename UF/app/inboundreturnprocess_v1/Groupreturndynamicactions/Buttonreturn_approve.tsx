@@ -284,11 +284,15 @@ const Buttonreturn_approve = ({ lockedData, setLockedData, tableData, setTableDa
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (return_approveaa4d9?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!return_approveaa4d9?.trigger) return;
+      if(return_approveaa4d9?.trigger){
       setreturn_approveaa4d9((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[return_approveaa4d9?.trigger])
 
@@ -1114,6 +1118,7 @@ const Buttonreturn_approve = ({ lockedData, setLockedData, tableData, setTableDa
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

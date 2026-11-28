@@ -388,11 +388,15 @@ const Buttonip_055_submit_btn = ({ lockedData, setLockedData, tableData, setTabl
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (ip_055_submit_btnfff0c?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!ip_055_submit_btnfff0c?.trigger) return;
+      if(ip_055_submit_btnfff0c?.trigger){
       setip_055_submit_btnfff0c((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[ip_055_submit_btnfff0c?.trigger])
 

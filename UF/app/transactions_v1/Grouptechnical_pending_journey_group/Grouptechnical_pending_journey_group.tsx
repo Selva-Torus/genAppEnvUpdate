@@ -37,6 +37,8 @@ const Grouptechnical_pending_journey_group = ({lockedData={},setLockedData,prima
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -181,6 +183,7 @@ const Grouptechnical_pending_journey_group = ({lockedData={},setLockedData,prima
   const {technical_pending_journey_groupe4f03, settechnical_pending_journey_groupe4f03}= useContext(TotalContext) as TotalContextProps;
   const {technical_pending_journey_groupe4f03Props, settechnical_pending_journey_groupe4f03Props}= useContext(TotalContext) as TotalContextProps;
   const {technical_pending_journey6601c, settechnical_pending_journey6601c}= useContext(TotalContext) as TotalContextProps;
+  const {technical_pending_journey6601cProps, settechnical_pending_journey6601cProps}= useContext(TotalContext) as TotalContextProps;
   const {notification_pending_tab223c7, setnotification_pending_tab223c7}= useContext(TotalContext) as TotalContextProps;
   const {notification_pending_tab223c7Props, setnotification_pending_tab223c7Props}= useContext(TotalContext) as TotalContextProps;
   const {notification_pending_table45836, setnotification_pending_table45836}= useContext(TotalContext) as TotalContextProps;
@@ -332,6 +335,8 @@ const Grouptechnical_pending_journey_group = ({lockedData={},setLockedData,prima
         codeStates['settechnical_pending_journey_groupe4f03'] = settechnical_pending_journey_groupe4f03Props,
         codeStates['technical_pending_journey'] = technical_pending_journey6601c,
         codeStates['settechnical_pending_journey'] = settechnical_pending_journey6601c,
+        codeStates['technical_pending_journey6601c'] = technical_pending_journey6601cProps,
+        codeStates['settechnical_pending_journey6601c'] = settechnical_pending_journey6601cProps,
         codeStates['notification_pending_tab'] = notification_pending_tab223c7,
         codeStates['setnotification_pending_tab'] = setnotification_pending_tab223c7,
         codeStates['notification_pending_tab223c7'] = notification_pending_tab223c7Props,
@@ -360,6 +365,27 @@ const Grouptechnical_pending_journey_group = ({lockedData={},setLockedData,prima
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(technical_pending_journey_groupe4f03Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    settechnical_pending_journey_groupe4f03Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       settechnical_pending_journey6601c((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = technical_pending_journey_groupe4f03Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = technical_pending_journey_groupe4f03Props?.isDisabled === true;
+      settechnical_pending_journey6601c((pre:any)=>({...pre,isDisabled:disabled}));
+},[technical_pending_journey_groupe4f03Props?.isDisabled, technical_pending_journey_groupe4f03Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -475,6 +501,8 @@ const Grouptechnical_pending_journey_group = ({lockedData={},setLockedData,prima
         codeStates['settechnical_pending_journey_groupe4f03'] = settechnical_pending_journey_groupe4f03Props,
         codeStates['technical_pending_journey'] = technical_pending_journey6601c,
         codeStates['settechnical_pending_journey'] = settechnical_pending_journey6601c,
+        codeStates['technical_pending_journey6601c'] = technical_pending_journey6601cProps,
+        codeStates['settechnical_pending_journey6601c'] = settechnical_pending_journey6601cProps,
         codeStates['notification_pending_tab'] = notification_pending_tab223c7,
         codeStates['setnotification_pending_tab'] = setnotification_pending_tab223c7,
         codeStates['notification_pending_tab223c7'] = notification_pending_tab223c7Props,

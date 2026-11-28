@@ -37,6 +37,8 @@ const Groupenquiry_table = ({lockedData={},setLockedData,primaryTableData={},tab
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -211,16 +213,27 @@ const Groupenquiry_table = ({lockedData={},setLockedData,primaryTableData={},tab
   const {enquiry_tableb3b4e, setenquiry_tableb3b4e}= useContext(TotalContext) as TotalContextProps;
   const {enquiry_tableb3b4eProps, setenquiry_tableb3b4eProps}= useContext(TotalContext) as TotalContextProps;
   const {value_date_enquiryccb63, setvalue_date_enquiryccb63}= useContext(TotalContext) as TotalContextProps;
+  const {value_date_enquiryccb63Props, setvalue_date_enquiryccb63Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_account_enquiry51592, setdr_account_enquiry51592}= useContext(TotalContext) as TotalContextProps;
+  const {dr_account_enquiry51592Props, setdr_account_enquiry51592Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_name_enquiry1f341, setdr_name_enquiry1f341}= useContext(TotalContext) as TotalContextProps;
+  const {dr_name_enquiry1f341Props, setdr_name_enquiry1f341Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_currency_enquiry529c9, setdr_currency_enquiry529c9}= useContext(TotalContext) as TotalContextProps;
+  const {dr_currency_enquiry529c9Props, setdr_currency_enquiry529c9Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_amount_enquiryf15a6, setdr_amount_enquiryf15a6}= useContext(TotalContext) as TotalContextProps;
+  const {dr_amount_enquiryf15a6Props, setdr_amount_enquiryf15a6Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_account_enquiry8fc22, setcr_account_enquiry8fc22}= useContext(TotalContext) as TotalContextProps;
+  const {cr_account_enquiry8fc22Props, setcr_account_enquiry8fc22Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_name_enquiry89e7c, setcr_name_enquiry89e7c}= useContext(TotalContext) as TotalContextProps;
+  const {cr_name_enquiry89e7cProps, setcr_name_enquiry89e7cProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_currency_enquiryaba9a, setcr_currency_enquiryaba9a}= useContext(TotalContext) as TotalContextProps;
+  const {cr_currency_enquiryaba9aProps, setcr_currency_enquiryaba9aProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_amount_enquiry6d821, setcr_amount_enquiry6d821}= useContext(TotalContext) as TotalContextProps;
+  const {cr_amount_enquiry6d821Props, setcr_amount_enquiry6d821Props}= useContext(TotalContext) as TotalContextProps;
   const {uuid_enquiryc00eb, setuuid_enquiryc00eb}= useContext(TotalContext) as TotalContextProps;
+  const {uuid_enquiryc00ebProps, setuuid_enquiryc00ebProps}= useContext(TotalContext) as TotalContextProps;
   const {enquiry_mk_btnd1038, setenquiry_mk_btnd1038}= useContext(TotalContext) as TotalContextProps;
+  const {enquiry_mk_btnd1038Props, setenquiry_mk_btnd1038Props}= useContext(TotalContext) as TotalContextProps;
   const {enquiry_journey_group047c9, setenquiry_journey_group047c9}= useContext(TotalContext) as TotalContextProps;
   const {enquiry_journey_group047c9Props, setenquiry_journey_group047c9Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
@@ -380,6 +393,47 @@ const Groupenquiry_table = ({lockedData={},setLockedData,primaryTableData={},tab
   //////////////
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(enquiry_tableb3b4eProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setenquiry_tableb3b4eProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setvalue_date_enquiryccb63((pre:any)=>({...pre,isDisabled:null}));
+       setdr_account_enquiry51592((pre:any)=>({...pre,isDisabled:null}));
+       setdr_name_enquiry1f341((pre:any)=>({...pre,isDisabled:null}));
+       setdr_currency_enquiry529c9((pre:any)=>({...pre,isDisabled:null}));
+       setdr_amount_enquiryf15a6((pre:any)=>({...pre,isDisabled:null}));
+       setcr_account_enquiry8fc22((pre:any)=>({...pre,isDisabled:null}));
+       setcr_name_enquiry89e7c((pre:any)=>({...pre,isDisabled:null}));
+       setcr_currency_enquiryaba9a((pre:any)=>({...pre,isDisabled:null}));
+       setcr_amount_enquiry6d821((pre:any)=>({...pre,isDisabled:null}));
+       setuuid_enquiryc00eb((pre:any)=>({...pre,isDisabled:null}));
+       setenquiry_mk_btnd1038((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = enquiry_tableb3b4eProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = enquiry_tableb3b4eProps?.isDisabled === true;
+      setvalue_date_enquiryccb63((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_account_enquiry51592((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_name_enquiry1f341((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_currency_enquiry529c9((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_amount_enquiryf15a6((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_account_enquiry8fc22((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_name_enquiry89e7c((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_currency_enquiryaba9a((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_amount_enquiry6d821((pre:any)=>({...pre,isDisabled:disabled}));
+      setuuid_enquiryc00eb((pre:any)=>({...pre,isDisabled:disabled}));
+      setenquiry_mk_btnd1038((pre:any)=>({...pre,isDisabled:disabled}));
+},[enquiry_tableb3b4eProps?.isDisabled, enquiry_tableb3b4eProps?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "964d37d887da458eb9791ed07fdb3b4e");
@@ -514,26 +568,48 @@ const Groupenquiry_table = ({lockedData={},setLockedData,primaryTableData={},tab
         codeStates['setenquiry_tableb3b4e'] = setenquiry_tableb3b4eProps,
         codeStates['value_date_enquiry'] = value_date_enquiryccb63,
         codeStates['setvalue_date_enquiry'] = setvalue_date_enquiryccb63,
+        codeStates['value_date_enquiryccb63'] = value_date_enquiryccb63Props,
+        codeStates['setvalue_date_enquiryccb63'] = setvalue_date_enquiryccb63Props,
         codeStates['dr_account_enquiry'] = dr_account_enquiry51592,
         codeStates['setdr_account_enquiry'] = setdr_account_enquiry51592,
+        codeStates['dr_account_enquiry51592'] = dr_account_enquiry51592Props,
+        codeStates['setdr_account_enquiry51592'] = setdr_account_enquiry51592Props,
         codeStates['dr_name_enquiry'] = dr_name_enquiry1f341,
         codeStates['setdr_name_enquiry'] = setdr_name_enquiry1f341,
+        codeStates['dr_name_enquiry1f341'] = dr_name_enquiry1f341Props,
+        codeStates['setdr_name_enquiry1f341'] = setdr_name_enquiry1f341Props,
         codeStates['dr_currency_enquiry'] = dr_currency_enquiry529c9,
         codeStates['setdr_currency_enquiry'] = setdr_currency_enquiry529c9,
+        codeStates['dr_currency_enquiry529c9'] = dr_currency_enquiry529c9Props,
+        codeStates['setdr_currency_enquiry529c9'] = setdr_currency_enquiry529c9Props,
         codeStates['dr_amount_enquiry'] = dr_amount_enquiryf15a6,
         codeStates['setdr_amount_enquiry'] = setdr_amount_enquiryf15a6,
+        codeStates['dr_amount_enquiryf15a6'] = dr_amount_enquiryf15a6Props,
+        codeStates['setdr_amount_enquiryf15a6'] = setdr_amount_enquiryf15a6Props,
         codeStates['cr_account_enquiry'] = cr_account_enquiry8fc22,
         codeStates['setcr_account_enquiry'] = setcr_account_enquiry8fc22,
+        codeStates['cr_account_enquiry8fc22'] = cr_account_enquiry8fc22Props,
+        codeStates['setcr_account_enquiry8fc22'] = setcr_account_enquiry8fc22Props,
         codeStates['cr_name_enquiry'] = cr_name_enquiry89e7c,
         codeStates['setcr_name_enquiry'] = setcr_name_enquiry89e7c,
+        codeStates['cr_name_enquiry89e7c'] = cr_name_enquiry89e7cProps,
+        codeStates['setcr_name_enquiry89e7c'] = setcr_name_enquiry89e7cProps,
         codeStates['cr_currency_enquiry'] = cr_currency_enquiryaba9a,
         codeStates['setcr_currency_enquiry'] = setcr_currency_enquiryaba9a,
+        codeStates['cr_currency_enquiryaba9a'] = cr_currency_enquiryaba9aProps,
+        codeStates['setcr_currency_enquiryaba9a'] = setcr_currency_enquiryaba9aProps,
         codeStates['cr_amount_enquiry'] = cr_amount_enquiry6d821,
         codeStates['setcr_amount_enquiry'] = setcr_amount_enquiry6d821,
+        codeStates['cr_amount_enquiry6d821'] = cr_amount_enquiry6d821Props,
+        codeStates['setcr_amount_enquiry6d821'] = setcr_amount_enquiry6d821Props,
         codeStates['uuid_enquiry'] = uuid_enquiryc00eb,
         codeStates['setuuid_enquiry'] = setuuid_enquiryc00eb,
+        codeStates['uuid_enquiryc00eb'] = uuid_enquiryc00ebProps,
+        codeStates['setuuid_enquiryc00eb'] = setuuid_enquiryc00ebProps,
         codeStates['enquiry_mk_btn'] = enquiry_mk_btnd1038,
         codeStates['setenquiry_mk_btn'] = setenquiry_mk_btnd1038,
+        codeStates['enquiry_mk_btnd1038'] = enquiry_mk_btnd1038Props,
+        codeStates['setenquiry_mk_btnd1038'] = setenquiry_mk_btnd1038Props,
         codeStates['enquiry_journey_group'] = enquiry_journey_group047c9,
         codeStates['setenquiry_journey_group'] = setenquiry_journey_group047c9,
         codeStates['enquiry_journey_group047c9'] = enquiry_journey_group047c9Props,

@@ -56,6 +56,8 @@ const Groupjourney_details_group = ({lockedData={},setLockedData,primaryTableDat
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = `
 if("response_data" in journey_details_group && journey_details_group.response_data  !=null && journey_details_group.response_data  !=undefined)
 {
@@ -176,25 +178,45 @@ if("message_data" in journey_details_group && journey_details_group.message_data
   const {journey_details_groupd9a0e, setjourney_details_groupd9a0e}= useContext(TotalContext) as TotalContextProps;
   const {journey_details_groupd9a0eProps, setjourney_details_groupd9a0eProps}= useContext(TotalContext) as TotalContextProps;
   const {divider_tope6917, setdivider_tope6917}= useContext(TotalContext) as TotalContextProps;
+  const {divider_tope6917Props, setdivider_tope6917Props}= useContext(TotalContext) as TotalContextProps;
   const {transaction_date_time_label669d7, settransaction_date_time_label669d7}= useContext(TotalContext) as TotalContextProps;
+  const {transaction_date_time_label669d7Props, settransaction_date_time_label669d7Props}= useContext(TotalContext) as TotalContextProps;
   const {processed_by_label542e8, setprocessed_by_label542e8}= useContext(TotalContext) as TotalContextProps;
+  const {processed_by_label542e8Props, setprocessed_by_label542e8Props}= useContext(TotalContext) as TotalContextProps;
   const {trs_created_date14856, settrs_created_date14856}= useContext(TotalContext) as TotalContextProps;
+  const {trs_created_date14856Props, settrs_created_date14856Props}= useContext(TotalContext) as TotalContextProps;
   const {processing_systemd2b69, setprocessing_systemd2b69}= useContext(TotalContext) as TotalContextProps;
+  const {processing_systemd2b69Props, setprocessing_systemd2b69Props}= useContext(TotalContext) as TotalContextProps;
   const {currency_labele21ba, setcurrency_labele21ba}= useContext(TotalContext) as TotalContextProps;
+  const {currency_labele21baProps, setcurrency_labele21baProps}= useContext(TotalContext) as TotalContextProps;
   const {amount_labelfd725, setamount_labelfd725}= useContext(TotalContext) as TotalContextProps;
+  const {amount_labelfd725Props, setamount_labelfd725Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_currency9c8a2, setdr_currency9c8a2}= useContext(TotalContext) as TotalContextProps;
+  const {dr_currency9c8a2Props, setdr_currency9c8a2Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_amount01416, setdr_amount01416}= useContext(TotalContext) as TotalContextProps;
+  const {dr_amount01416Props, setdr_amount01416Props}= useContext(TotalContext) as TotalContextProps;
   const {debit_account_label3b1b7, setdebit_account_label3b1b7}= useContext(TotalContext) as TotalContextProps;
+  const {debit_account_label3b1b7Props, setdebit_account_label3b1b7Props}= useContext(TotalContext) as TotalContextProps;
   const {process_status_labelb6505, setprocess_status_labelb6505}= useContext(TotalContext) as TotalContextProps;
+  const {process_status_labelb6505Props, setprocess_status_labelb6505Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_account36b40, setdr_account36b40}= useContext(TotalContext) as TotalContextProps;
+  const {dr_account36b40Props, setdr_account36b40Props}= useContext(TotalContext) as TotalContextProps;
   const {trs_process_statusa4262, settrs_process_statusa4262}= useContext(TotalContext) as TotalContextProps;
+  const {trs_process_statusa4262Props, settrs_process_statusa4262Props}= useContext(TotalContext) as TotalContextProps;
   const {credit_account_label65c7b, setcredit_account_label65c7b}= useContext(TotalContext) as TotalContextProps;
+  const {credit_account_label65c7bProps, setcredit_account_label65c7bProps}= useContext(TotalContext) as TotalContextProps;
   const {status_labelf3713, setstatus_labelf3713}= useContext(TotalContext) as TotalContextProps;
+  const {status_labelf3713Props, setstatus_labelf3713Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_account500d6, setcr_account500d6}= useContext(TotalContext) as TotalContextProps;
+  const {cr_account500d6Props, setcr_account500d6Props}= useContext(TotalContext) as TotalContextProps;
   const {trs_status88bc7, settrs_status88bc7}= useContext(TotalContext) as TotalContextProps;
+  const {trs_status88bc7Props, settrs_status88bc7Props}= useContext(TotalContext) as TotalContextProps;
   const {divider_bottom8bad5, setdivider_bottom8bad5}= useContext(TotalContext) as TotalContextProps;
+  const {divider_bottom8bad5Props, setdivider_bottom8bad5Props}= useContext(TotalContext) as TotalContextProps;
   const {view_msg_data_btne6a88, setview_msg_data_btne6a88}= useContext(TotalContext) as TotalContextProps;
+  const {view_msg_data_btne6a88Props, setview_msg_data_btne6a88Props}= useContext(TotalContext) as TotalContextProps;
   const {view_tran_log_btn9cd8c, setview_tran_log_btn9cd8c}= useContext(TotalContext) as TotalContextProps;
+  const {view_tran_log_btn9cd8cProps, setview_tran_log_btn9cd8cProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -448,48 +470,147 @@ if("message_data" in journey_details_group && journey_details_group.message_data
         codeStates['setjourney_details_groupd9a0e'] = setjourney_details_groupd9a0eProps,
         codeStates['divider_top'] = divider_tope6917,
         codeStates['setdivider_top'] = setdivider_tope6917,
+        codeStates['divider_tope6917'] = divider_tope6917Props,
+        codeStates['setdivider_tope6917'] = setdivider_tope6917Props,
         codeStates['transaction_date_time_label'] = transaction_date_time_label669d7,
         codeStates['settransaction_date_time_label'] = settransaction_date_time_label669d7,
+        codeStates['transaction_date_time_label669d7'] = transaction_date_time_label669d7Props,
+        codeStates['settransaction_date_time_label669d7'] = settransaction_date_time_label669d7Props,
         codeStates['processed_by_label'] = processed_by_label542e8,
         codeStates['setprocessed_by_label'] = setprocessed_by_label542e8,
+        codeStates['processed_by_label542e8'] = processed_by_label542e8Props,
+        codeStates['setprocessed_by_label542e8'] = setprocessed_by_label542e8Props,
         codeStates['trs_created_date'] = trs_created_date14856,
         codeStates['settrs_created_date'] = settrs_created_date14856,
+        codeStates['trs_created_date14856'] = trs_created_date14856Props,
+        codeStates['settrs_created_date14856'] = settrs_created_date14856Props,
         codeStates['processing_system'] = processing_systemd2b69,
         codeStates['setprocessing_system'] = setprocessing_systemd2b69,
+        codeStates['processing_systemd2b69'] = processing_systemd2b69Props,
+        codeStates['setprocessing_systemd2b69'] = setprocessing_systemd2b69Props,
         codeStates['currency_label'] = currency_labele21ba,
         codeStates['setcurrency_label'] = setcurrency_labele21ba,
+        codeStates['currency_labele21ba'] = currency_labele21baProps,
+        codeStates['setcurrency_labele21ba'] = setcurrency_labele21baProps,
         codeStates['amount_label'] = amount_labelfd725,
         codeStates['setamount_label'] = setamount_labelfd725,
+        codeStates['amount_labelfd725'] = amount_labelfd725Props,
+        codeStates['setamount_labelfd725'] = setamount_labelfd725Props,
         codeStates['dr_currency'] = dr_currency9c8a2,
         codeStates['setdr_currency'] = setdr_currency9c8a2,
+        codeStates['dr_currency9c8a2'] = dr_currency9c8a2Props,
+        codeStates['setdr_currency9c8a2'] = setdr_currency9c8a2Props,
         codeStates['dr_amount'] = dr_amount01416,
         codeStates['setdr_amount'] = setdr_amount01416,
+        codeStates['dr_amount01416'] = dr_amount01416Props,
+        codeStates['setdr_amount01416'] = setdr_amount01416Props,
         codeStates['debit_account_label'] = debit_account_label3b1b7,
         codeStates['setdebit_account_label'] = setdebit_account_label3b1b7,
+        codeStates['debit_account_label3b1b7'] = debit_account_label3b1b7Props,
+        codeStates['setdebit_account_label3b1b7'] = setdebit_account_label3b1b7Props,
         codeStates['process_status_label'] = process_status_labelb6505,
         codeStates['setprocess_status_label'] = setprocess_status_labelb6505,
+        codeStates['process_status_labelb6505'] = process_status_labelb6505Props,
+        codeStates['setprocess_status_labelb6505'] = setprocess_status_labelb6505Props,
         codeStates['dr_account'] = dr_account36b40,
         codeStates['setdr_account'] = setdr_account36b40,
+        codeStates['dr_account36b40'] = dr_account36b40Props,
+        codeStates['setdr_account36b40'] = setdr_account36b40Props,
         codeStates['trs_process_status'] = trs_process_statusa4262,
         codeStates['settrs_process_status'] = settrs_process_statusa4262,
+        codeStates['trs_process_statusa4262'] = trs_process_statusa4262Props,
+        codeStates['settrs_process_statusa4262'] = settrs_process_statusa4262Props,
         codeStates['credit_account_label'] = credit_account_label65c7b,
         codeStates['setcredit_account_label'] = setcredit_account_label65c7b,
+        codeStates['credit_account_label65c7b'] = credit_account_label65c7bProps,
+        codeStates['setcredit_account_label65c7b'] = setcredit_account_label65c7bProps,
         codeStates['status_label'] = status_labelf3713,
         codeStates['setstatus_label'] = setstatus_labelf3713,
+        codeStates['status_labelf3713'] = status_labelf3713Props,
+        codeStates['setstatus_labelf3713'] = setstatus_labelf3713Props,
         codeStates['cr_account'] = cr_account500d6,
         codeStates['setcr_account'] = setcr_account500d6,
+        codeStates['cr_account500d6'] = cr_account500d6Props,
+        codeStates['setcr_account500d6'] = setcr_account500d6Props,
         codeStates['trs_status'] = trs_status88bc7,
         codeStates['settrs_status'] = settrs_status88bc7,
+        codeStates['trs_status88bc7'] = trs_status88bc7Props,
+        codeStates['settrs_status88bc7'] = settrs_status88bc7Props,
         codeStates['divider_bottom'] = divider_bottom8bad5,
         codeStates['setdivider_bottom'] = setdivider_bottom8bad5,
+        codeStates['divider_bottom8bad5'] = divider_bottom8bad5Props,
+        codeStates['setdivider_bottom8bad5'] = setdivider_bottom8bad5Props,
         codeStates['view_msg_data_btn'] = view_msg_data_btne6a88,
         codeStates['setview_msg_data_btn'] = setview_msg_data_btne6a88,
+        codeStates['view_msg_data_btne6a88'] = view_msg_data_btne6a88Props,
+        codeStates['setview_msg_data_btne6a88'] = setview_msg_data_btne6a88Props,
         codeStates['view_tran_log_btn'] = view_tran_log_btn9cd8c,
         codeStates['setview_tran_log_btn'] = setview_tran_log_btn9cd8c,
+        codeStates['view_tran_log_btn9cd8c'] = view_tran_log_btn9cd8cProps,
+        codeStates['setview_tran_log_btn9cd8c'] = setview_tran_log_btn9cd8cProps,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(journey_details_groupd9a0eProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setjourney_details_groupd9a0eProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setdivider_tope6917((pre:any)=>({...pre,isDisabled:null}));
+       settransaction_date_time_label669d7((pre:any)=>({...pre,isDisabled:null}));
+       setprocessed_by_label542e8((pre:any)=>({...pre,isDisabled:null}));
+       settrs_created_date14856((pre:any)=>({...pre,isDisabled:null}));
+       setprocessing_systemd2b69((pre:any)=>({...pre,isDisabled:null}));
+       setcurrency_labele21ba((pre:any)=>({...pre,isDisabled:null}));
+       setamount_labelfd725((pre:any)=>({...pre,isDisabled:null}));
+       setdr_currency9c8a2((pre:any)=>({...pre,isDisabled:null}));
+       setdr_amount01416((pre:any)=>({...pre,isDisabled:null}));
+       setdebit_account_label3b1b7((pre:any)=>({...pre,isDisabled:null}));
+       setprocess_status_labelb6505((pre:any)=>({...pre,isDisabled:null}));
+       setdr_account36b40((pre:any)=>({...pre,isDisabled:null}));
+       settrs_process_statusa4262((pre:any)=>({...pre,isDisabled:null}));
+       setcredit_account_label65c7b((pre:any)=>({...pre,isDisabled:null}));
+       setstatus_labelf3713((pre:any)=>({...pre,isDisabled:null}));
+       setcr_account500d6((pre:any)=>({...pre,isDisabled:null}));
+       settrs_status88bc7((pre:any)=>({...pre,isDisabled:null}));
+       setdivider_bottom8bad5((pre:any)=>({...pre,isDisabled:null}));
+       setview_msg_data_btne6a88((pre:any)=>({...pre,isDisabled:null}));
+       setview_tran_log_btn9cd8c((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = journey_details_groupd9a0eProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = journey_details_groupd9a0eProps?.isDisabled === true;
+      setdivider_tope6917((pre:any)=>({...pre,isDisabled:disabled}));
+      settransaction_date_time_label669d7((pre:any)=>({...pre,isDisabled:disabled}));
+      setprocessed_by_label542e8((pre:any)=>({...pre,isDisabled:disabled}));
+      settrs_created_date14856((pre:any)=>({...pre,isDisabled:disabled}));
+      setprocessing_systemd2b69((pre:any)=>({...pre,isDisabled:disabled}));
+      setcurrency_labele21ba((pre:any)=>({...pre,isDisabled:disabled}));
+      setamount_labelfd725((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_currency9c8a2((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_amount01416((pre:any)=>({...pre,isDisabled:disabled}));
+      setdebit_account_label3b1b7((pre:any)=>({...pre,isDisabled:disabled}));
+      setprocess_status_labelb6505((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_account36b40((pre:any)=>({...pre,isDisabled:disabled}));
+      settrs_process_statusa4262((pre:any)=>({...pre,isDisabled:disabled}));
+      setcredit_account_label65c7b((pre:any)=>({...pre,isDisabled:disabled}));
+      setstatus_labelf3713((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_account500d6((pre:any)=>({...pre,isDisabled:disabled}));
+      settrs_status88bc7((pre:any)=>({...pre,isDisabled:disabled}));
+      setdivider_bottom8bad5((pre:any)=>({...pre,isDisabled:disabled}));
+      setview_msg_data_btne6a88((pre:any)=>({...pre,isDisabled:disabled}));
+      setview_tran_log_btn9cd8c((pre:any)=>({...pre,isDisabled:disabled}));
+},[journey_details_groupd9a0eProps?.isDisabled, journey_details_groupd9a0eProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -529,44 +650,84 @@ if("message_data" in journey_details_group && journey_details_group.message_data
         codeStates['setjourney_details_groupd9a0e'] = setjourney_details_groupd9a0eProps,
         codeStates['divider_top'] = divider_tope6917,
         codeStates['setdivider_top'] = setdivider_tope6917,
+        codeStates['divider_tope6917'] = divider_tope6917Props,
+        codeStates['setdivider_tope6917'] = setdivider_tope6917Props,
         codeStates['transaction_date_time_label'] = transaction_date_time_label669d7,
         codeStates['settransaction_date_time_label'] = settransaction_date_time_label669d7,
+        codeStates['transaction_date_time_label669d7'] = transaction_date_time_label669d7Props,
+        codeStates['settransaction_date_time_label669d7'] = settransaction_date_time_label669d7Props,
         codeStates['processed_by_label'] = processed_by_label542e8,
         codeStates['setprocessed_by_label'] = setprocessed_by_label542e8,
+        codeStates['processed_by_label542e8'] = processed_by_label542e8Props,
+        codeStates['setprocessed_by_label542e8'] = setprocessed_by_label542e8Props,
         codeStates['trs_created_date'] = trs_created_date14856,
         codeStates['settrs_created_date'] = settrs_created_date14856,
+        codeStates['trs_created_date14856'] = trs_created_date14856Props,
+        codeStates['settrs_created_date14856'] = settrs_created_date14856Props,
         codeStates['processing_system'] = processing_systemd2b69,
         codeStates['setprocessing_system'] = setprocessing_systemd2b69,
+        codeStates['processing_systemd2b69'] = processing_systemd2b69Props,
+        codeStates['setprocessing_systemd2b69'] = setprocessing_systemd2b69Props,
         codeStates['currency_label'] = currency_labele21ba,
         codeStates['setcurrency_label'] = setcurrency_labele21ba,
+        codeStates['currency_labele21ba'] = currency_labele21baProps,
+        codeStates['setcurrency_labele21ba'] = setcurrency_labele21baProps,
         codeStates['amount_label'] = amount_labelfd725,
         codeStates['setamount_label'] = setamount_labelfd725,
+        codeStates['amount_labelfd725'] = amount_labelfd725Props,
+        codeStates['setamount_labelfd725'] = setamount_labelfd725Props,
         codeStates['dr_currency'] = dr_currency9c8a2,
         codeStates['setdr_currency'] = setdr_currency9c8a2,
+        codeStates['dr_currency9c8a2'] = dr_currency9c8a2Props,
+        codeStates['setdr_currency9c8a2'] = setdr_currency9c8a2Props,
         codeStates['dr_amount'] = dr_amount01416,
         codeStates['setdr_amount'] = setdr_amount01416,
+        codeStates['dr_amount01416'] = dr_amount01416Props,
+        codeStates['setdr_amount01416'] = setdr_amount01416Props,
         codeStates['debit_account_label'] = debit_account_label3b1b7,
         codeStates['setdebit_account_label'] = setdebit_account_label3b1b7,
+        codeStates['debit_account_label3b1b7'] = debit_account_label3b1b7Props,
+        codeStates['setdebit_account_label3b1b7'] = setdebit_account_label3b1b7Props,
         codeStates['process_status_label'] = process_status_labelb6505,
         codeStates['setprocess_status_label'] = setprocess_status_labelb6505,
+        codeStates['process_status_labelb6505'] = process_status_labelb6505Props,
+        codeStates['setprocess_status_labelb6505'] = setprocess_status_labelb6505Props,
         codeStates['dr_account'] = dr_account36b40,
         codeStates['setdr_account'] = setdr_account36b40,
+        codeStates['dr_account36b40'] = dr_account36b40Props,
+        codeStates['setdr_account36b40'] = setdr_account36b40Props,
         codeStates['trs_process_status'] = trs_process_statusa4262,
         codeStates['settrs_process_status'] = settrs_process_statusa4262,
+        codeStates['trs_process_statusa4262'] = trs_process_statusa4262Props,
+        codeStates['settrs_process_statusa4262'] = settrs_process_statusa4262Props,
         codeStates['credit_account_label'] = credit_account_label65c7b,
         codeStates['setcredit_account_label'] = setcredit_account_label65c7b,
+        codeStates['credit_account_label65c7b'] = credit_account_label65c7bProps,
+        codeStates['setcredit_account_label65c7b'] = setcredit_account_label65c7bProps,
         codeStates['status_label'] = status_labelf3713,
         codeStates['setstatus_label'] = setstatus_labelf3713,
+        codeStates['status_labelf3713'] = status_labelf3713Props,
+        codeStates['setstatus_labelf3713'] = setstatus_labelf3713Props,
         codeStates['cr_account'] = cr_account500d6,
         codeStates['setcr_account'] = setcr_account500d6,
+        codeStates['cr_account500d6'] = cr_account500d6Props,
+        codeStates['setcr_account500d6'] = setcr_account500d6Props,
         codeStates['trs_status'] = trs_status88bc7,
         codeStates['settrs_status'] = settrs_status88bc7,
+        codeStates['trs_status88bc7'] = trs_status88bc7Props,
+        codeStates['settrs_status88bc7'] = settrs_status88bc7Props,
         codeStates['divider_bottom'] = divider_bottom8bad5,
         codeStates['setdivider_bottom'] = setdivider_bottom8bad5,
+        codeStates['divider_bottom8bad5'] = divider_bottom8bad5Props,
+        codeStates['setdivider_bottom8bad5'] = setdivider_bottom8bad5Props,
         codeStates['view_msg_data_btn'] = view_msg_data_btne6a88,
         codeStates['setview_msg_data_btn'] = setview_msg_data_btne6a88,
+        codeStates['view_msg_data_btne6a88'] = view_msg_data_btne6a88Props,
+        codeStates['setview_msg_data_btne6a88'] = setview_msg_data_btne6a88Props,
         codeStates['view_tran_log_btn'] = view_tran_log_btn9cd8c,
         codeStates['setview_tran_log_btn'] = setview_tran_log_btn9cd8c,
+        codeStates['view_tran_log_btn9cd8c'] = view_tran_log_btn9cd8cProps,
+        codeStates['setview_tran_log_btn9cd8c'] = setview_tran_log_btn9cd8cProps,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

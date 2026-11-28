@@ -163,6 +163,18 @@ const Buttoninves_req_camt110_mk_initiate_btn = ({ mainData,lockedData,setLocked
   const {reason_description6d274, setreason_description6d274}= useContext(TotalContext) as TotalContextProps;
   //////////////
 
+  const pendingAutoSearch = useRef(false);
+
+  // keep update group state in ref to access latest state value
+  const inves_req_camt110_tablefa00eRef = useRef(inves_req_camt110_tablefa00e);
+  useEffect(() => {
+    inves_req_camt110_tablefa00eRef.current = inves_req_camt110_tablefa00e;
+    if(pendingAutoSearch.current){
+      pendingAutoSearch.current = false;
+      handleClick();
+    }
+  }, [inves_req_camt110_tablefa00e]);
+
 
   const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
   let customCode:any;
@@ -295,15 +307,39 @@ const Buttoninves_req_camt110_mk_initiate_btn = ({ mainData,lockedData,setLocked
 
   useEffect(()=>{
     handleMapper();
-    eventBus.on("triggerButton", (id:any) => {
+    const handler = (id:any) => {
       if (id === "inves_req_camt110_mk_initiate_btn3da3f") {
         handleClick();
       }
-    });
+    };
+    eventBus.on("triggerButton", handler);
+    eventBus.emit("buttonReady", "inves_req_camt110_mk_initiate_btn3da3f");
+    return () => {
+      eventBus.off("triggerButton", handler);
+    };
   },[currentToken,memoryVariables])
+
+
+  useEffect(()=>{
+    if (!inves_req_camt110_mk_initiate_btn3da3f?.trigger) return;
+      if(inves_req_camt110_mk_initiate_btn3da3f?.trigger){
+      setinves_req_camt110_mk_initiate_btn3da3f((prev:any) => ({...prev, trigger: false}));
+      (async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
+    }
+  },[inves_req_camt110_mk_initiate_btn3da3f?.trigger])
 
   useEffect(()=>{
     setShowProfileAsModalOpen2(false)
+    if(inves_req_camt110_mk_initiate_btn3da3f?.refresh){
+    (async()=>{
+      await handleMapper();
+      pendingAutoSearch.current = true;
+    })();
+    }
   },[inves_req_camt110_mk_initiate_btn3da3f?.refresh])
 
 

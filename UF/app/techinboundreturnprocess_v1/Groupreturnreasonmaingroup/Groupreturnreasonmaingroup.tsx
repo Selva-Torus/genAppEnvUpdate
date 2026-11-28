@@ -38,6 +38,8 @@ const Groupreturnreasonmaingroup = ({lockedData={},setLockedData,primaryTableDat
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -184,6 +186,29 @@ const Groupreturnreasonmaingroup = ({lockedData={},setLockedData,primaryTableDat
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(returnreasonmaingroup382bcProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setreturnreasonmaingroup382bcProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setreturnreasonsubgroupf68e5((pre:any)=>({...pre,isDisabled:null}));
+       setreturndynamicactionsc7672((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = returnreasonmaingroup382bcProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = returnreasonmaingroup382bcProps?.isDisabled === true;
+      setreturnreasonsubgroupf68e5((pre:any)=>({...pre,isDisabled:disabled}));
+      setreturndynamicactionsc7672((pre:any)=>({...pre,isDisabled:disabled}));
+},[returnreasonmaingroup382bcProps?.isDisabled, returnreasonmaingroup382bcProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();

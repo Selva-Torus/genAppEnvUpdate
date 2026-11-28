@@ -37,6 +37,8 @@ const Groupline_chart_group = ({lockedData={},setLockedData,primaryTableData={},
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -137,6 +139,7 @@ const Groupline_chart_group = ({lockedData={},setLockedData,primaryTableData={},
   const {line_chart_group61ee8, setline_chart_group61ee8}= useContext(TotalContext) as TotalContextProps;
   const {line_chart_group61ee8Props, setline_chart_group61ee8Props}= useContext(TotalContext) as TotalContextProps;
   const {linechartdd99a, setlinechartdd99a}= useContext(TotalContext) as TotalContextProps;
+  const {linechartdd99aProps, setlinechartdd99aProps}= useContext(TotalContext) as TotalContextProps;
   const {bar_chart_group737a3, setbar_chart_group737a3}= useContext(TotalContext) as TotalContextProps;
   const {bar_chart_group737a3Props, setbar_chart_group737a3Props}= useContext(TotalContext) as TotalContextProps;
   const {pie_chart_group15067, setpie_chart_group15067}= useContext(TotalContext) as TotalContextProps;
@@ -234,6 +237,8 @@ const Groupline_chart_group = ({lockedData={},setLockedData,primaryTableData={},
         codeStates['setline_chart_group61ee8'] = setline_chart_group61ee8Props,
         codeStates['linechart'] = linechartdd99a,
         codeStates['setlinechart'] = setlinechartdd99a,
+        codeStates['linechartdd99a'] = linechartdd99aProps,
+        codeStates['setlinechartdd99a'] = setlinechartdd99aProps,
         codeStates['bar_chart_group'] = bar_chart_group737a3,
         codeStates['setbar_chart_group'] = setbar_chart_group737a3,
         codeStates['bar_chart_group737a3'] = bar_chart_group737a3Props,
@@ -250,6 +255,27 @@ const Groupline_chart_group = ({lockedData={},setLockedData,primaryTableData={},
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(line_chart_group61ee8Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setline_chart_group61ee8Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setlinechartdd99a((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = line_chart_group61ee8Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = line_chart_group61ee8Props?.isDisabled === true;
+      setlinechartdd99a((pre:any)=>({...pre,isDisabled:disabled}));
+},[line_chart_group61ee8Props?.isDisabled, line_chart_group61ee8Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -317,6 +343,8 @@ const Groupline_chart_group = ({lockedData={},setLockedData,primaryTableData={},
         codeStates['setline_chart_group61ee8'] = setline_chart_group61ee8Props,
         codeStates['linechart'] = linechartdd99a,
         codeStates['setlinechart'] = setlinechartdd99a,
+        codeStates['linechartdd99a'] = linechartdd99aProps,
+        codeStates['setlinechartdd99a'] = setlinechartdd99aProps,
         codeStates['bar_chart_group'] = bar_chart_group737a3,
         codeStates['setbar_chart_group'] = setbar_chart_group737a3,
         codeStates['bar_chart_group737a3'] = bar_chart_group737a3Props,

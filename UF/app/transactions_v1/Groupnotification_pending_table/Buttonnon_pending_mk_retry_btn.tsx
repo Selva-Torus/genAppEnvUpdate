@@ -179,6 +179,18 @@ const Buttonnon_pending_mk_retry_btn = ({ mainData,lockedData,setLockedData,prim
   const {enquiry_journey_group047c9Props, setenquiry_journey_group047c9Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
 
+  const pendingAutoSearch = useRef(false);
+
+  // keep update group state in ref to access latest state value
+  const notification_pending_table45836Ref = useRef(notification_pending_table45836);
+  useEffect(() => {
+    notification_pending_table45836Ref.current = notification_pending_table45836;
+    if(pendingAutoSearch.current){
+      pendingAutoSearch.current = false;
+      handleClick();
+    }
+  }, [notification_pending_table45836]);
+
 
   const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
   let customCode:any;
@@ -345,14 +357,38 @@ const Buttonnon_pending_mk_retry_btn = ({ mainData,lockedData,setLockedData,prim
 
   useEffect(()=>{
     handleMapper();
-    eventBus.on("triggerButton", (id:any) => {
+    const handler = (id:any) => {
       if (id === "non_pending_mk_retry_btnf5b0b") {
         handleClick();
       }
-    });
+    };
+    eventBus.on("triggerButton", handler);
+    eventBus.emit("buttonReady", "non_pending_mk_retry_btnf5b0b");
+    return () => {
+      eventBus.off("triggerButton", handler);
+    };
   },[currentToken,memoryVariables])
 
+
   useEffect(()=>{
+    if (!non_pending_mk_retry_btnf5b0b?.trigger) return;
+      if(non_pending_mk_retry_btnf5b0b?.trigger){
+      setnon_pending_mk_retry_btnf5b0b((prev:any) => ({...prev, trigger: false}));
+      (async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
+    }
+  },[non_pending_mk_retry_btnf5b0b?.trigger])
+
+  useEffect(()=>{
+    if(non_pending_mk_retry_btnf5b0b?.refresh){
+    (async()=>{
+      await handleMapper();
+      pendingAutoSearch.current = true;
+    })();
+    }
   },[non_pending_mk_retry_btnf5b0b?.refresh])
 
 

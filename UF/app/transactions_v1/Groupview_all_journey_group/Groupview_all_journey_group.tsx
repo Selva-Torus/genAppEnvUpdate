@@ -37,6 +37,8 @@ const Groupview_all_journey_group = ({lockedData={},setLockedData,primaryTableDa
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -151,6 +153,7 @@ const Groupview_all_journey_group = ({lockedData={},setLockedData,primaryTableDa
   const {view_all_journey_group67ce4, setview_all_journey_group67ce4}= useContext(TotalContext) as TotalContextProps;
   const {view_all_journey_group67ce4Props, setview_all_journey_group67ce4Props}= useContext(TotalContext) as TotalContextProps;
   const {view_all_journeyd3ae9, setview_all_journeyd3ae9}= useContext(TotalContext) as TotalContextProps;
+  const {view_all_journeyd3ae9Props, setview_all_journeyd3ae9Props}= useContext(TotalContext) as TotalContextProps;
   const {failure_queue_tab69f01, setfailure_queue_tab69f01}= useContext(TotalContext) as TotalContextProps;
   const {failure_queue_tab69f01Props, setfailure_queue_tab69f01Props}= useContext(TotalContext) as TotalContextProps;
   const {failure_queue_tablea476f, setfailure_queue_tablea476f}= useContext(TotalContext) as TotalContextProps;
@@ -272,6 +275,8 @@ const Groupview_all_journey_group = ({lockedData={},setLockedData,primaryTableDa
         codeStates['setview_all_journey_group67ce4'] = setview_all_journey_group67ce4Props,
         codeStates['view_all_journey'] = view_all_journeyd3ae9,
         codeStates['setview_all_journey'] = setview_all_journeyd3ae9,
+        codeStates['view_all_journeyd3ae9'] = view_all_journeyd3ae9Props,
+        codeStates['setview_all_journeyd3ae9'] = setview_all_journeyd3ae9Props,
         codeStates['failure_queue_tab'] = failure_queue_tab69f01,
         codeStates['setfailure_queue_tab'] = setfailure_queue_tab69f01,
         codeStates['failure_queue_tab69f01'] = failure_queue_tab69f01Props,
@@ -361,6 +366,27 @@ const Groupview_all_journey_group = ({lockedData={},setLockedData,primaryTableDa
     } 
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(view_all_journey_group67ce4Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setview_all_journey_group67ce4Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setview_all_journeyd3ae9((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = view_all_journey_group67ce4Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = view_all_journey_group67ce4Props?.isDisabled === true;
+      setview_all_journeyd3ae9((pre:any)=>({...pre,isDisabled:disabled}));
+},[view_all_journey_group67ce4Props?.isDisabled, view_all_journey_group67ce4Props?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "2d439c34493f4559866a2ed55ea67ce4");
@@ -415,6 +441,8 @@ const Groupview_all_journey_group = ({lockedData={},setLockedData,primaryTableDa
         codeStates['setview_all_journey_group67ce4'] = setview_all_journey_group67ce4Props,
         codeStates['view_all_journey'] = view_all_journeyd3ae9,
         codeStates['setview_all_journey'] = setview_all_journeyd3ae9,
+        codeStates['view_all_journeyd3ae9'] = view_all_journeyd3ae9Props,
+        codeStates['setview_all_journeyd3ae9'] = setview_all_journeyd3ae9Props,
         codeStates['failure_queue_tab'] = failure_queue_tab69f01,
         codeStates['setfailure_queue_tab'] = setfailure_queue_tab69f01,
         codeStates['failure_queue_tab69f01'] = failure_queue_tab69f01Props,

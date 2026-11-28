@@ -284,11 +284,15 @@ const Buttontech_return_approve = ({ lockedData, setLockedData, tableData, setTa
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (tech_return_approve71c38?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!tech_return_approve71c38?.trigger) return;
+      if(tech_return_approve71c38?.trigger){
       settech_return_approve71c38((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[tech_return_approve71c38?.trigger])
 
@@ -1144,6 +1148,7 @@ const Buttontech_return_approve = ({ lockedData, setLockedData, tableData, setTa
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

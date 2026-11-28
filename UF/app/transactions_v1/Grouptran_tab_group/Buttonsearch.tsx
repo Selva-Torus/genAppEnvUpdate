@@ -380,11 +380,15 @@ const Buttonsearch = ({ lockedData, setLockedData, tableData, setTableData, prim
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (search14cf0?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!search14cf0?.trigger) return;
+      if(search14cf0?.trigger){
       setsearch14cf0((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[search14cf0?.trigger])
 

@@ -38,6 +38,8 @@ const Groupop_nf_camt110_tab_header = ({lockedData={},setLockedData,primaryTable
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -349,6 +351,29 @@ const Groupop_nf_camt110_tab_header = ({lockedData={},setLockedData,primaryTable
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(op_nf_camt110_tab_header4fa71Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setop_nf_camt110_tab_header4fa71Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setop_camt110_simulator_sub_group6f9ed((pre:any)=>({...pre,isDisabled:null}));
+       setop_110_dynamicactionmaingroup4acc0((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = op_nf_camt110_tab_header4fa71Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = op_nf_camt110_tab_header4fa71Props?.isDisabled === true;
+      setop_camt110_simulator_sub_group6f9ed((pre:any)=>({...pre,isDisabled:disabled}));
+      setop_110_dynamicactionmaingroup4acc0((pre:any)=>({...pre,isDisabled:disabled}));
+},[op_nf_camt110_tab_header4fa71Props?.isDisabled, op_nf_camt110_tab_header4fa71Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();

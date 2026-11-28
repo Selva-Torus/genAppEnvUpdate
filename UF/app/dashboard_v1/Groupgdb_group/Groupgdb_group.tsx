@@ -37,6 +37,8 @@ const Groupgdb_group = ({lockedData={},setLockedData,primaryTableData={},tableDa
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -119,6 +121,7 @@ const Groupgdb_group = ({lockedData={},setLockedData,primaryTableData={},tableDa
   const {gdb_group5384d, setgdb_group5384d}= useContext(TotalContext) as TotalContextProps;
   const {gdb_group5384dProps, setgdb_group5384dProps}= useContext(TotalContext) as TotalContextProps;
   const {tab_group65b41, settab_group65b41}= useContext(TotalContext) as TotalContextProps;
+  const {tab_group65b41Props, settab_group65b41Props}= useContext(TotalContext) as TotalContextProps;
   const {tab_header04820, settab_header04820}= useContext(TotalContext) as TotalContextProps;
   const {tab_header04820Props, settab_header04820Props}= useContext(TotalContext) as TotalContextProps;
   const {tab_grpe63f4, settab_grpe63f4}= useContext(TotalContext) as TotalContextProps;
@@ -200,6 +203,8 @@ const Groupgdb_group = ({lockedData={},setLockedData,primaryTableData={},tableDa
         codeStates['setgdb_group5384d'] = setgdb_group5384dProps,
         codeStates['tab_group'] = tab_group65b41,
         codeStates['settab_group'] = settab_group65b41,
+        codeStates['tab_group65b41'] = tab_group65b41Props,
+        codeStates['settab_group65b41'] = settab_group65b41Props,
         codeStates['tab_header'] = tab_header04820,
         codeStates['settab_header'] = settab_header04820,
         codeStates['tab_header04820'] = tab_header04820Props,
@@ -241,6 +246,27 @@ const Groupgdb_group = ({lockedData={},setLockedData,primaryTableData={},tableDa
     } 
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(gdb_group5384dProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setgdb_group5384dProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       settab_group65b41((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = gdb_group5384dProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = gdb_group5384dProps?.isDisabled === true;
+      settab_group65b41((pre:any)=>({...pre,isDisabled:disabled}));
+},[gdb_group5384dProps?.isDisabled, gdb_group5384dProps?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "8b988746e8524f30949c4bbfc355384d");
@@ -279,6 +305,8 @@ const Groupgdb_group = ({lockedData={},setLockedData,primaryTableData={},tableDa
         codeStates['setgdb_group5384d'] = setgdb_group5384dProps,
         codeStates['tab_group'] = tab_group65b41,
         codeStates['settab_group'] = settab_group65b41,
+        codeStates['tab_group65b41'] = tab_group65b41Props,
+        codeStates['settab_group65b41'] = settab_group65b41Props,
         codeStates['tab_header'] = tab_header04820,
         codeStates['settab_header'] = settab_header04820,
         codeStates['tab_header04820'] = tab_header04820Props,

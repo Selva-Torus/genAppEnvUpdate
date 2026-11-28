@@ -50,6 +50,8 @@ const Groupmain_group = ({lockedData={},setLockedData,primaryTableData={},tableD
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -134,19 +136,33 @@ const Groupmain_group = ({lockedData={},setLockedData,primaryTableData={},tableD
   const {main_group746bf, setmain_group746bf}= useContext(TotalContext) as TotalContextProps;
   const {main_group746bfProps, setmain_group746bfProps}= useContext(TotalContext) as TotalContextProps;
   const {search_label130a2, setsearch_label130a2}= useContext(TotalContext) as TotalContextProps;
+  const {search_label130a2Props, setsearch_label130a2Props}= useContext(TotalContext) as TotalContextProps;
   const {top_dividerdea5b, settop_dividerdea5b}= useContext(TotalContext) as TotalContextProps;
+  const {top_dividerdea5bProps, settop_dividerdea5bProps}= useContext(TotalContext) as TotalContextProps;
   const {trs_created_date28cb9, settrs_created_date28cb9}= useContext(TotalContext) as TotalContextProps;
+  const {trs_created_date28cb9Props, settrs_created_date28cb9Props}= useContext(TotalContext) as TotalContextProps;
   const {uuida0e9e, setuuida0e9e}= useContext(TotalContext) as TotalContextProps;
+  const {uuida0e9eProps, setuuida0e9eProps}= useContext(TotalContext) as TotalContextProps;
   const {debtor_account_no1b62b, setdebtor_account_no1b62b}= useContext(TotalContext) as TotalContextProps;
+  const {debtor_account_no1b62bProps, setdebtor_account_no1b62bProps}= useContext(TotalContext) as TotalContextProps;
   const {debtor_name908b6, setdebtor_name908b6}= useContext(TotalContext) as TotalContextProps;
+  const {debtor_name908b6Props, setdebtor_name908b6Props}= useContext(TotalContext) as TotalContextProps;
   const {creditor_account_no14a5f, setcreditor_account_no14a5f}= useContext(TotalContext) as TotalContextProps;
+  const {creditor_account_no14a5fProps, setcreditor_account_no14a5fProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_name1ecf4, setcr_name1ecf4}= useContext(TotalContext) as TotalContextProps;
+  const {cr_name1ecf4Props, setcr_name1ecf4Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_currencydbebf, setcr_currencydbebf}= useContext(TotalContext) as TotalContextProps;
+  const {cr_currencydbebfProps, setcr_currencydbebfProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_amounta1974, setcr_amounta1974}= useContext(TotalContext) as TotalContextProps;
+  const {cr_amounta1974Props, setcr_amounta1974Props}= useContext(TotalContext) as TotalContextProps;
   const {message_codefa765, setmessage_codefa765}= useContext(TotalContext) as TotalContextProps;
+  const {message_codefa765Props, setmessage_codefa765Props}= useContext(TotalContext) as TotalContextProps;
   const {bottom_divideradc51, setbottom_divideradc51}= useContext(TotalContext) as TotalContextProps;
+  const {bottom_divideradc51Props, setbottom_divideradc51Props}= useContext(TotalContext) as TotalContextProps;
   const {search4197d, setsearch4197d}= useContext(TotalContext) as TotalContextProps;
+  const {search4197dProps, setsearch4197dProps}= useContext(TotalContext) as TotalContextProps;
   const {clear91c04, setclear91c04}= useContext(TotalContext) as TotalContextProps;
+  const {clear91c04Props, setclear91c04Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -340,36 +356,111 @@ const Groupmain_group = ({lockedData={},setLockedData,primaryTableData={},tableD
         codeStates['setmain_group746bf'] = setmain_group746bfProps,
         codeStates['search_label'] = search_label130a2,
         codeStates['setsearch_label'] = setsearch_label130a2,
+        codeStates['search_label130a2'] = search_label130a2Props,
+        codeStates['setsearch_label130a2'] = setsearch_label130a2Props,
         codeStates['top_divider'] = top_dividerdea5b,
         codeStates['settop_divider'] = settop_dividerdea5b,
+        codeStates['top_dividerdea5b'] = top_dividerdea5bProps,
+        codeStates['settop_dividerdea5b'] = settop_dividerdea5bProps,
         codeStates['trs_created_date'] = trs_created_date28cb9,
         codeStates['settrs_created_date'] = settrs_created_date28cb9,
+        codeStates['trs_created_date28cb9'] = trs_created_date28cb9Props,
+        codeStates['settrs_created_date28cb9'] = settrs_created_date28cb9Props,
         codeStates['uuid'] = uuida0e9e,
         codeStates['setuuid'] = setuuida0e9e,
+        codeStates['uuida0e9e'] = uuida0e9eProps,
+        codeStates['setuuida0e9e'] = setuuida0e9eProps,
         codeStates['debtor_account_no'] = debtor_account_no1b62b,
         codeStates['setdebtor_account_no'] = setdebtor_account_no1b62b,
+        codeStates['debtor_account_no1b62b'] = debtor_account_no1b62bProps,
+        codeStates['setdebtor_account_no1b62b'] = setdebtor_account_no1b62bProps,
         codeStates['debtor_name'] = debtor_name908b6,
         codeStates['setdebtor_name'] = setdebtor_name908b6,
+        codeStates['debtor_name908b6'] = debtor_name908b6Props,
+        codeStates['setdebtor_name908b6'] = setdebtor_name908b6Props,
         codeStates['creditor_account_no'] = creditor_account_no14a5f,
         codeStates['setcreditor_account_no'] = setcreditor_account_no14a5f,
+        codeStates['creditor_account_no14a5f'] = creditor_account_no14a5fProps,
+        codeStates['setcreditor_account_no14a5f'] = setcreditor_account_no14a5fProps,
         codeStates['cr_name'] = cr_name1ecf4,
         codeStates['setcr_name'] = setcr_name1ecf4,
+        codeStates['cr_name1ecf4'] = cr_name1ecf4Props,
+        codeStates['setcr_name1ecf4'] = setcr_name1ecf4Props,
         codeStates['cr_currency'] = cr_currencydbebf,
         codeStates['setcr_currency'] = setcr_currencydbebf,
+        codeStates['cr_currencydbebf'] = cr_currencydbebfProps,
+        codeStates['setcr_currencydbebf'] = setcr_currencydbebfProps,
         codeStates['cr_amount'] = cr_amounta1974,
         codeStates['setcr_amount'] = setcr_amounta1974,
+        codeStates['cr_amounta1974'] = cr_amounta1974Props,
+        codeStates['setcr_amounta1974'] = setcr_amounta1974Props,
         codeStates['message_code'] = message_codefa765,
         codeStates['setmessage_code'] = setmessage_codefa765,
+        codeStates['message_codefa765'] = message_codefa765Props,
+        codeStates['setmessage_codefa765'] = setmessage_codefa765Props,
         codeStates['bottom_divider'] = bottom_divideradc51,
         codeStates['setbottom_divider'] = setbottom_divideradc51,
+        codeStates['bottom_divideradc51'] = bottom_divideradc51Props,
+        codeStates['setbottom_divideradc51'] = setbottom_divideradc51Props,
         codeStates['search'] = search4197d,
         codeStates['setsearch'] = setsearch4197d,
+        codeStates['search4197d'] = search4197dProps,
+        codeStates['setsearch4197d'] = setsearch4197dProps,
         codeStates['clear'] = clear91c04,
         codeStates['setclear'] = setclear91c04,
+        codeStates['clear91c04'] = clear91c04Props,
+        codeStates['setclear91c04'] = setclear91c04Props,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(main_group746bfProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setmain_group746bfProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setsearch_label130a2((pre:any)=>({...pre,isDisabled:null}));
+       settop_dividerdea5b((pre:any)=>({...pre,isDisabled:null}));
+       settrs_created_date28cb9((pre:any)=>({...pre,isDisabled:null}));
+       setuuida0e9e((pre:any)=>({...pre,isDisabled:null}));
+       setdebtor_account_no1b62b((pre:any)=>({...pre,isDisabled:null}));
+       setdebtor_name908b6((pre:any)=>({...pre,isDisabled:null}));
+       setcreditor_account_no14a5f((pre:any)=>({...pre,isDisabled:null}));
+       setcr_name1ecf4((pre:any)=>({...pre,isDisabled:null}));
+       setcr_currencydbebf((pre:any)=>({...pre,isDisabled:null}));
+       setcr_amounta1974((pre:any)=>({...pre,isDisabled:null}));
+       setmessage_codefa765((pre:any)=>({...pre,isDisabled:null}));
+       setbottom_divideradc51((pre:any)=>({...pre,isDisabled:null}));
+       setsearch4197d((pre:any)=>({...pre,isDisabled:null}));
+       setclear91c04((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = main_group746bfProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = main_group746bfProps?.isDisabled === true;
+      setsearch_label130a2((pre:any)=>({...pre,isDisabled:disabled}));
+      settop_dividerdea5b((pre:any)=>({...pre,isDisabled:disabled}));
+      settrs_created_date28cb9((pre:any)=>({...pre,isDisabled:disabled}));
+      setuuida0e9e((pre:any)=>({...pre,isDisabled:disabled}));
+      setdebtor_account_no1b62b((pre:any)=>({...pre,isDisabled:disabled}));
+      setdebtor_name908b6((pre:any)=>({...pre,isDisabled:disabled}));
+      setcreditor_account_no14a5f((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_name1ecf4((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_currencydbebf((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_amounta1974((pre:any)=>({...pre,isDisabled:disabled}));
+      setmessage_codefa765((pre:any)=>({...pre,isDisabled:disabled}));
+      setbottom_divideradc51((pre:any)=>({...pre,isDisabled:disabled}));
+      setsearch4197d((pre:any)=>({...pre,isDisabled:disabled}));
+      setclear91c04((pre:any)=>({...pre,isDisabled:disabled}));
+},[main_group746bfProps?.isDisabled, main_group746bfProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -409,32 +500,60 @@ const Groupmain_group = ({lockedData={},setLockedData,primaryTableData={},tableD
         codeStates['setmain_group746bf'] = setmain_group746bfProps,
         codeStates['search_label'] = search_label130a2,
         codeStates['setsearch_label'] = setsearch_label130a2,
+        codeStates['search_label130a2'] = search_label130a2Props,
+        codeStates['setsearch_label130a2'] = setsearch_label130a2Props,
         codeStates['top_divider'] = top_dividerdea5b,
         codeStates['settop_divider'] = settop_dividerdea5b,
+        codeStates['top_dividerdea5b'] = top_dividerdea5bProps,
+        codeStates['settop_dividerdea5b'] = settop_dividerdea5bProps,
         codeStates['trs_created_date'] = trs_created_date28cb9,
         codeStates['settrs_created_date'] = settrs_created_date28cb9,
+        codeStates['trs_created_date28cb9'] = trs_created_date28cb9Props,
+        codeStates['settrs_created_date28cb9'] = settrs_created_date28cb9Props,
         codeStates['uuid'] = uuida0e9e,
         codeStates['setuuid'] = setuuida0e9e,
+        codeStates['uuida0e9e'] = uuida0e9eProps,
+        codeStates['setuuida0e9e'] = setuuida0e9eProps,
         codeStates['debtor_account_no'] = debtor_account_no1b62b,
         codeStates['setdebtor_account_no'] = setdebtor_account_no1b62b,
+        codeStates['debtor_account_no1b62b'] = debtor_account_no1b62bProps,
+        codeStates['setdebtor_account_no1b62b'] = setdebtor_account_no1b62bProps,
         codeStates['debtor_name'] = debtor_name908b6,
         codeStates['setdebtor_name'] = setdebtor_name908b6,
+        codeStates['debtor_name908b6'] = debtor_name908b6Props,
+        codeStates['setdebtor_name908b6'] = setdebtor_name908b6Props,
         codeStates['creditor_account_no'] = creditor_account_no14a5f,
         codeStates['setcreditor_account_no'] = setcreditor_account_no14a5f,
+        codeStates['creditor_account_no14a5f'] = creditor_account_no14a5fProps,
+        codeStates['setcreditor_account_no14a5f'] = setcreditor_account_no14a5fProps,
         codeStates['cr_name'] = cr_name1ecf4,
         codeStates['setcr_name'] = setcr_name1ecf4,
+        codeStates['cr_name1ecf4'] = cr_name1ecf4Props,
+        codeStates['setcr_name1ecf4'] = setcr_name1ecf4Props,
         codeStates['cr_currency'] = cr_currencydbebf,
         codeStates['setcr_currency'] = setcr_currencydbebf,
+        codeStates['cr_currencydbebf'] = cr_currencydbebfProps,
+        codeStates['setcr_currencydbebf'] = setcr_currencydbebfProps,
         codeStates['cr_amount'] = cr_amounta1974,
         codeStates['setcr_amount'] = setcr_amounta1974,
+        codeStates['cr_amounta1974'] = cr_amounta1974Props,
+        codeStates['setcr_amounta1974'] = setcr_amounta1974Props,
         codeStates['message_code'] = message_codefa765,
         codeStates['setmessage_code'] = setmessage_codefa765,
+        codeStates['message_codefa765'] = message_codefa765Props,
+        codeStates['setmessage_codefa765'] = setmessage_codefa765Props,
         codeStates['bottom_divider'] = bottom_divideradc51,
         codeStates['setbottom_divider'] = setbottom_divideradc51,
+        codeStates['bottom_divideradc51'] = bottom_divideradc51Props,
+        codeStates['setbottom_divideradc51'] = setbottom_divideradc51Props,
         codeStates['search'] = search4197d,
         codeStates['setsearch'] = setsearch4197d,
+        codeStates['search4197d'] = search4197dProps,
+        codeStates['setsearch4197d'] = setsearch4197dProps,
         codeStates['clear'] = clear91c04,
         codeStates['setclear'] = setclear91c04,
+        codeStates['clear91c04'] = clear91c04Props,
+        codeStates['setclear91c04'] = setclear91c04Props,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

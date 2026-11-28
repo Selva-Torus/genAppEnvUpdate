@@ -348,11 +348,15 @@ const Buttondownload = ({ lockedData, setLockedData, tableData, setTableData, pr
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (downloadcb505?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!downloadcb505?.trigger) return;
+      if(downloadcb505?.trigger){
       setdownloadcb505((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[downloadcb505?.trigger])
 

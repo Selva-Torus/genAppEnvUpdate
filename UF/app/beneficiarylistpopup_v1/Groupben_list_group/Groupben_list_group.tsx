@@ -37,6 +37,8 @@ const Groupben_list_group = ({lockedData={},setLockedData,primaryTableData={},ta
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -171,6 +173,27 @@ const Groupben_list_group = ({lockedData={},setLockedData,primaryTableData={},ta
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(ben_list_groupb24acProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setben_list_groupb24acProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setbenc_groupa95a7((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = ben_list_groupb24acProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = ben_list_groupb24acProps?.isDisabled === true;
+      setbenc_groupa95a7((pre:any)=>({...pre,isDisabled:disabled}));
+},[ben_list_groupb24acProps?.isDisabled, ben_list_groupb24acProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();

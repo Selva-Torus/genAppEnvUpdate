@@ -277,11 +277,15 @@ const Buttoninvesrescamt111_close = ({ lockedData, setLockedData, tableData, set
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (invesrescamt111_close9d90c?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!invesrescamt111_close9d90c?.trigger) return;
+      if(invesrescamt111_close9d90c?.trigger){
       setinvesrescamt111_close9d90c((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[invesrescamt111_close9d90c?.trigger])
 

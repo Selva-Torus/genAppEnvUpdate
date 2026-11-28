@@ -38,6 +38,8 @@ const Groupenquirysubgroup = ({lockedData={},setLockedData,primaryTableData={},t
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -100,7 +102,9 @@ const Groupenquirysubgroup = ({lockedData={},setLockedData,primaryTableData={},t
   const {enquirysubgroup4c021, setenquirysubgroup4c021}= useContext(TotalContext) as TotalContextProps;
   const {enquirysubgroup4c021Props, setenquirysubgroup4c021Props}= useContext(TotalContext) as TotalContextProps;
   const {payment_type7038c, setpayment_type7038c}= useContext(TotalContext) as TotalContextProps;
+  const {payment_type7038cProps, setpayment_type7038cProps}= useContext(TotalContext) as TotalContextProps;
   const {message_code7cd22, setmessage_code7cd22}= useContext(TotalContext) as TotalContextProps;
+  const {message_code7cd22Props, setmessage_code7cd22Props}= useContext(TotalContext) as TotalContextProps;
   const {dynamicactions13e5e, setdynamicactions13e5e}= useContext(TotalContext) as TotalContextProps;
   const {dynamicactions13e5eProps, setdynamicactions13e5eProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
@@ -180,8 +184,12 @@ const Groupenquirysubgroup = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['setenquirysubgroup4c021'] = setenquirysubgroup4c021Props,
         codeStates['payment_type'] = payment_type7038c,
         codeStates['setpayment_type'] = setpayment_type7038c,
+        codeStates['payment_type7038c'] = payment_type7038cProps,
+        codeStates['setpayment_type7038c'] = setpayment_type7038cProps,
         codeStates['message_code'] = message_code7cd22,
         codeStates['setmessage_code'] = setmessage_code7cd22,
+        codeStates['message_code7cd22'] = message_code7cd22Props,
+        codeStates['setmessage_code7cd22'] = setmessage_code7cd22Props,
         codeStates['dynamicactions'] = dynamicactions13e5e,
         codeStates['setdynamicactions'] = setdynamicactions13e5e,
         codeStates['dynamicactions13e5e'] = dynamicactions13e5eProps,
@@ -190,6 +198,29 @@ const Groupenquirysubgroup = ({lockedData={},setLockedData,primaryTableData={},t
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(enquirysubgroup4c021Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setenquirysubgroup4c021Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setpayment_type7038c((pre:any)=>({...pre,isDisabled:null}));
+       setmessage_code7cd22((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = enquirysubgroup4c021Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = enquirysubgroup4c021Props?.isDisabled === true;
+      setpayment_type7038c((pre:any)=>({...pre,isDisabled:disabled}));
+      setmessage_code7cd22((pre:any)=>({...pre,isDisabled:disabled}));
+},[enquirysubgroup4c021Props?.isDisabled, enquirysubgroup4c021Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -233,8 +264,12 @@ const Groupenquirysubgroup = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['setenquirysubgroup4c021'] = setenquirysubgroup4c021Props,
         codeStates['payment_type'] = payment_type7038c,
         codeStates['setpayment_type'] = setpayment_type7038c,
+        codeStates['payment_type7038c'] = payment_type7038cProps,
+        codeStates['setpayment_type7038c'] = setpayment_type7038cProps,
         codeStates['message_code'] = message_code7cd22,
         codeStates['setmessage_code'] = setmessage_code7cd22,
+        codeStates['message_code7cd22'] = message_code7cd22Props,
+        codeStates['setmessage_code7cd22'] = setmessage_code7cd22Props,
         codeStates['dynamicactions'] = dynamicactions13e5e,
         codeStates['setdynamicactions'] = setdynamicactions13e5e,
         codeStates['dynamicactions13e5e'] = dynamicactions13e5eProps,

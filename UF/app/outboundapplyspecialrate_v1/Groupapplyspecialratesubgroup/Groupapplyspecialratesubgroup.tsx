@@ -45,6 +45,8 @@ const Groupapplyspecialratesubgroup = ({lockedData={},setLockedData,primaryTable
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -135,14 +137,23 @@ const Groupapplyspecialratesubgroup = ({lockedData={},setLockedData,primaryTable
   const {applyspecialratesubgroup2d2fd, setapplyspecialratesubgroup2d2fd}= useContext(TotalContext) as TotalContextProps;
   const {applyspecialratesubgroup2d2fdProps, setapplyspecialratesubgroup2d2fdProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_account4eafa, setdr_account4eafa}= useContext(TotalContext) as TotalContextProps;
+  const {dr_account4eafaProps, setdr_account4eafaProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_currencyf9a11, setdr_currencyf9a11}= useContext(TotalContext) as TotalContextProps;
+  const {dr_currencyf9a11Props, setdr_currencyf9a11Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_amount3c1d4, setdr_amount3c1d4}= useContext(TotalContext) as TotalContextProps;
+  const {dr_amount3c1d4Props, setdr_amount3c1d4Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_currencya5017, setcr_currencya5017}= useContext(TotalContext) as TotalContextProps;
+  const {cr_currencya5017Props, setcr_currencya5017Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_amountac0e3, setcr_amountac0e3}= useContext(TotalContext) as TotalContextProps;
+  const {cr_amountac0e3Props, setcr_amountac0e3Props}= useContext(TotalContext) as TotalContextProps;
   const {exchange_rate42ef6, setexchange_rate42ef6}= useContext(TotalContext) as TotalContextProps;
+  const {exchange_rate42ef6Props, setexchange_rate42ef6Props}= useContext(TotalContext) as TotalContextProps;
   const {revised_exchange_rate18eff, setrevised_exchange_rate18eff}= useContext(TotalContext) as TotalContextProps;
+  const {revised_exchange_rate18effProps, setrevised_exchange_rate18effProps}= useContext(TotalContext) as TotalContextProps;
   const {revised_debit_amount6130b, setrevised_debit_amount6130b}= useContext(TotalContext) as TotalContextProps;
+  const {revised_debit_amount6130bProps, setrevised_debit_amount6130bProps}= useContext(TotalContext) as TotalContextProps;
   const {revised_credit_amount67a97, setrevised_credit_amount67a97}= useContext(TotalContext) as TotalContextProps;
+  const {revised_credit_amount67a97Props, setrevised_credit_amount67a97Props}= useContext(TotalContext) as TotalContextProps;
   const {applyspecialratedynamicactionsc09cc, setapplyspecialratedynamicactionsc09cc}= useContext(TotalContext) as TotalContextProps;
   const {applyspecialratedynamicactionsc09ccProps, setapplyspecialratedynamicactionsc09ccProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
@@ -292,22 +303,40 @@ const Groupapplyspecialratesubgroup = ({lockedData={},setLockedData,primaryTable
         codeStates['setapplyspecialratesubgroup2d2fd'] = setapplyspecialratesubgroup2d2fdProps,
         codeStates['dr_account'] = dr_account4eafa,
         codeStates['setdr_account'] = setdr_account4eafa,
+        codeStates['dr_account4eafa'] = dr_account4eafaProps,
+        codeStates['setdr_account4eafa'] = setdr_account4eafaProps,
         codeStates['dr_currency'] = dr_currencyf9a11,
         codeStates['setdr_currency'] = setdr_currencyf9a11,
+        codeStates['dr_currencyf9a11'] = dr_currencyf9a11Props,
+        codeStates['setdr_currencyf9a11'] = setdr_currencyf9a11Props,
         codeStates['dr_amount'] = dr_amount3c1d4,
         codeStates['setdr_amount'] = setdr_amount3c1d4,
+        codeStates['dr_amount3c1d4'] = dr_amount3c1d4Props,
+        codeStates['setdr_amount3c1d4'] = setdr_amount3c1d4Props,
         codeStates['cr_currency'] = cr_currencya5017,
         codeStates['setcr_currency'] = setcr_currencya5017,
+        codeStates['cr_currencya5017'] = cr_currencya5017Props,
+        codeStates['setcr_currencya5017'] = setcr_currencya5017Props,
         codeStates['cr_amount'] = cr_amountac0e3,
         codeStates['setcr_amount'] = setcr_amountac0e3,
+        codeStates['cr_amountac0e3'] = cr_amountac0e3Props,
+        codeStates['setcr_amountac0e3'] = setcr_amountac0e3Props,
         codeStates['exchange_rate'] = exchange_rate42ef6,
         codeStates['setexchange_rate'] = setexchange_rate42ef6,
+        codeStates['exchange_rate42ef6'] = exchange_rate42ef6Props,
+        codeStates['setexchange_rate42ef6'] = setexchange_rate42ef6Props,
         codeStates['revised_exchange_rate'] = revised_exchange_rate18eff,
         codeStates['setrevised_exchange_rate'] = setrevised_exchange_rate18eff,
+        codeStates['revised_exchange_rate18eff'] = revised_exchange_rate18effProps,
+        codeStates['setrevised_exchange_rate18eff'] = setrevised_exchange_rate18effProps,
         codeStates['revised_debit_amount'] = revised_debit_amount6130b,
         codeStates['setrevised_debit_amount'] = setrevised_debit_amount6130b,
+        codeStates['revised_debit_amount6130b'] = revised_debit_amount6130bProps,
+        codeStates['setrevised_debit_amount6130b'] = setrevised_debit_amount6130bProps,
         codeStates['revised_credit_amount'] = revised_credit_amount67a97,
         codeStates['setrevised_credit_amount'] = setrevised_credit_amount67a97,
+        codeStates['revised_credit_amount67a97'] = revised_credit_amount67a97Props,
+        codeStates['setrevised_credit_amount67a97'] = setrevised_credit_amount67a97Props,
         codeStates['applyspecialratedynamicactions'] = applyspecialratedynamicactionsc09cc,
         codeStates['setapplyspecialratedynamicactions'] = setapplyspecialratedynamicactionsc09cc,
         codeStates['applyspecialratedynamicactionsc09cc'] = applyspecialratedynamicactionsc09ccProps,
@@ -316,6 +345,43 @@ const Groupapplyspecialratesubgroup = ({lockedData={},setLockedData,primaryTable
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(applyspecialratesubgroup2d2fdProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setapplyspecialratesubgroup2d2fdProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setdr_account4eafa((pre:any)=>({...pre,isDisabled:null}));
+       setdr_currencyf9a11((pre:any)=>({...pre,isDisabled:null}));
+       setdr_amount3c1d4((pre:any)=>({...pre,isDisabled:null}));
+       setcr_currencya5017((pre:any)=>({...pre,isDisabled:null}));
+       setcr_amountac0e3((pre:any)=>({...pre,isDisabled:null}));
+       setexchange_rate42ef6((pre:any)=>({...pre,isDisabled:null}));
+       setrevised_exchange_rate18eff((pre:any)=>({...pre,isDisabled:null}));
+       setrevised_debit_amount6130b((pre:any)=>({...pre,isDisabled:null}));
+       setrevised_credit_amount67a97((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = applyspecialratesubgroup2d2fdProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = applyspecialratesubgroup2d2fdProps?.isDisabled === true;
+      setdr_account4eafa((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_currencyf9a11((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_amount3c1d4((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_currencya5017((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_amountac0e3((pre:any)=>({...pre,isDisabled:disabled}));
+      setexchange_rate42ef6((pre:any)=>({...pre,isDisabled:disabled}));
+      setrevised_exchange_rate18eff((pre:any)=>({...pre,isDisabled:disabled}));
+      setrevised_debit_amount6130b((pre:any)=>({...pre,isDisabled:disabled}));
+      setrevised_credit_amount67a97((pre:any)=>({...pre,isDisabled:disabled}));
+},[applyspecialratesubgroup2d2fdProps?.isDisabled, applyspecialratesubgroup2d2fdProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -359,22 +425,40 @@ const Groupapplyspecialratesubgroup = ({lockedData={},setLockedData,primaryTable
         codeStates['setapplyspecialratesubgroup2d2fd'] = setapplyspecialratesubgroup2d2fdProps,
         codeStates['dr_account'] = dr_account4eafa,
         codeStates['setdr_account'] = setdr_account4eafa,
+        codeStates['dr_account4eafa'] = dr_account4eafaProps,
+        codeStates['setdr_account4eafa'] = setdr_account4eafaProps,
         codeStates['dr_currency'] = dr_currencyf9a11,
         codeStates['setdr_currency'] = setdr_currencyf9a11,
+        codeStates['dr_currencyf9a11'] = dr_currencyf9a11Props,
+        codeStates['setdr_currencyf9a11'] = setdr_currencyf9a11Props,
         codeStates['dr_amount'] = dr_amount3c1d4,
         codeStates['setdr_amount'] = setdr_amount3c1d4,
+        codeStates['dr_amount3c1d4'] = dr_amount3c1d4Props,
+        codeStates['setdr_amount3c1d4'] = setdr_amount3c1d4Props,
         codeStates['cr_currency'] = cr_currencya5017,
         codeStates['setcr_currency'] = setcr_currencya5017,
+        codeStates['cr_currencya5017'] = cr_currencya5017Props,
+        codeStates['setcr_currencya5017'] = setcr_currencya5017Props,
         codeStates['cr_amount'] = cr_amountac0e3,
         codeStates['setcr_amount'] = setcr_amountac0e3,
+        codeStates['cr_amountac0e3'] = cr_amountac0e3Props,
+        codeStates['setcr_amountac0e3'] = setcr_amountac0e3Props,
         codeStates['exchange_rate'] = exchange_rate42ef6,
         codeStates['setexchange_rate'] = setexchange_rate42ef6,
+        codeStates['exchange_rate42ef6'] = exchange_rate42ef6Props,
+        codeStates['setexchange_rate42ef6'] = setexchange_rate42ef6Props,
         codeStates['revised_exchange_rate'] = revised_exchange_rate18eff,
         codeStates['setrevised_exchange_rate'] = setrevised_exchange_rate18eff,
+        codeStates['revised_exchange_rate18eff'] = revised_exchange_rate18effProps,
+        codeStates['setrevised_exchange_rate18eff'] = setrevised_exchange_rate18effProps,
         codeStates['revised_debit_amount'] = revised_debit_amount6130b,
         codeStates['setrevised_debit_amount'] = setrevised_debit_amount6130b,
+        codeStates['revised_debit_amount6130b'] = revised_debit_amount6130bProps,
+        codeStates['setrevised_debit_amount6130b'] = setrevised_debit_amount6130bProps,
         codeStates['revised_credit_amount'] = revised_credit_amount67a97,
         codeStates['setrevised_credit_amount'] = setrevised_credit_amount67a97,
+        codeStates['revised_credit_amount67a97'] = revised_credit_amount67a97Props,
+        codeStates['setrevised_credit_amount67a97'] = setrevised_credit_amount67a97Props,
         codeStates['applyspecialratedynamicactions'] = applyspecialratedynamicactionsc09cc,
         codeStates['setapplyspecialratedynamicactions'] = setapplyspecialratedynamicactionsc09cc,
         codeStates['applyspecialratedynamicactionsc09cc'] = applyspecialratedynamicactionsc09ccProps,

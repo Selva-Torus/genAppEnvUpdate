@@ -52,6 +52,8 @@ const Groupcr_info_group = ({lockedData={},setLockedData,primaryTableData={},tab
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -183,21 +185,37 @@ const Groupcr_info_group = ({lockedData={},setLockedData,primaryTableData={},tab
   const {cr_info_groupb01e8, setcr_info_groupb01e8}= useContext(TotalContext) as TotalContextProps;
   const {cr_info_groupb01e8Props, setcr_info_groupb01e8Props}= useContext(TotalContext) as TotalContextProps;
   const {creditor_info_label_text02833, setcreditor_info_label_text02833}= useContext(TotalContext) as TotalContextProps;
+  const {creditor_info_label_text02833Props, setcreditor_info_label_text02833Props}= useContext(TotalContext) as TotalContextProps;
   const {ben_checkbox780b4, setben_checkbox780b4}= useContext(TotalContext) as TotalContextProps;
+  const {ben_checkbox780b4Props, setben_checkbox780b4Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_account3b649, setcr_account3b649}= useContext(TotalContext) as TotalContextProps;
+  const {cr_account3b649Props, setcr_account3b649Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_namee0835, setcr_namee0835}= useContext(TotalContext) as TotalContextProps;
+  const {cr_namee0835Props, setcr_namee0835Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_street_name21bab, setcr_street_name21bab}= useContext(TotalContext) as TotalContextProps;
+  const {cr_street_name21babProps, setcr_street_name21babProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_benif_action9998d, setcr_benif_action9998d}= useContext(TotalContext) as TotalContextProps;
+  const {cr_benif_action9998dProps, setcr_benif_action9998dProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_building_namea6ac7, setcr_building_namea6ac7}= useContext(TotalContext) as TotalContextProps;
+  const {cr_building_namea6ac7Props, setcr_building_namea6ac7Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_floor44bed, setcr_floor44bed}= useContext(TotalContext) as TotalContextProps;
+  const {cr_floor44bedProps, setcr_floor44bedProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_post_codef645b, setcr_post_codef645b}= useContext(TotalContext) as TotalContextProps;
+  const {cr_post_codef645bProps, setcr_post_codef645bProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_town_nameed852, setcr_town_nameed852}= useContext(TotalContext) as TotalContextProps;
+  const {cr_town_nameed852Props, setcr_town_nameed852Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_country38218, setcr_country38218}= useContext(TotalContext) as TotalContextProps;
+  const {cr_country38218Props, setcr_country38218Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_currencyb2ebe, setcr_currencyb2ebe}= useContext(TotalContext) as TotalContextProps;
+  const {cr_currencyb2ebeProps, setcr_currencyb2ebeProps}= useContext(TotalContext) as TotalContextProps;
   const {exchange_rate86282, setexchange_rate86282}= useContext(TotalContext) as TotalContextProps;
+  const {exchange_rate86282Props, setexchange_rate86282Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_amountbd2bf, setcr_amountbd2bf}= useContext(TotalContext) as TotalContextProps;
+  const {cr_amountbd2bfProps, setcr_amountbd2bfProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_bank_code76d12, setcr_bank_code76d12}= useContext(TotalContext) as TotalContextProps;
+  const {cr_bank_code76d12Props, setcr_bank_code76d12Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_clr_code4387d, setcr_clr_code4387d}= useContext(TotalContext) as TotalContextProps;
+  const {cr_clr_code4387dProps, setcr_clr_code4387dProps}= useContext(TotalContext) as TotalContextProps;
   const {chrg_info_group76ab0, setchrg_info_group76ab0}= useContext(TotalContext) as TotalContextProps;
   const {chrg_info_group76ab0Props, setchrg_info_group76ab0Props}= useContext(TotalContext) as TotalContextProps;
   const {add_info_groupe8dc6, setadd_info_groupe8dc6}= useContext(TotalContext) as TotalContextProps;
@@ -431,36 +449,68 @@ const Groupcr_info_group = ({lockedData={},setLockedData,primaryTableData={},tab
         codeStates['setcr_info_groupb01e8'] = setcr_info_groupb01e8Props,
         codeStates['creditor_info_label_text'] = creditor_info_label_text02833,
         codeStates['setcreditor_info_label_text'] = setcreditor_info_label_text02833,
+        codeStates['creditor_info_label_text02833'] = creditor_info_label_text02833Props,
+        codeStates['setcreditor_info_label_text02833'] = setcreditor_info_label_text02833Props,
         codeStates['ben_checkbox'] = ben_checkbox780b4,
         codeStates['setben_checkbox'] = setben_checkbox780b4,
+        codeStates['ben_checkbox780b4'] = ben_checkbox780b4Props,
+        codeStates['setben_checkbox780b4'] = setben_checkbox780b4Props,
         codeStates['cr_account'] = cr_account3b649,
         codeStates['setcr_account'] = setcr_account3b649,
+        codeStates['cr_account3b649'] = cr_account3b649Props,
+        codeStates['setcr_account3b649'] = setcr_account3b649Props,
         codeStates['cr_name'] = cr_namee0835,
         codeStates['setcr_name'] = setcr_namee0835,
+        codeStates['cr_namee0835'] = cr_namee0835Props,
+        codeStates['setcr_namee0835'] = setcr_namee0835Props,
         codeStates['cr_street_name'] = cr_street_name21bab,
         codeStates['setcr_street_name'] = setcr_street_name21bab,
+        codeStates['cr_street_name21bab'] = cr_street_name21babProps,
+        codeStates['setcr_street_name21bab'] = setcr_street_name21babProps,
         codeStates['cr_benif_action'] = cr_benif_action9998d,
         codeStates['setcr_benif_action'] = setcr_benif_action9998d,
+        codeStates['cr_benif_action9998d'] = cr_benif_action9998dProps,
+        codeStates['setcr_benif_action9998d'] = setcr_benif_action9998dProps,
         codeStates['cr_building_name'] = cr_building_namea6ac7,
         codeStates['setcr_building_name'] = setcr_building_namea6ac7,
+        codeStates['cr_building_namea6ac7'] = cr_building_namea6ac7Props,
+        codeStates['setcr_building_namea6ac7'] = setcr_building_namea6ac7Props,
         codeStates['cr_floor'] = cr_floor44bed,
         codeStates['setcr_floor'] = setcr_floor44bed,
+        codeStates['cr_floor44bed'] = cr_floor44bedProps,
+        codeStates['setcr_floor44bed'] = setcr_floor44bedProps,
         codeStates['cr_post_code'] = cr_post_codef645b,
         codeStates['setcr_post_code'] = setcr_post_codef645b,
+        codeStates['cr_post_codef645b'] = cr_post_codef645bProps,
+        codeStates['setcr_post_codef645b'] = setcr_post_codef645bProps,
         codeStates['cr_town_name'] = cr_town_nameed852,
         codeStates['setcr_town_name'] = setcr_town_nameed852,
+        codeStates['cr_town_nameed852'] = cr_town_nameed852Props,
+        codeStates['setcr_town_nameed852'] = setcr_town_nameed852Props,
         codeStates['cr_country'] = cr_country38218,
         codeStates['setcr_country'] = setcr_country38218,
+        codeStates['cr_country38218'] = cr_country38218Props,
+        codeStates['setcr_country38218'] = setcr_country38218Props,
         codeStates['cr_currency'] = cr_currencyb2ebe,
         codeStates['setcr_currency'] = setcr_currencyb2ebe,
+        codeStates['cr_currencyb2ebe'] = cr_currencyb2ebeProps,
+        codeStates['setcr_currencyb2ebe'] = setcr_currencyb2ebeProps,
         codeStates['exchange_rate'] = exchange_rate86282,
         codeStates['setexchange_rate'] = setexchange_rate86282,
+        codeStates['exchange_rate86282'] = exchange_rate86282Props,
+        codeStates['setexchange_rate86282'] = setexchange_rate86282Props,
         codeStates['cr_amount'] = cr_amountbd2bf,
         codeStates['setcr_amount'] = setcr_amountbd2bf,
+        codeStates['cr_amountbd2bf'] = cr_amountbd2bfProps,
+        codeStates['setcr_amountbd2bf'] = setcr_amountbd2bfProps,
         codeStates['cr_bank_code'] = cr_bank_code76d12,
         codeStates['setcr_bank_code'] = setcr_bank_code76d12,
+        codeStates['cr_bank_code76d12'] = cr_bank_code76d12Props,
+        codeStates['setcr_bank_code76d12'] = setcr_bank_code76d12Props,
         codeStates['cr_clr_code'] = cr_clr_code4387d,
         codeStates['setcr_clr_code'] = setcr_clr_code4387d,
+        codeStates['cr_clr_code4387d'] = cr_clr_code4387dProps,
+        codeStates['setcr_clr_code4387d'] = setcr_clr_code4387dProps,
         codeStates['chrg_info_group'] = chrg_info_group76ab0,
         codeStates['setchrg_info_group'] = setchrg_info_group76ab0,
         codeStates['chrg_info_group76ab0'] = chrg_info_group76ab0Props,
@@ -473,6 +523,57 @@ const Groupcr_info_group = ({lockedData={},setLockedData,primaryTableData={},tab
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(cr_info_groupb01e8Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setcr_info_groupb01e8Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setcreditor_info_label_text02833((pre:any)=>({...pre,isDisabled:null}));
+       setben_checkbox780b4((pre:any)=>({...pre,isDisabled:null}));
+       setcr_account3b649((pre:any)=>({...pre,isDisabled:null}));
+       setcr_namee0835((pre:any)=>({...pre,isDisabled:null}));
+       setcr_street_name21bab((pre:any)=>({...pre,isDisabled:null}));
+       setcr_benif_action9998d((pre:any)=>({...pre,isDisabled:null}));
+       setcr_building_namea6ac7((pre:any)=>({...pre,isDisabled:null}));
+       setcr_floor44bed((pre:any)=>({...pre,isDisabled:null}));
+       setcr_post_codef645b((pre:any)=>({...pre,isDisabled:null}));
+       setcr_town_nameed852((pre:any)=>({...pre,isDisabled:null}));
+       setcr_country38218((pre:any)=>({...pre,isDisabled:null}));
+       setcr_currencyb2ebe((pre:any)=>({...pre,isDisabled:null}));
+       setexchange_rate86282((pre:any)=>({...pre,isDisabled:null}));
+       setcr_amountbd2bf((pre:any)=>({...pre,isDisabled:null}));
+       setcr_bank_code76d12((pre:any)=>({...pre,isDisabled:null}));
+       setcr_clr_code4387d((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = cr_info_groupb01e8Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = cr_info_groupb01e8Props?.isDisabled === true;
+      setcreditor_info_label_text02833((pre:any)=>({...pre,isDisabled:disabled}));
+      setben_checkbox780b4((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_account3b649((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_namee0835((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_street_name21bab((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_benif_action9998d((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_building_namea6ac7((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_floor44bed((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_post_codef645b((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_town_nameed852((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_country38218((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_currencyb2ebe((pre:any)=>({...pre,isDisabled:disabled}));
+      setexchange_rate86282((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_amountbd2bf((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_bank_code76d12((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_clr_code4387d((pre:any)=>({...pre,isDisabled:disabled}));
+},[cr_info_groupb01e8Props?.isDisabled, cr_info_groupb01e8Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -528,36 +629,68 @@ const Groupcr_info_group = ({lockedData={},setLockedData,primaryTableData={},tab
         codeStates['setcr_info_groupb01e8'] = setcr_info_groupb01e8Props,
         codeStates['creditor_info_label_text'] = creditor_info_label_text02833,
         codeStates['setcreditor_info_label_text'] = setcreditor_info_label_text02833,
+        codeStates['creditor_info_label_text02833'] = creditor_info_label_text02833Props,
+        codeStates['setcreditor_info_label_text02833'] = setcreditor_info_label_text02833Props,
         codeStates['ben_checkbox'] = ben_checkbox780b4,
         codeStates['setben_checkbox'] = setben_checkbox780b4,
+        codeStates['ben_checkbox780b4'] = ben_checkbox780b4Props,
+        codeStates['setben_checkbox780b4'] = setben_checkbox780b4Props,
         codeStates['cr_account'] = cr_account3b649,
         codeStates['setcr_account'] = setcr_account3b649,
+        codeStates['cr_account3b649'] = cr_account3b649Props,
+        codeStates['setcr_account3b649'] = setcr_account3b649Props,
         codeStates['cr_name'] = cr_namee0835,
         codeStates['setcr_name'] = setcr_namee0835,
+        codeStates['cr_namee0835'] = cr_namee0835Props,
+        codeStates['setcr_namee0835'] = setcr_namee0835Props,
         codeStates['cr_street_name'] = cr_street_name21bab,
         codeStates['setcr_street_name'] = setcr_street_name21bab,
+        codeStates['cr_street_name21bab'] = cr_street_name21babProps,
+        codeStates['setcr_street_name21bab'] = setcr_street_name21babProps,
         codeStates['cr_benif_action'] = cr_benif_action9998d,
         codeStates['setcr_benif_action'] = setcr_benif_action9998d,
+        codeStates['cr_benif_action9998d'] = cr_benif_action9998dProps,
+        codeStates['setcr_benif_action9998d'] = setcr_benif_action9998dProps,
         codeStates['cr_building_name'] = cr_building_namea6ac7,
         codeStates['setcr_building_name'] = setcr_building_namea6ac7,
+        codeStates['cr_building_namea6ac7'] = cr_building_namea6ac7Props,
+        codeStates['setcr_building_namea6ac7'] = setcr_building_namea6ac7Props,
         codeStates['cr_floor'] = cr_floor44bed,
         codeStates['setcr_floor'] = setcr_floor44bed,
+        codeStates['cr_floor44bed'] = cr_floor44bedProps,
+        codeStates['setcr_floor44bed'] = setcr_floor44bedProps,
         codeStates['cr_post_code'] = cr_post_codef645b,
         codeStates['setcr_post_code'] = setcr_post_codef645b,
+        codeStates['cr_post_codef645b'] = cr_post_codef645bProps,
+        codeStates['setcr_post_codef645b'] = setcr_post_codef645bProps,
         codeStates['cr_town_name'] = cr_town_nameed852,
         codeStates['setcr_town_name'] = setcr_town_nameed852,
+        codeStates['cr_town_nameed852'] = cr_town_nameed852Props,
+        codeStates['setcr_town_nameed852'] = setcr_town_nameed852Props,
         codeStates['cr_country'] = cr_country38218,
         codeStates['setcr_country'] = setcr_country38218,
+        codeStates['cr_country38218'] = cr_country38218Props,
+        codeStates['setcr_country38218'] = setcr_country38218Props,
         codeStates['cr_currency'] = cr_currencyb2ebe,
         codeStates['setcr_currency'] = setcr_currencyb2ebe,
+        codeStates['cr_currencyb2ebe'] = cr_currencyb2ebeProps,
+        codeStates['setcr_currencyb2ebe'] = setcr_currencyb2ebeProps,
         codeStates['exchange_rate'] = exchange_rate86282,
         codeStates['setexchange_rate'] = setexchange_rate86282,
+        codeStates['exchange_rate86282'] = exchange_rate86282Props,
+        codeStates['setexchange_rate86282'] = setexchange_rate86282Props,
         codeStates['cr_amount'] = cr_amountbd2bf,
         codeStates['setcr_amount'] = setcr_amountbd2bf,
+        codeStates['cr_amountbd2bf'] = cr_amountbd2bfProps,
+        codeStates['setcr_amountbd2bf'] = setcr_amountbd2bfProps,
         codeStates['cr_bank_code'] = cr_bank_code76d12,
         codeStates['setcr_bank_code'] = setcr_bank_code76d12,
+        codeStates['cr_bank_code76d12'] = cr_bank_code76d12Props,
+        codeStates['setcr_bank_code76d12'] = setcr_bank_code76d12Props,
         codeStates['cr_clr_code'] = cr_clr_code4387d,
         codeStates['setcr_clr_code'] = setcr_clr_code4387d,
+        codeStates['cr_clr_code4387d'] = cr_clr_code4387dProps,
+        codeStates['setcr_clr_code4387d'] = setcr_clr_code4387dProps,
         codeStates['chrg_info_group'] = chrg_info_group76ab0,
         codeStates['setchrg_info_group'] = setchrg_info_group76ab0,
         codeStates['chrg_info_group76ab0'] = chrg_info_group76ab0Props,

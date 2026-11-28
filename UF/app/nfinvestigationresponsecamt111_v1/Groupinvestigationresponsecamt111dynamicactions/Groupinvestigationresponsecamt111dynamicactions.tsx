@@ -40,6 +40,8 @@ const Groupinvestigationresponsecamt111dynamicactions = ({lockedData={},setLocke
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -114,9 +116,13 @@ const Groupinvestigationresponsecamt111dynamicactions = ({lockedData={},setLocke
   const {investigationresponsecamt111dynamicactionsceeed, setinvestigationresponsecamt111dynamicactionsceeed}= useContext(TotalContext) as TotalContextProps;
   const {investigationresponsecamt111dynamicactionsceeedProps, setinvestigationresponsecamt111dynamicactionsceeedProps}= useContext(TotalContext) as TotalContextProps;
   const {invesrescamt111_close9d90c, setinvesrescamt111_close9d90c}= useContext(TotalContext) as TotalContextProps;
+  const {invesrescamt111_close9d90cProps, setinvesrescamt111_close9d90cProps}= useContext(TotalContext) as TotalContextProps;
   const {invesrescamt111_reject651be, setinvesrescamt111_reject651be}= useContext(TotalContext) as TotalContextProps;
+  const {invesrescamt111_reject651beProps, setinvesrescamt111_reject651beProps}= useContext(TotalContext) as TotalContextProps;
   const {invesrescamt111_approve0d9a3, setinvesrescamt111_approve0d9a3}= useContext(TotalContext) as TotalContextProps;
+  const {invesrescamt111_approve0d9a3Props, setinvesrescamt111_approve0d9a3Props}= useContext(TotalContext) as TotalContextProps;
   const {invesrescamt111_save36a0c, setinvesrescamt111_save36a0c}= useContext(TotalContext) as TotalContextProps;
+  const {invesrescamt111_save36a0cProps, setinvesrescamt111_save36a0cProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -214,16 +220,51 @@ const Groupinvestigationresponsecamt111dynamicactions = ({lockedData={},setLocke
         codeStates['setinvestigationresponsecamt111dynamicactionsceeed'] = setinvestigationresponsecamt111dynamicactionsceeedProps,
         codeStates['invesrescamt111_close'] = invesrescamt111_close9d90c,
         codeStates['setinvesrescamt111_close'] = setinvesrescamt111_close9d90c,
+        codeStates['invesrescamt111_close9d90c'] = invesrescamt111_close9d90cProps,
+        codeStates['setinvesrescamt111_close9d90c'] = setinvesrescamt111_close9d90cProps,
         codeStates['invesrescamt111_reject'] = invesrescamt111_reject651be,
         codeStates['setinvesrescamt111_reject'] = setinvesrescamt111_reject651be,
+        codeStates['invesrescamt111_reject651be'] = invesrescamt111_reject651beProps,
+        codeStates['setinvesrescamt111_reject651be'] = setinvesrescamt111_reject651beProps,
         codeStates['invesrescamt111_approve'] = invesrescamt111_approve0d9a3,
         codeStates['setinvesrescamt111_approve'] = setinvesrescamt111_approve0d9a3,
+        codeStates['invesrescamt111_approve0d9a3'] = invesrescamt111_approve0d9a3Props,
+        codeStates['setinvesrescamt111_approve0d9a3'] = setinvesrescamt111_approve0d9a3Props,
         codeStates['invesrescamt111_save'] = invesrescamt111_save36a0c,
         codeStates['setinvesrescamt111_save'] = setinvesrescamt111_save36a0c,
+        codeStates['invesrescamt111_save36a0c'] = invesrescamt111_save36a0cProps,
+        codeStates['setinvesrescamt111_save36a0c'] = setinvesrescamt111_save36a0cProps,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(investigationresponsecamt111dynamicactionsceeedProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setinvestigationresponsecamt111dynamicactionsceeedProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setinvesrescamt111_close9d90c((pre:any)=>({...pre,isDisabled:null}));
+       setinvesrescamt111_reject651be((pre:any)=>({...pre,isDisabled:null}));
+       setinvesrescamt111_approve0d9a3((pre:any)=>({...pre,isDisabled:null}));
+       setinvesrescamt111_save36a0c((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = investigationresponsecamt111dynamicactionsceeedProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = investigationresponsecamt111dynamicactionsceeedProps?.isDisabled === true;
+      setinvesrescamt111_close9d90c((pre:any)=>({...pre,isDisabled:disabled}));
+      setinvesrescamt111_reject651be((pre:any)=>({...pre,isDisabled:disabled}));
+      setinvesrescamt111_approve0d9a3((pre:any)=>({...pre,isDisabled:disabled}));
+      setinvesrescamt111_save36a0c((pre:any)=>({...pre,isDisabled:disabled}));
+},[investigationresponsecamt111dynamicactionsceeedProps?.isDisabled, investigationresponsecamt111dynamicactionsceeedProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -271,12 +312,20 @@ const Groupinvestigationresponsecamt111dynamicactions = ({lockedData={},setLocke
         codeStates['setinvestigationresponsecamt111dynamicactionsceeed'] = setinvestigationresponsecamt111dynamicactionsceeedProps,
         codeStates['invesrescamt111_close'] = invesrescamt111_close9d90c,
         codeStates['setinvesrescamt111_close'] = setinvesrescamt111_close9d90c,
+        codeStates['invesrescamt111_close9d90c'] = invesrescamt111_close9d90cProps,
+        codeStates['setinvesrescamt111_close9d90c'] = setinvesrescamt111_close9d90cProps,
         codeStates['invesrescamt111_reject'] = invesrescamt111_reject651be,
         codeStates['setinvesrescamt111_reject'] = setinvesrescamt111_reject651be,
+        codeStates['invesrescamt111_reject651be'] = invesrescamt111_reject651beProps,
+        codeStates['setinvesrescamt111_reject651be'] = setinvesrescamt111_reject651beProps,
         codeStates['invesrescamt111_approve'] = invesrescamt111_approve0d9a3,
         codeStates['setinvesrescamt111_approve'] = setinvesrescamt111_approve0d9a3,
+        codeStates['invesrescamt111_approve0d9a3'] = invesrescamt111_approve0d9a3Props,
+        codeStates['setinvesrescamt111_approve0d9a3'] = setinvesrescamt111_approve0d9a3Props,
         codeStates['invesrescamt111_save'] = invesrescamt111_save36a0c,
         codeStates['setinvesrescamt111_save'] = setinvesrescamt111_save36a0c,
+        codeStates['invesrescamt111_save36a0c'] = invesrescamt111_save36a0cProps,
+        codeStates['setinvesrescamt111_save36a0c'] = setinvesrescamt111_save36a0cProps,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

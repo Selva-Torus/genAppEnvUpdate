@@ -353,6 +353,7 @@ async function handleSearch0(value:any) {
         fillContainer={true}
         colors = {["#e14747"]}
         contentAlign="left"
+        chartType= ''
         onClick={handleBarClick}
       />
     </div>

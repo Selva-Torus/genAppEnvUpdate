@@ -42,6 +42,8 @@ const Groupop_camt111_simulator_sub_group = ({lockedData={},setLockedData,primar
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -193,11 +195,17 @@ const Groupop_camt111_simulator_sub_group = ({lockedData={},setLockedData,primar
   const {op_camt111_simulator_sub_group120d6, setop_camt111_simulator_sub_group120d6}= useContext(TotalContext) as TotalContextProps;
   const {op_camt111_simulator_sub_group120d6Props, setop_camt111_simulator_sub_group120d6Props}= useContext(TotalContext) as TotalContextProps;
   const {op_111_productcodedfd30, setop_111_productcodedfd30}= useContext(TotalContext) as TotalContextProps;
+  const {op_111_productcodedfd30Props, setop_111_productcodedfd30Props}= useContext(TotalContext) as TotalContextProps;
   const {op_111_message_typec1184, setop_111_message_typec1184}= useContext(TotalContext) as TotalContextProps;
+  const {op_111_message_typec1184Props, setop_111_message_typec1184Props}= useContext(TotalContext) as TotalContextProps;
   const {op_111_dateadfdb, setop_111_dateadfdb}= useContext(TotalContext) as TotalContextProps;
+  const {op_111_dateadfdbProps, setop_111_dateadfdbProps}= useContext(TotalContext) as TotalContextProps;
   const {op_111_uuidd642f, setop_111_uuidd642f}= useContext(TotalContext) as TotalContextProps;
+  const {op_111_uuidd642fProps, setop_111_uuidd642fProps}= useContext(TotalContext) as TotalContextProps;
   const {op_111_response_status46eaf, setop_111_response_status46eaf}= useContext(TotalContext) as TotalContextProps;
+  const {op_111_response_status46eafProps, setop_111_response_status46eafProps}= useContext(TotalContext) as TotalContextProps;
   const {op_111_response_reason39b24, setop_111_response_reason39b24}= useContext(TotalContext) as TotalContextProps;
+  const {op_111_response_reason39b24Props, setop_111_response_reason39b24Props}= useContext(TotalContext) as TotalContextProps;
   const {op_111_dynamicactionmaingroupe4308, setop_111_dynamicactionmaingroupe4308}= useContext(TotalContext) as TotalContextProps;
   const {op_111_dynamicactionmaingroupe4308Props, setop_111_dynamicactionmaingroupe4308Props}= useContext(TotalContext) as TotalContextProps;
   const {op_111_dynamicactionsubgroup73de7, setop_111_dynamicactionsubgroup73de7}= useContext(TotalContext) as TotalContextProps;
@@ -387,16 +395,28 @@ const Groupop_camt111_simulator_sub_group = ({lockedData={},setLockedData,primar
         codeStates['setop_camt111_simulator_sub_group120d6'] = setop_camt111_simulator_sub_group120d6Props,
         codeStates['op_111_productcode'] = op_111_productcodedfd30,
         codeStates['setop_111_productcode'] = setop_111_productcodedfd30,
+        codeStates['op_111_productcodedfd30'] = op_111_productcodedfd30Props,
+        codeStates['setop_111_productcodedfd30'] = setop_111_productcodedfd30Props,
         codeStates['op_111_message_type'] = op_111_message_typec1184,
         codeStates['setop_111_message_type'] = setop_111_message_typec1184,
+        codeStates['op_111_message_typec1184'] = op_111_message_typec1184Props,
+        codeStates['setop_111_message_typec1184'] = setop_111_message_typec1184Props,
         codeStates['op_111_date'] = op_111_dateadfdb,
         codeStates['setop_111_date'] = setop_111_dateadfdb,
+        codeStates['op_111_dateadfdb'] = op_111_dateadfdbProps,
+        codeStates['setop_111_dateadfdb'] = setop_111_dateadfdbProps,
         codeStates['op_111_uuid'] = op_111_uuidd642f,
         codeStates['setop_111_uuid'] = setop_111_uuidd642f,
+        codeStates['op_111_uuidd642f'] = op_111_uuidd642fProps,
+        codeStates['setop_111_uuidd642f'] = setop_111_uuidd642fProps,
         codeStates['op_111_response_status'] = op_111_response_status46eaf,
         codeStates['setop_111_response_status'] = setop_111_response_status46eaf,
+        codeStates['op_111_response_status46eaf'] = op_111_response_status46eafProps,
+        codeStates['setop_111_response_status46eaf'] = setop_111_response_status46eafProps,
         codeStates['op_111_response_reason'] = op_111_response_reason39b24,
         codeStates['setop_111_response_reason'] = setop_111_response_reason39b24,
+        codeStates['op_111_response_reason39b24'] = op_111_response_reason39b24Props,
+        codeStates['setop_111_response_reason39b24'] = setop_111_response_reason39b24Props,
         codeStates['op_111_dynamicactionmaingroup'] = op_111_dynamicactionmaingroupe4308,
         codeStates['setop_111_dynamicactionmaingroup'] = setop_111_dynamicactionmaingroupe4308,
         codeStates['op_111_dynamicactionmaingroupe4308'] = op_111_dynamicactionmaingroupe4308Props,
@@ -425,6 +445,37 @@ const Groupop_camt111_simulator_sub_group = ({lockedData={},setLockedData,primar
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(op_camt111_simulator_sub_group120d6Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setop_camt111_simulator_sub_group120d6Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setop_111_productcodedfd30((pre:any)=>({...pre,isDisabled:null}));
+       setop_111_message_typec1184((pre:any)=>({...pre,isDisabled:null}));
+       setop_111_dateadfdb((pre:any)=>({...pre,isDisabled:null}));
+       setop_111_uuidd642f((pre:any)=>({...pre,isDisabled:null}));
+       setop_111_response_status46eaf((pre:any)=>({...pre,isDisabled:null}));
+       setop_111_response_reason39b24((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = op_camt111_simulator_sub_group120d6Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = op_camt111_simulator_sub_group120d6Props?.isDisabled === true;
+      setop_111_productcodedfd30((pre:any)=>({...pre,isDisabled:disabled}));
+      setop_111_message_typec1184((pre:any)=>({...pre,isDisabled:disabled}));
+      setop_111_dateadfdb((pre:any)=>({...pre,isDisabled:disabled}));
+      setop_111_uuidd642f((pre:any)=>({...pre,isDisabled:disabled}));
+      setop_111_response_status46eaf((pre:any)=>({...pre,isDisabled:disabled}));
+      setop_111_response_reason39b24((pre:any)=>({...pre,isDisabled:disabled}));
+},[op_camt111_simulator_sub_group120d6Props?.isDisabled, op_camt111_simulator_sub_group120d6Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -528,16 +579,28 @@ const Groupop_camt111_simulator_sub_group = ({lockedData={},setLockedData,primar
         codeStates['setop_camt111_simulator_sub_group120d6'] = setop_camt111_simulator_sub_group120d6Props,
         codeStates['op_111_productcode'] = op_111_productcodedfd30,
         codeStates['setop_111_productcode'] = setop_111_productcodedfd30,
+        codeStates['op_111_productcodedfd30'] = op_111_productcodedfd30Props,
+        codeStates['setop_111_productcodedfd30'] = setop_111_productcodedfd30Props,
         codeStates['op_111_message_type'] = op_111_message_typec1184,
         codeStates['setop_111_message_type'] = setop_111_message_typec1184,
+        codeStates['op_111_message_typec1184'] = op_111_message_typec1184Props,
+        codeStates['setop_111_message_typec1184'] = setop_111_message_typec1184Props,
         codeStates['op_111_date'] = op_111_dateadfdb,
         codeStates['setop_111_date'] = setop_111_dateadfdb,
+        codeStates['op_111_dateadfdb'] = op_111_dateadfdbProps,
+        codeStates['setop_111_dateadfdb'] = setop_111_dateadfdbProps,
         codeStates['op_111_uuid'] = op_111_uuidd642f,
         codeStates['setop_111_uuid'] = setop_111_uuidd642f,
+        codeStates['op_111_uuidd642f'] = op_111_uuidd642fProps,
+        codeStates['setop_111_uuidd642f'] = setop_111_uuidd642fProps,
         codeStates['op_111_response_status'] = op_111_response_status46eaf,
         codeStates['setop_111_response_status'] = setop_111_response_status46eaf,
+        codeStates['op_111_response_status46eaf'] = op_111_response_status46eafProps,
+        codeStates['setop_111_response_status46eaf'] = setop_111_response_status46eafProps,
         codeStates['op_111_response_reason'] = op_111_response_reason39b24,
         codeStates['setop_111_response_reason'] = setop_111_response_reason39b24,
+        codeStates['op_111_response_reason39b24'] = op_111_response_reason39b24Props,
+        codeStates['setop_111_response_reason39b24'] = setop_111_response_reason39b24Props,
         codeStates['op_111_dynamicactionmaingroup'] = op_111_dynamicactionmaingroupe4308,
         codeStates['setop_111_dynamicactionmaingroup'] = setop_111_dynamicactionmaingroupe4308,
         codeStates['op_111_dynamicactionmaingroupe4308'] = op_111_dynamicactionmaingroupe4308Props,

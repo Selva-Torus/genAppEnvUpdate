@@ -38,6 +38,8 @@ const Groupnotification_pending_tab = ({lockedData={},setLockedData,primaryTable
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -364,6 +366,29 @@ const Groupnotification_pending_tab = ({lockedData={},setLockedData,primaryTable
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(notification_pending_tab223c7Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setnotification_pending_tab223c7Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+        setnotification_pending_table45836Props((pre:any)=>({...pre,isDisabled:null}));
+       setnotification_pending_journey_groupc9534((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = notification_pending_tab223c7Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = notification_pending_tab223c7Props?.isDisabled === true;
+      setnotification_pending_table45836Props((pre:any)=>({...pre,isDisabled:disabled}));
+      setnotification_pending_journey_groupc9534((pre:any)=>({...pre,isDisabled:disabled}));
+},[notification_pending_tab223c7Props?.isDisabled, notification_pending_tab223c7Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();

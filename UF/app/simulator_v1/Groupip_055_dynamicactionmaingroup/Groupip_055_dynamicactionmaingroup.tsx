@@ -37,6 +37,8 @@ const Groupip_055_dynamicactionmaingroup = ({lockedData={},setLockedData,primary
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -338,6 +340,27 @@ const Groupip_055_dynamicactionmaingroup = ({lockedData={},setLockedData,primary
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(ip_055_dynamicactionmaingroup84550Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setip_055_dynamicactionmaingroup84550Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setip_055_dynamicactionsubgroup2ae9c((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = ip_055_dynamicactionmaingroup84550Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = ip_055_dynamicactionmaingroup84550Props?.isDisabled === true;
+      setip_055_dynamicactionsubgroup2ae9c((pre:any)=>({...pre,isDisabled:disabled}));
+},[ip_055_dynamicactionmaingroup84550Props?.isDisabled, ip_055_dynamicactionmaingroup84550Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();

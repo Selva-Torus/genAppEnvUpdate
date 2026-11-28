@@ -145,7 +145,9 @@ export class FusionAuthService {
       undefined,
       true,
     );
-    const raw = await this.redisService.get(`${tenant}_${ag}_${app}_fa_pwless:${phoneNumber}`);
+    const raw = await this.redisService.get(
+      `${tenant}_${ag}_${app}_fa_pwless:${phoneNumber}`,
+    );
     if (!raw) throw new UnauthorizedException('Invalid or expired OTP');
     const { code } = JSON.parse(raw);
     const res = await this.fa(
@@ -271,6 +273,119 @@ export class FusionAuthService {
         throw new UnauthorizedException('Authorization token is missing');
       }
       const decoded = await this.jwtService.verifyToken(token);
+
+      if (!decoded) {
+        throw new UnauthorizedException('Invalid access token');
+      }
+
+      const schemaName = new URL(process.env.PG_URL).searchParams.get('schema');
+      const userExistQuery = `select org_tu_id from ${schemaName}.tam_tenant_user where user_unique_id = $1 and tenant_code = $2`;
+      const userExistResult = await this.ufService.query(userExistQuery, [
+        decoded.sub,
+        tenant,
+      ]);
+
+      if (!userExistResult.length) {
+        throw new UnauthorizedException('User not found');
+      }
+
+      const updatedTenantUser = await this.ufService.updateTable(
+        'tam_tenant_user',
+        {
+          user_additional_details: JSON.stringify(payload),
+          first_name: payload.first_name,
+          last_name: payload.last_name,
+          user_unique_id: decoded.sub,
+        },
+        'user_unique_id',
+      );
+
+      return 'User updated successfully';
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      throw new InternalServerErrorException(
+        'Could not complete registration process',
+      );
+    }
+  }
+
+  async saveTPIN(pin: string, token: string) {
+    try {
+      if (!token) {
+        throw new UnauthorizedException('Authorization token is missing');
+      }
+      const decoded = await this.jwtService.verifyToken(token);
+
+      if (!decoded) {
+        throw new UnauthorizedException('Invalid access token');
+      }
+
+      const schemaName = new URL(process.env.PG_URL).searchParams.get('schema');
+      const userExistQuery = `select user_additional_details from ${schemaName}.tam_tenant_user where user_unique_id = $1 and tenant_code = $2`;
+      const userExistResult = await this.ufService.query(userExistQuery, [
+        decoded.sub,
+        tenant,
+      ]);
+
+      if (!userExistResult.length) {
+        throw new UnauthorizedException('User not found');
+      }
+
+      const updatedTenantUser = await this.ufService.updateTable(
+        'tam_tenant_user',
+        {
+          user_additional_details: JSON.stringify({
+            ...userExistResult[0]?.user_additional_details,
+            pin: this.ufService.hashPassword(pin),
+          }),
+          user_unique_id: decoded.sub,
+        },
+        'user_unique_id',
+      );
+
+      return 'User updated successfully';
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      throw new InternalServerErrorException(
+        'Could not complete registration process',
+      );
+    }
+  }
+
+  async verifyTPIN(pin: string, token: string) {
+    try {
+      if (!token) {
+        throw new UnauthorizedException('Authorization token is missing');
+      }
+      const decoded = await this.jwtService.verifyToken(token);
+
+      if (!decoded) {
+        throw new UnauthorizedException('Invalid access token');
+      }
+
+      const schemaName = new URL(process.env.PG_URL).searchParams.get('schema');
+      const userExistQuery = `select user_additional_details from ${schemaName}.tam_tenant_user where user_unique_id = $1 and tenant_code = $2`;
+      const userExistResult = await this.ufService.query(userExistQuery, [
+        decoded.sub,
+        tenant,
+      ]);
+
+      if (!userExistResult.length) {
+        throw new UnauthorizedException('User not found');
+      }
+
+      const { pin: storedPin } = userExistResult[0]?.user_additional_details;
+
+      if (storedPin) {
+        const result = this.ufService.comparePasswords(pin, storedPin);
+        return result;
+      } else {
+        throw new UnauthorizedException('Pin not found');
+      }
     } catch (error) {
       if (error instanceof HttpException) {
         throw error;

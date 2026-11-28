@@ -284,11 +284,15 @@ const Buttoninvesreqcamt110_approve = ({ lockedData, setLockedData, tableData, s
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (invesreqcamt110_approve727ff?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!invesreqcamt110_approve727ff?.trigger) return;
+      if(invesreqcamt110_approve727ff?.trigger){
       setinvesreqcamt110_approve727ff((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[invesreqcamt110_approve727ff?.trigger])
 
@@ -1114,6 +1118,7 @@ const Buttoninvesreqcamt110_approve = ({ lockedData, setLockedData, tableData, s
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

@@ -38,6 +38,8 @@ const Groupbar_chart_group = ({lockedData={},setLockedData,primaryTableData={},t
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -142,7 +144,9 @@ const Groupbar_chart_group = ({lockedData={},setLockedData,primaryTableData={},t
   const {bar_chart_group737a3, setbar_chart_group737a3}= useContext(TotalContext) as TotalContextProps;
   const {bar_chart_group737a3Props, setbar_chart_group737a3Props}= useContext(TotalContext) as TotalContextProps;
   const {transaction_volume_by_channel2b08e, settransaction_volume_by_channel2b08e}= useContext(TotalContext) as TotalContextProps;
+  const {transaction_volume_by_channel2b08eProps, settransaction_volume_by_channel2b08eProps}= useContext(TotalContext) as TotalContextProps;
   const {barchart84262, setbarchart84262}= useContext(TotalContext) as TotalContextProps;
+  const {barchart84262Props, setbarchart84262Props}= useContext(TotalContext) as TotalContextProps;
   const {pie_chart_group15067, setpie_chart_group15067}= useContext(TotalContext) as TotalContextProps;
   const {pie_chart_group15067Props, setpie_chart_group15067Props}= useContext(TotalContext) as TotalContextProps;
   const {transaction_tablef4f34, settransaction_tablef4f34}= useContext(TotalContext) as TotalContextProps;
@@ -252,8 +256,12 @@ const Groupbar_chart_group = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['setbar_chart_group737a3'] = setbar_chart_group737a3Props,
         codeStates['transaction_volume_by_channel'] = transaction_volume_by_channel2b08e,
         codeStates['settransaction_volume_by_channel'] = settransaction_volume_by_channel2b08e,
+        codeStates['transaction_volume_by_channel2b08e'] = transaction_volume_by_channel2b08eProps,
+        codeStates['settransaction_volume_by_channel2b08e'] = settransaction_volume_by_channel2b08eProps,
         codeStates['barchart'] = barchart84262,
         codeStates['setbarchart'] = setbarchart84262,
+        codeStates['barchart84262'] = barchart84262Props,
+        codeStates['setbarchart84262'] = setbarchart84262Props,
         codeStates['pie_chart_group'] = pie_chart_group15067,
         codeStates['setpie_chart_group'] = setpie_chart_group15067,
         codeStates['pie_chart_group15067'] = pie_chart_group15067Props,
@@ -266,6 +274,29 @@ const Groupbar_chart_group = ({lockedData={},setLockedData,primaryTableData={},t
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(bar_chart_group737a3Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setbar_chart_group737a3Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       settransaction_volume_by_channel2b08e((pre:any)=>({...pre,isDisabled:null}));
+       setbarchart84262((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = bar_chart_group737a3Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = bar_chart_group737a3Props?.isDisabled === true;
+      settransaction_volume_by_channel2b08e((pre:any)=>({...pre,isDisabled:disabled}));
+      setbarchart84262((pre:any)=>({...pre,isDisabled:disabled}));
+},[bar_chart_group737a3Props?.isDisabled, bar_chart_group737a3Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -337,8 +368,12 @@ const Groupbar_chart_group = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['setbar_chart_group737a3'] = setbar_chart_group737a3Props,
         codeStates['transaction_volume_by_channel'] = transaction_volume_by_channel2b08e,
         codeStates['settransaction_volume_by_channel'] = settransaction_volume_by_channel2b08e,
+        codeStates['transaction_volume_by_channel2b08e'] = transaction_volume_by_channel2b08eProps,
+        codeStates['settransaction_volume_by_channel2b08e'] = settransaction_volume_by_channel2b08eProps,
         codeStates['barchart'] = barchart84262,
         codeStates['setbarchart'] = setbarchart84262,
+        codeStates['barchart84262'] = barchart84262Props,
+        codeStates['setbarchart84262'] = setbarchart84262Props,
         codeStates['pie_chart_group'] = pie_chart_group15067,
         codeStates['setpie_chart_group'] = setpie_chart_group15067,
         codeStates['pie_chart_group15067'] = pie_chart_group15067Props,

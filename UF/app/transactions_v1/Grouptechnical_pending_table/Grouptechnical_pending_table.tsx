@@ -37,6 +37,8 @@ const Grouptechnical_pending_table = ({lockedData={},setLockedData,primaryTableD
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -209,21 +211,37 @@ const Grouptechnical_pending_table = ({lockedData={},setLockedData,primaryTableD
   const {technical_pending_table84f30, settechnical_pending_table84f30}= useContext(TotalContext) as TotalContextProps;
   const {technical_pending_table84f30Props, settechnical_pending_table84f30Props}= useContext(TotalContext) as TotalContextProps;
   const {value_date_technical_pending11fe0, setvalue_date_technical_pending11fe0}= useContext(TotalContext) as TotalContextProps;
+  const {value_date_technical_pending11fe0Props, setvalue_date_technical_pending11fe0Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_account_technical_pendinge182f, setdr_account_technical_pendinge182f}= useContext(TotalContext) as TotalContextProps;
+  const {dr_account_technical_pendinge182fProps, setdr_account_technical_pendinge182fProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_name_technical_pendingbc6bb, setdr_name_technical_pendingbc6bb}= useContext(TotalContext) as TotalContextProps;
+  const {dr_name_technical_pendingbc6bbProps, setdr_name_technical_pendingbc6bbProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_currency_technical_pendingbc856, setdr_currency_technical_pendingbc856}= useContext(TotalContext) as TotalContextProps;
+  const {dr_currency_technical_pendingbc856Props, setdr_currency_technical_pendingbc856Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_amount_technical_pending5e6cc, setdr_amount_technical_pending5e6cc}= useContext(TotalContext) as TotalContextProps;
+  const {dr_amount_technical_pending5e6ccProps, setdr_amount_technical_pending5e6ccProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_account_technical_pending3c4aa, setcr_account_technical_pending3c4aa}= useContext(TotalContext) as TotalContextProps;
+  const {cr_account_technical_pending3c4aaProps, setcr_account_technical_pending3c4aaProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_name_technical_pending1bc34, setcr_name_technical_pending1bc34}= useContext(TotalContext) as TotalContextProps;
+  const {cr_name_technical_pending1bc34Props, setcr_name_technical_pending1bc34Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_currency_technical_pending78349, setcr_currency_technical_pending78349}= useContext(TotalContext) as TotalContextProps;
+  const {cr_currency_technical_pending78349Props, setcr_currency_technical_pending78349Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_amount_technical_pending738a2, setcr_amount_technical_pending738a2}= useContext(TotalContext) as TotalContextProps;
+  const {cr_amount_technical_pending738a2Props, setcr_amount_technical_pending738a2Props}= useContext(TotalContext) as TotalContextProps;
   const {uuid_technical_pendingb820e, setuuid_technical_pendingb820e}= useContext(TotalContext) as TotalContextProps;
+  const {uuid_technical_pendingb820eProps, setuuid_technical_pendingb820eProps}= useContext(TotalContext) as TotalContextProps;
   const {tech_pending_mk_reject_btn432a8, settech_pending_mk_reject_btn432a8}= useContext(TotalContext) as TotalContextProps;
+  const {tech_pending_mk_reject_btn432a8Props, settech_pending_mk_reject_btn432a8Props}= useContext(TotalContext) as TotalContextProps;
   const {tech_pending_mk_retry_btn5f5cf, settech_pending_mk_retry_btn5f5cf}= useContext(TotalContext) as TotalContextProps;
+  const {tech_pending_mk_retry_btn5f5cfProps, settech_pending_mk_retry_btn5f5cfProps}= useContext(TotalContext) as TotalContextProps;
   const {tech_pending_chk_approve_btnc932b, settech_pending_chk_approve_btnc932b}= useContext(TotalContext) as TotalContextProps;
+  const {tech_pending_chk_approve_btnc932bProps, settech_pending_chk_approve_btnc932bProps}= useContext(TotalContext) as TotalContextProps;
   const {tech_pending_chk_reject_btn2ef0c, settech_pending_chk_reject_btn2ef0c}= useContext(TotalContext) as TotalContextProps;
+  const {tech_pending_chk_reject_btn2ef0cProps, settech_pending_chk_reject_btn2ef0cProps}= useContext(TotalContext) as TotalContextProps;
   const {tech_pending_mk_ip_return_btn3d651, settech_pending_mk_ip_return_btn3d651}= useContext(TotalContext) as TotalContextProps;
+  const {tech_pending_mk_ip_return_btn3d651Props, settech_pending_mk_ip_return_btn3d651Props}= useContext(TotalContext) as TotalContextProps;
   const {tech_pending_chk_ip_verify_return_btn54b4c, settech_pending_chk_ip_verify_return_btn54b4c}= useContext(TotalContext) as TotalContextProps;
+  const {tech_pending_chk_ip_verify_return_btn54b4cProps, settech_pending_chk_ip_verify_return_btn54b4cProps}= useContext(TotalContext) as TotalContextProps;
   const {technical_pending_journey_groupe4f03, settechnical_pending_journey_groupe4f03}= useContext(TotalContext) as TotalContextProps;
   const {technical_pending_journey_groupe4f03Props, settechnical_pending_journey_groupe4f03Props}= useContext(TotalContext) as TotalContextProps;
   const {notification_pending_tab223c7, setnotification_pending_tab223c7}= useContext(TotalContext) as TotalContextProps;
@@ -445,6 +463,57 @@ const Grouptechnical_pending_table = ({lockedData={},setLockedData,primaryTableD
   //////////////
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(technical_pending_table84f30Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    settechnical_pending_table84f30Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setvalue_date_technical_pending11fe0((pre:any)=>({...pre,isDisabled:null}));
+       setdr_account_technical_pendinge182f((pre:any)=>({...pre,isDisabled:null}));
+       setdr_name_technical_pendingbc6bb((pre:any)=>({...pre,isDisabled:null}));
+       setdr_currency_technical_pendingbc856((pre:any)=>({...pre,isDisabled:null}));
+       setdr_amount_technical_pending5e6cc((pre:any)=>({...pre,isDisabled:null}));
+       setcr_account_technical_pending3c4aa((pre:any)=>({...pre,isDisabled:null}));
+       setcr_name_technical_pending1bc34((pre:any)=>({...pre,isDisabled:null}));
+       setcr_currency_technical_pending78349((pre:any)=>({...pre,isDisabled:null}));
+       setcr_amount_technical_pending738a2((pre:any)=>({...pre,isDisabled:null}));
+       setuuid_technical_pendingb820e((pre:any)=>({...pre,isDisabled:null}));
+       settech_pending_mk_reject_btn432a8((pre:any)=>({...pre,isDisabled:null}));
+       settech_pending_mk_retry_btn5f5cf((pre:any)=>({...pre,isDisabled:null}));
+       settech_pending_chk_approve_btnc932b((pre:any)=>({...pre,isDisabled:null}));
+       settech_pending_chk_reject_btn2ef0c((pre:any)=>({...pre,isDisabled:null}));
+       settech_pending_mk_ip_return_btn3d651((pre:any)=>({...pre,isDisabled:null}));
+       settech_pending_chk_ip_verify_return_btn54b4c((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = technical_pending_table84f30Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = technical_pending_table84f30Props?.isDisabled === true;
+      setvalue_date_technical_pending11fe0((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_account_technical_pendinge182f((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_name_technical_pendingbc6bb((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_currency_technical_pendingbc856((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_amount_technical_pending5e6cc((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_account_technical_pending3c4aa((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_name_technical_pending1bc34((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_currency_technical_pending78349((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_amount_technical_pending738a2((pre:any)=>({...pre,isDisabled:disabled}));
+      setuuid_technical_pendingb820e((pre:any)=>({...pre,isDisabled:disabled}));
+      settech_pending_mk_reject_btn432a8((pre:any)=>({...pre,isDisabled:disabled}));
+      settech_pending_mk_retry_btn5f5cf((pre:any)=>({...pre,isDisabled:disabled}));
+      settech_pending_chk_approve_btnc932b((pre:any)=>({...pre,isDisabled:disabled}));
+      settech_pending_chk_reject_btn2ef0c((pre:any)=>({...pre,isDisabled:disabled}));
+      settech_pending_mk_ip_return_btn3d651((pre:any)=>({...pre,isDisabled:disabled}));
+      settech_pending_chk_ip_verify_return_btn54b4c((pre:any)=>({...pre,isDisabled:disabled}));
+},[technical_pending_table84f30Props?.isDisabled, technical_pending_table84f30Props?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "aa1e672fa7b94d048045b51e2f984f30");
@@ -555,36 +624,68 @@ const Grouptechnical_pending_table = ({lockedData={},setLockedData,primaryTableD
         codeStates['settechnical_pending_table84f30'] = settechnical_pending_table84f30Props,
         codeStates['value_date_technical_pending'] = value_date_technical_pending11fe0,
         codeStates['setvalue_date_technical_pending'] = setvalue_date_technical_pending11fe0,
+        codeStates['value_date_technical_pending11fe0'] = value_date_technical_pending11fe0Props,
+        codeStates['setvalue_date_technical_pending11fe0'] = setvalue_date_technical_pending11fe0Props,
         codeStates['dr_account_technical_pending'] = dr_account_technical_pendinge182f,
         codeStates['setdr_account_technical_pending'] = setdr_account_technical_pendinge182f,
+        codeStates['dr_account_technical_pendinge182f'] = dr_account_technical_pendinge182fProps,
+        codeStates['setdr_account_technical_pendinge182f'] = setdr_account_technical_pendinge182fProps,
         codeStates['dr_name_technical_pending'] = dr_name_technical_pendingbc6bb,
         codeStates['setdr_name_technical_pending'] = setdr_name_technical_pendingbc6bb,
+        codeStates['dr_name_technical_pendingbc6bb'] = dr_name_technical_pendingbc6bbProps,
+        codeStates['setdr_name_technical_pendingbc6bb'] = setdr_name_technical_pendingbc6bbProps,
         codeStates['dr_currency_technical_pending'] = dr_currency_technical_pendingbc856,
         codeStates['setdr_currency_technical_pending'] = setdr_currency_technical_pendingbc856,
+        codeStates['dr_currency_technical_pendingbc856'] = dr_currency_technical_pendingbc856Props,
+        codeStates['setdr_currency_technical_pendingbc856'] = setdr_currency_technical_pendingbc856Props,
         codeStates['dr_amount_technical_pending'] = dr_amount_technical_pending5e6cc,
         codeStates['setdr_amount_technical_pending'] = setdr_amount_technical_pending5e6cc,
+        codeStates['dr_amount_technical_pending5e6cc'] = dr_amount_technical_pending5e6ccProps,
+        codeStates['setdr_amount_technical_pending5e6cc'] = setdr_amount_technical_pending5e6ccProps,
         codeStates['cr_account_technical_pending'] = cr_account_technical_pending3c4aa,
         codeStates['setcr_account_technical_pending'] = setcr_account_technical_pending3c4aa,
+        codeStates['cr_account_technical_pending3c4aa'] = cr_account_technical_pending3c4aaProps,
+        codeStates['setcr_account_technical_pending3c4aa'] = setcr_account_technical_pending3c4aaProps,
         codeStates['cr_name_technical_pending'] = cr_name_technical_pending1bc34,
         codeStates['setcr_name_technical_pending'] = setcr_name_technical_pending1bc34,
+        codeStates['cr_name_technical_pending1bc34'] = cr_name_technical_pending1bc34Props,
+        codeStates['setcr_name_technical_pending1bc34'] = setcr_name_technical_pending1bc34Props,
         codeStates['cr_currency_technical_pending'] = cr_currency_technical_pending78349,
         codeStates['setcr_currency_technical_pending'] = setcr_currency_technical_pending78349,
+        codeStates['cr_currency_technical_pending78349'] = cr_currency_technical_pending78349Props,
+        codeStates['setcr_currency_technical_pending78349'] = setcr_currency_technical_pending78349Props,
         codeStates['cr_amount_technical_pending'] = cr_amount_technical_pending738a2,
         codeStates['setcr_amount_technical_pending'] = setcr_amount_technical_pending738a2,
+        codeStates['cr_amount_technical_pending738a2'] = cr_amount_technical_pending738a2Props,
+        codeStates['setcr_amount_technical_pending738a2'] = setcr_amount_technical_pending738a2Props,
         codeStates['uuid_technical_pending'] = uuid_technical_pendingb820e,
         codeStates['setuuid_technical_pending'] = setuuid_technical_pendingb820e,
+        codeStates['uuid_technical_pendingb820e'] = uuid_technical_pendingb820eProps,
+        codeStates['setuuid_technical_pendingb820e'] = setuuid_technical_pendingb820eProps,
         codeStates['tech_pending_mk_reject_btn'] = tech_pending_mk_reject_btn432a8,
         codeStates['settech_pending_mk_reject_btn'] = settech_pending_mk_reject_btn432a8,
+        codeStates['tech_pending_mk_reject_btn432a8'] = tech_pending_mk_reject_btn432a8Props,
+        codeStates['settech_pending_mk_reject_btn432a8'] = settech_pending_mk_reject_btn432a8Props,
         codeStates['tech_pending_mk_retry_btn'] = tech_pending_mk_retry_btn5f5cf,
         codeStates['settech_pending_mk_retry_btn'] = settech_pending_mk_retry_btn5f5cf,
+        codeStates['tech_pending_mk_retry_btn5f5cf'] = tech_pending_mk_retry_btn5f5cfProps,
+        codeStates['settech_pending_mk_retry_btn5f5cf'] = settech_pending_mk_retry_btn5f5cfProps,
         codeStates['tech_pending_chk_approve_btn'] = tech_pending_chk_approve_btnc932b,
         codeStates['settech_pending_chk_approve_btn'] = settech_pending_chk_approve_btnc932b,
+        codeStates['tech_pending_chk_approve_btnc932b'] = tech_pending_chk_approve_btnc932bProps,
+        codeStates['settech_pending_chk_approve_btnc932b'] = settech_pending_chk_approve_btnc932bProps,
         codeStates['tech_pending_chk_reject_btn'] = tech_pending_chk_reject_btn2ef0c,
         codeStates['settech_pending_chk_reject_btn'] = settech_pending_chk_reject_btn2ef0c,
+        codeStates['tech_pending_chk_reject_btn2ef0c'] = tech_pending_chk_reject_btn2ef0cProps,
+        codeStates['settech_pending_chk_reject_btn2ef0c'] = settech_pending_chk_reject_btn2ef0cProps,
         codeStates['tech_pending_mk_ip_return_btn'] = tech_pending_mk_ip_return_btn3d651,
         codeStates['settech_pending_mk_ip_return_btn'] = settech_pending_mk_ip_return_btn3d651,
+        codeStates['tech_pending_mk_ip_return_btn3d651'] = tech_pending_mk_ip_return_btn3d651Props,
+        codeStates['settech_pending_mk_ip_return_btn3d651'] = settech_pending_mk_ip_return_btn3d651Props,
         codeStates['tech_pending_chk_ip_verify_return_btn'] = tech_pending_chk_ip_verify_return_btn54b4c,
         codeStates['settech_pending_chk_ip_verify_return_btn'] = settech_pending_chk_ip_verify_return_btn54b4c,
+        codeStates['tech_pending_chk_ip_verify_return_btn54b4c'] = tech_pending_chk_ip_verify_return_btn54b4cProps,
+        codeStates['settech_pending_chk_ip_verify_return_btn54b4c'] = settech_pending_chk_ip_verify_return_btn54b4cProps,
         codeStates['technical_pending_journey_group'] = technical_pending_journey_groupe4f03,
         codeStates['settechnical_pending_journey_group'] = settechnical_pending_journey_groupe4f03,
         codeStates['technical_pending_journey_groupe4f03'] = technical_pending_journey_groupe4f03Props,

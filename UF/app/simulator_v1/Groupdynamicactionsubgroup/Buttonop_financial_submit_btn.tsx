@@ -388,11 +388,15 @@ const Buttonop_financial_submit_btn = ({ lockedData, setLockedData, tableData, s
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (op_financial_submit_btna4ae6?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!op_financial_submit_btna4ae6?.trigger) return;
+      if(op_financial_submit_btna4ae6?.trigger){
       setop_financial_submit_btna4ae6((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[op_financial_submit_btna4ae6?.trigger])
 

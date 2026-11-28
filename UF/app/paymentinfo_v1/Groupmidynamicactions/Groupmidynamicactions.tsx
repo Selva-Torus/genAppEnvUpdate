@@ -41,6 +41,8 @@ const Groupmidynamicactions = ({lockedData={},setLockedData,primaryTableData={},
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -129,10 +131,15 @@ const Groupmidynamicactions = ({lockedData={},setLockedData,primaryTableData={},
   const {midynamicactions3b39d, setmidynamicactions3b39d}= useContext(TotalContext) as TotalContextProps;
   const {midynamicactions3b39dProps, setmidynamicactions3b39dProps}= useContext(TotalContext) as TotalContextProps;
   const {repair_new_payment_mk_save_btnbd6df, setrepair_new_payment_mk_save_btnbd6df}= useContext(TotalContext) as TotalContextProps;
+  const {repair_new_payment_mk_save_btnbd6dfProps, setrepair_new_payment_mk_save_btnbd6dfProps}= useContext(TotalContext) as TotalContextProps;
   const {cancel242e6, setcancel242e6}= useContext(TotalContext) as TotalContextProps;
+  const {cancel242e6Props, setcancel242e6Props}= useContext(TotalContext) as TotalContextProps;
   const {new_payment_chk_reject_btnb2949, setnew_payment_chk_reject_btnb2949}= useContext(TotalContext) as TotalContextProps;
+  const {new_payment_chk_reject_btnb2949Props, setnew_payment_chk_reject_btnb2949Props}= useContext(TotalContext) as TotalContextProps;
   const {new_payment_chk_approve_btncb94c, setnew_payment_chk_approve_btncb94c}= useContext(TotalContext) as TotalContextProps;
+  const {new_payment_chk_approve_btncb94cProps, setnew_payment_chk_approve_btncb94cProps}= useContext(TotalContext) as TotalContextProps;
   const {save62f33, setsave62f33}= useContext(TotalContext) as TotalContextProps;
+  const {save62f33Props, setsave62f33Props}= useContext(TotalContext) as TotalContextProps;
   const {general_info_groupc83e6, setgeneral_info_groupc83e6}= useContext(TotalContext) as TotalContextProps;
   const {general_info_groupc83e6Props, setgeneral_info_groupc83e6Props}= useContext(TotalContext) as TotalContextProps;
   const {dbtr_info_group4e8ea, setdbtr_info_group4e8ea}= useContext(TotalContext) as TotalContextProps;
@@ -246,14 +253,24 @@ const Groupmidynamicactions = ({lockedData={},setLockedData,primaryTableData={},
         codeStates['setmidynamicactions3b39d'] = setmidynamicactions3b39dProps,
         codeStates['repair_new_payment_mk_save_btn'] = repair_new_payment_mk_save_btnbd6df,
         codeStates['setrepair_new_payment_mk_save_btn'] = setrepair_new_payment_mk_save_btnbd6df,
+        codeStates['repair_new_payment_mk_save_btnbd6df'] = repair_new_payment_mk_save_btnbd6dfProps,
+        codeStates['setrepair_new_payment_mk_save_btnbd6df'] = setrepair_new_payment_mk_save_btnbd6dfProps,
         codeStates['cancel'] = cancel242e6,
         codeStates['setcancel'] = setcancel242e6,
+        codeStates['cancel242e6'] = cancel242e6Props,
+        codeStates['setcancel242e6'] = setcancel242e6Props,
         codeStates['new_payment_chk_reject_btn'] = new_payment_chk_reject_btnb2949,
         codeStates['setnew_payment_chk_reject_btn'] = setnew_payment_chk_reject_btnb2949,
+        codeStates['new_payment_chk_reject_btnb2949'] = new_payment_chk_reject_btnb2949Props,
+        codeStates['setnew_payment_chk_reject_btnb2949'] = setnew_payment_chk_reject_btnb2949Props,
         codeStates['new_payment_chk_approve_btn'] = new_payment_chk_approve_btncb94c,
         codeStates['setnew_payment_chk_approve_btn'] = setnew_payment_chk_approve_btncb94c,
+        codeStates['new_payment_chk_approve_btncb94c'] = new_payment_chk_approve_btncb94cProps,
+        codeStates['setnew_payment_chk_approve_btncb94c'] = setnew_payment_chk_approve_btncb94cProps,
         codeStates['save'] = save62f33,
         codeStates['setsave'] = setsave62f33,
+        codeStates['save62f33'] = save62f33Props,
+        codeStates['setsave62f33'] = setsave62f33Props,
         codeStates['general_info_group'] = general_info_groupc83e6,
         codeStates['setgeneral_info_group'] = setgeneral_info_groupc83e6,
         codeStates['general_info_groupc83e6'] = general_info_groupc83e6Props,
@@ -278,6 +295,35 @@ const Groupmidynamicactions = ({lockedData={},setLockedData,primaryTableData={},
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(midynamicactions3b39dProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setmidynamicactions3b39dProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setrepair_new_payment_mk_save_btnbd6df((pre:any)=>({...pre,isDisabled:null}));
+       setcancel242e6((pre:any)=>({...pre,isDisabled:null}));
+       setnew_payment_chk_reject_btnb2949((pre:any)=>({...pre,isDisabled:null}));
+       setnew_payment_chk_approve_btncb94c((pre:any)=>({...pre,isDisabled:null}));
+       setsave62f33((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = midynamicactions3b39dProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = midynamicactions3b39dProps?.isDisabled === true;
+      setrepair_new_payment_mk_save_btnbd6df((pre:any)=>({...pre,isDisabled:disabled}));
+      setcancel242e6((pre:any)=>({...pre,isDisabled:disabled}));
+      setnew_payment_chk_reject_btnb2949((pre:any)=>({...pre,isDisabled:disabled}));
+      setnew_payment_chk_approve_btncb94c((pre:any)=>({...pre,isDisabled:disabled}));
+      setsave62f33((pre:any)=>({...pre,isDisabled:disabled}));
+},[midynamicactions3b39dProps?.isDisabled, midynamicactions3b39dProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -321,14 +367,24 @@ const Groupmidynamicactions = ({lockedData={},setLockedData,primaryTableData={},
         codeStates['setmidynamicactions3b39d'] = setmidynamicactions3b39dProps,
         codeStates['repair_new_payment_mk_save_btn'] = repair_new_payment_mk_save_btnbd6df,
         codeStates['setrepair_new_payment_mk_save_btn'] = setrepair_new_payment_mk_save_btnbd6df,
+        codeStates['repair_new_payment_mk_save_btnbd6df'] = repair_new_payment_mk_save_btnbd6dfProps,
+        codeStates['setrepair_new_payment_mk_save_btnbd6df'] = setrepair_new_payment_mk_save_btnbd6dfProps,
         codeStates['cancel'] = cancel242e6,
         codeStates['setcancel'] = setcancel242e6,
+        codeStates['cancel242e6'] = cancel242e6Props,
+        codeStates['setcancel242e6'] = setcancel242e6Props,
         codeStates['new_payment_chk_reject_btn'] = new_payment_chk_reject_btnb2949,
         codeStates['setnew_payment_chk_reject_btn'] = setnew_payment_chk_reject_btnb2949,
+        codeStates['new_payment_chk_reject_btnb2949'] = new_payment_chk_reject_btnb2949Props,
+        codeStates['setnew_payment_chk_reject_btnb2949'] = setnew_payment_chk_reject_btnb2949Props,
         codeStates['new_payment_chk_approve_btn'] = new_payment_chk_approve_btncb94c,
         codeStates['setnew_payment_chk_approve_btn'] = setnew_payment_chk_approve_btncb94c,
+        codeStates['new_payment_chk_approve_btncb94c'] = new_payment_chk_approve_btncb94cProps,
+        codeStates['setnew_payment_chk_approve_btncb94c'] = setnew_payment_chk_approve_btncb94cProps,
         codeStates['save'] = save62f33,
         codeStates['setsave'] = setsave62f33,
+        codeStates['save62f33'] = save62f33Props,
+        codeStates['setsave62f33'] = setsave62f33Props,
         codeStates['general_info_group'] = general_info_groupc83e6,
         codeStates['setgeneral_info_group'] = setgeneral_info_groupc83e6,
         codeStates['general_info_groupc83e6'] = general_info_groupc83e6Props,

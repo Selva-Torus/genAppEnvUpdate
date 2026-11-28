@@ -40,6 +40,8 @@ const Groupapplyspecialratedynamicactions = ({lockedData={},setLockedData,primar
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -110,9 +112,13 @@ const Groupapplyspecialratedynamicactions = ({lockedData={},setLockedData,primar
   const {applyspecialratedynamicactionsd8714, setapplyspecialratedynamicactionsd8714}= useContext(TotalContext) as TotalContextProps;
   const {applyspecialratedynamicactionsd8714Props, setapplyspecialratedynamicactionsd8714Props}= useContext(TotalContext) as TotalContextProps;
   const {apply_special_rate_process_close57120, setapply_special_rate_process_close57120}= useContext(TotalContext) as TotalContextProps;
+  const {apply_special_rate_process_close57120Props, setapply_special_rate_process_close57120Props}= useContext(TotalContext) as TotalContextProps;
   const {apply_special_rate_process_reject934bd, setapply_special_rate_process_reject934bd}= useContext(TotalContext) as TotalContextProps;
+  const {apply_special_rate_process_reject934bdProps, setapply_special_rate_process_reject934bdProps}= useContext(TotalContext) as TotalContextProps;
   const {apply_special_rate_process_approvecfefb, setapply_special_rate_process_approvecfefb}= useContext(TotalContext) as TotalContextProps;
+  const {apply_special_rate_process_approvecfefbProps, setapply_special_rate_process_approvecfefbProps}= useContext(TotalContext) as TotalContextProps;
   const {apply_special_rate_process_save4fcee, setapply_special_rate_process_save4fcee}= useContext(TotalContext) as TotalContextProps;
+  const {apply_special_rate_process_save4fceeProps, setapply_special_rate_process_save4fceeProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -210,16 +216,51 @@ const Groupapplyspecialratedynamicactions = ({lockedData={},setLockedData,primar
         codeStates['setapplyspecialratedynamicactionsd8714'] = setapplyspecialratedynamicactionsd8714Props,
         codeStates['apply_special_rate_process_close'] = apply_special_rate_process_close57120,
         codeStates['setapply_special_rate_process_close'] = setapply_special_rate_process_close57120,
+        codeStates['apply_special_rate_process_close57120'] = apply_special_rate_process_close57120Props,
+        codeStates['setapply_special_rate_process_close57120'] = setapply_special_rate_process_close57120Props,
         codeStates['apply_special_rate_process_reject'] = apply_special_rate_process_reject934bd,
         codeStates['setapply_special_rate_process_reject'] = setapply_special_rate_process_reject934bd,
+        codeStates['apply_special_rate_process_reject934bd'] = apply_special_rate_process_reject934bdProps,
+        codeStates['setapply_special_rate_process_reject934bd'] = setapply_special_rate_process_reject934bdProps,
         codeStates['apply_special_rate_process_approve'] = apply_special_rate_process_approvecfefb,
         codeStates['setapply_special_rate_process_approve'] = setapply_special_rate_process_approvecfefb,
+        codeStates['apply_special_rate_process_approvecfefb'] = apply_special_rate_process_approvecfefbProps,
+        codeStates['setapply_special_rate_process_approvecfefb'] = setapply_special_rate_process_approvecfefbProps,
         codeStates['apply_special_rate_process_save'] = apply_special_rate_process_save4fcee,
         codeStates['setapply_special_rate_process_save'] = setapply_special_rate_process_save4fcee,
+        codeStates['apply_special_rate_process_save4fcee'] = apply_special_rate_process_save4fceeProps,
+        codeStates['setapply_special_rate_process_save4fcee'] = setapply_special_rate_process_save4fceeProps,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(applyspecialratedynamicactionsd8714Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setapplyspecialratedynamicactionsd8714Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setapply_special_rate_process_close57120((pre:any)=>({...pre,isDisabled:null}));
+       setapply_special_rate_process_reject934bd((pre:any)=>({...pre,isDisabled:null}));
+       setapply_special_rate_process_approvecfefb((pre:any)=>({...pre,isDisabled:null}));
+       setapply_special_rate_process_save4fcee((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = applyspecialratedynamicactionsd8714Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = applyspecialratedynamicactionsd8714Props?.isDisabled === true;
+      setapply_special_rate_process_close57120((pre:any)=>({...pre,isDisabled:disabled}));
+      setapply_special_rate_process_reject934bd((pre:any)=>({...pre,isDisabled:disabled}));
+      setapply_special_rate_process_approvecfefb((pre:any)=>({...pre,isDisabled:disabled}));
+      setapply_special_rate_process_save4fcee((pre:any)=>({...pre,isDisabled:disabled}));
+},[applyspecialratedynamicactionsd8714Props?.isDisabled, applyspecialratedynamicactionsd8714Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -267,12 +308,20 @@ const Groupapplyspecialratedynamicactions = ({lockedData={},setLockedData,primar
         codeStates['setapplyspecialratedynamicactionsd8714'] = setapplyspecialratedynamicactionsd8714Props,
         codeStates['apply_special_rate_process_close'] = apply_special_rate_process_close57120,
         codeStates['setapply_special_rate_process_close'] = setapply_special_rate_process_close57120,
+        codeStates['apply_special_rate_process_close57120'] = apply_special_rate_process_close57120Props,
+        codeStates['setapply_special_rate_process_close57120'] = setapply_special_rate_process_close57120Props,
         codeStates['apply_special_rate_process_reject'] = apply_special_rate_process_reject934bd,
         codeStates['setapply_special_rate_process_reject'] = setapply_special_rate_process_reject934bd,
+        codeStates['apply_special_rate_process_reject934bd'] = apply_special_rate_process_reject934bdProps,
+        codeStates['setapply_special_rate_process_reject934bd'] = setapply_special_rate_process_reject934bdProps,
         codeStates['apply_special_rate_process_approve'] = apply_special_rate_process_approvecfefb,
         codeStates['setapply_special_rate_process_approve'] = setapply_special_rate_process_approvecfefb,
+        codeStates['apply_special_rate_process_approvecfefb'] = apply_special_rate_process_approvecfefbProps,
+        codeStates['setapply_special_rate_process_approvecfefb'] = setapply_special_rate_process_approvecfefbProps,
         codeStates['apply_special_rate_process_save'] = apply_special_rate_process_save4fcee,
         codeStates['setapply_special_rate_process_save'] = setapply_special_rate_process_save4fcee,
+        codeStates['apply_special_rate_process_save4fcee'] = apply_special_rate_process_save4fceeProps,
+        codeStates['setapply_special_rate_process_save4fcee'] = setapply_special_rate_process_save4fceeProps,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

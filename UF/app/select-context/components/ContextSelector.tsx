@@ -342,18 +342,18 @@ const ContextSelector = () => {
   },
   {
     "name": "menu items",
-    "gridColumn": "3/8",
-    "gridRow": "1/6"
+    "gridRow": "1/6",
+    "gridColumn": "3/8"
   },
   {
     "name": "profile",
-    "gridColumn": "12/13",
-    "gridRow": "12/13"
+    "gridRow": "12/13",
+    "gridColumn": "12/13"
   },
   {
     "name": "opr matrix",
-    "gridColumn": "9/12",
-    "gridRow": "6/9"
+    "gridRow": "6/9",
+    "gridColumn": "9/12"
   }
 ]
 

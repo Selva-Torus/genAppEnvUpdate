@@ -304,11 +304,15 @@ const Buttonsave = ({ lockedData, setLockedData, tableData, setTableData, primar
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (save62f33?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!save62f33?.trigger) return;
+      if(save62f33?.trigger){
       setsave62f33((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[save62f33?.trigger])
 

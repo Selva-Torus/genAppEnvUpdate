@@ -38,6 +38,8 @@ const Grouppie_chart_group = ({lockedData={},setLockedData,primaryTableData={},t
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -144,7 +146,9 @@ const Grouppie_chart_group = ({lockedData={},setLockedData,primaryTableData={},t
   const {pie_chart_group15067, setpie_chart_group15067}= useContext(TotalContext) as TotalContextProps;
   const {pie_chart_group15067Props, setpie_chart_group15067Props}= useContext(TotalContext) as TotalContextProps;
   const {product_organation_label2e07d, setproduct_organation_label2e07d}= useContext(TotalContext) as TotalContextProps;
+  const {product_organation_label2e07dProps, setproduct_organation_label2e07dProps}= useContext(TotalContext) as TotalContextProps;
   const {piechart9dde7, setpiechart9dde7}= useContext(TotalContext) as TotalContextProps;
+  const {piechart9dde7Props, setpiechart9dde7Props}= useContext(TotalContext) as TotalContextProps;
   const {transaction_tablef4f34, settransaction_tablef4f34}= useContext(TotalContext) as TotalContextProps;
   const {transaction_tablef4f34Props, settransaction_tablef4f34Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
@@ -256,8 +260,12 @@ const Grouppie_chart_group = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['setpie_chart_group15067'] = setpie_chart_group15067Props,
         codeStates['product_organation_label'] = product_organation_label2e07d,
         codeStates['setproduct_organation_label'] = setproduct_organation_label2e07d,
+        codeStates['product_organation_label2e07d'] = product_organation_label2e07dProps,
+        codeStates['setproduct_organation_label2e07d'] = setproduct_organation_label2e07dProps,
         codeStates['piechart'] = piechart9dde7,
         codeStates['setpiechart'] = setpiechart9dde7,
+        codeStates['piechart9dde7'] = piechart9dde7Props,
+        codeStates['setpiechart9dde7'] = setpiechart9dde7Props,
         codeStates['transaction_table'] = transaction_tablef4f34,
         codeStates['settransaction_table'] = settransaction_tablef4f34,
         codeStates['transaction_tablef4f34'] = transaction_tablef4f34Props,
@@ -266,6 +274,29 @@ const Grouppie_chart_group = ({lockedData={},setLockedData,primaryTableData={},t
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(pie_chart_group15067Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setpie_chart_group15067Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setproduct_organation_label2e07d((pre:any)=>({...pre,isDisabled:null}));
+       setpiechart9dde7((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = pie_chart_group15067Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = pie_chart_group15067Props?.isDisabled === true;
+      setproduct_organation_label2e07d((pre:any)=>({...pre,isDisabled:disabled}));
+      setpiechart9dde7((pre:any)=>({...pre,isDisabled:disabled}));
+},[pie_chart_group15067Props?.isDisabled, pie_chart_group15067Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -341,8 +372,12 @@ const Grouppie_chart_group = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['setpie_chart_group15067'] = setpie_chart_group15067Props,
         codeStates['product_organation_label'] = product_organation_label2e07d,
         codeStates['setproduct_organation_label'] = setproduct_organation_label2e07d,
+        codeStates['product_organation_label2e07d'] = product_organation_label2e07dProps,
+        codeStates['setproduct_organation_label2e07d'] = setproduct_organation_label2e07dProps,
         codeStates['piechart'] = piechart9dde7,
         codeStates['setpiechart'] = setpiechart9dde7,
+        codeStates['piechart9dde7'] = piechart9dde7Props,
+        codeStates['setpiechart9dde7'] = setpiechart9dde7Props,
         codeStates['transaction_table'] = transaction_tablef4f34,
         codeStates['settransaction_table'] = settransaction_tablef4f34,
         codeStates['transaction_tablef4f34'] = transaction_tablef4f34Props,

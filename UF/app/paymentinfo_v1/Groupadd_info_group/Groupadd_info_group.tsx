@@ -44,6 +44,8 @@ const Groupadd_info_group = ({lockedData={},setLockedData,primaryTableData={},ta
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -155,13 +157,21 @@ const Groupadd_info_group = ({lockedData={},setLockedData,primaryTableData={},ta
   const {add_info_groupe8dc6, setadd_info_groupe8dc6}= useContext(TotalContext) as TotalContextProps;
   const {add_info_groupe8dc6Props, setadd_info_groupe8dc6Props}= useContext(TotalContext) as TotalContextProps;
   const {add_info_text_label19bc1, setadd_info_text_label19bc1}= useContext(TotalContext) as TotalContextProps;
+  const {add_info_text_label19bc1Props, setadd_info_text_label19bc1Props}= useContext(TotalContext) as TotalContextProps;
   const {payment_method031c1, setpayment_method031c1}= useContext(TotalContext) as TotalContextProps;
+  const {payment_method031c1Props, setpayment_method031c1Props}= useContext(TotalContext) as TotalContextProps;
   const {instruction_priorityafb4d, setinstruction_priorityafb4d}= useContext(TotalContext) as TotalContextProps;
+  const {instruction_priorityafb4dProps, setinstruction_priorityafb4dProps}= useContext(TotalContext) as TotalContextProps;
   const {category_purposead521, setcategory_purposead521}= useContext(TotalContext) as TotalContextProps;
+  const {category_purposead521Props, setcategory_purposead521Props}= useContext(TotalContext) as TotalContextProps;
   const {remittance_info6fbdf, setremittance_info6fbdf}= useContext(TotalContext) as TotalContextProps;
+  const {remittance_info6fbdfProps, setremittance_info6fbdfProps}= useContext(TotalContext) as TotalContextProps;
   const {intermediary_institution45fe6, setintermediary_institution45fe6}= useContext(TotalContext) as TotalContextProps;
+  const {intermediary_institution45fe6Props, setintermediary_institution45fe6Props}= useContext(TotalContext) as TotalContextProps;
   const {sender_receiver_info30c67, setsender_receiver_info30c67}= useContext(TotalContext) as TotalContextProps;
+  const {sender_receiver_info30c67Props, setsender_receiver_info30c67Props}= useContext(TotalContext) as TotalContextProps;
   const {correspondent_bank2a7ae, setcorrespondent_bank2a7ae}= useContext(TotalContext) as TotalContextProps;
+  const {correspondent_bank2a7aeProps, setcorrespondent_bank2a7aeProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -319,24 +329,75 @@ const Groupadd_info_group = ({lockedData={},setLockedData,primaryTableData={},ta
         codeStates['setadd_info_groupe8dc6'] = setadd_info_groupe8dc6Props,
         codeStates['add_info_text_label'] = add_info_text_label19bc1,
         codeStates['setadd_info_text_label'] = setadd_info_text_label19bc1,
+        codeStates['add_info_text_label19bc1'] = add_info_text_label19bc1Props,
+        codeStates['setadd_info_text_label19bc1'] = setadd_info_text_label19bc1Props,
         codeStates['payment_method'] = payment_method031c1,
         codeStates['setpayment_method'] = setpayment_method031c1,
+        codeStates['payment_method031c1'] = payment_method031c1Props,
+        codeStates['setpayment_method031c1'] = setpayment_method031c1Props,
         codeStates['instruction_priority'] = instruction_priorityafb4d,
         codeStates['setinstruction_priority'] = setinstruction_priorityafb4d,
+        codeStates['instruction_priorityafb4d'] = instruction_priorityafb4dProps,
+        codeStates['setinstruction_priorityafb4d'] = setinstruction_priorityafb4dProps,
         codeStates['category_purpose'] = category_purposead521,
         codeStates['setcategory_purpose'] = setcategory_purposead521,
+        codeStates['category_purposead521'] = category_purposead521Props,
+        codeStates['setcategory_purposead521'] = setcategory_purposead521Props,
         codeStates['remittance_info'] = remittance_info6fbdf,
         codeStates['setremittance_info'] = setremittance_info6fbdf,
+        codeStates['remittance_info6fbdf'] = remittance_info6fbdfProps,
+        codeStates['setremittance_info6fbdf'] = setremittance_info6fbdfProps,
         codeStates['intermediary_institution'] = intermediary_institution45fe6,
         codeStates['setintermediary_institution'] = setintermediary_institution45fe6,
+        codeStates['intermediary_institution45fe6'] = intermediary_institution45fe6Props,
+        codeStates['setintermediary_institution45fe6'] = setintermediary_institution45fe6Props,
         codeStates['sender_receiver_info'] = sender_receiver_info30c67,
         codeStates['setsender_receiver_info'] = setsender_receiver_info30c67,
+        codeStates['sender_receiver_info30c67'] = sender_receiver_info30c67Props,
+        codeStates['setsender_receiver_info30c67'] = setsender_receiver_info30c67Props,
         codeStates['correspondent_bank'] = correspondent_bank2a7ae,
         codeStates['setcorrespondent_bank'] = setcorrespondent_bank2a7ae,
+        codeStates['correspondent_bank2a7ae'] = correspondent_bank2a7aeProps,
+        codeStates['setcorrespondent_bank2a7ae'] = setcorrespondent_bank2a7aeProps,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(add_info_groupe8dc6Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setadd_info_groupe8dc6Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setadd_info_text_label19bc1((pre:any)=>({...pre,isDisabled:null}));
+       setpayment_method031c1((pre:any)=>({...pre,isDisabled:null}));
+       setinstruction_priorityafb4d((pre:any)=>({...pre,isDisabled:null}));
+       setcategory_purposead521((pre:any)=>({...pre,isDisabled:null}));
+       setremittance_info6fbdf((pre:any)=>({...pre,isDisabled:null}));
+       setintermediary_institution45fe6((pre:any)=>({...pre,isDisabled:null}));
+       setsender_receiver_info30c67((pre:any)=>({...pre,isDisabled:null}));
+       setcorrespondent_bank2a7ae((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = add_info_groupe8dc6Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = add_info_groupe8dc6Props?.isDisabled === true;
+      setadd_info_text_label19bc1((pre:any)=>({...pre,isDisabled:disabled}));
+      setpayment_method031c1((pre:any)=>({...pre,isDisabled:disabled}));
+      setinstruction_priorityafb4d((pre:any)=>({...pre,isDisabled:disabled}));
+      setcategory_purposead521((pre:any)=>({...pre,isDisabled:disabled}));
+      setremittance_info6fbdf((pre:any)=>({...pre,isDisabled:disabled}));
+      setintermediary_institution45fe6((pre:any)=>({...pre,isDisabled:disabled}));
+      setsender_receiver_info30c67((pre:any)=>({...pre,isDisabled:disabled}));
+      setcorrespondent_bank2a7ae((pre:any)=>({...pre,isDisabled:disabled}));
+},[add_info_groupe8dc6Props?.isDisabled, add_info_groupe8dc6Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -400,20 +461,36 @@ const Groupadd_info_group = ({lockedData={},setLockedData,primaryTableData={},ta
         codeStates['setadd_info_groupe8dc6'] = setadd_info_groupe8dc6Props,
         codeStates['add_info_text_label'] = add_info_text_label19bc1,
         codeStates['setadd_info_text_label'] = setadd_info_text_label19bc1,
+        codeStates['add_info_text_label19bc1'] = add_info_text_label19bc1Props,
+        codeStates['setadd_info_text_label19bc1'] = setadd_info_text_label19bc1Props,
         codeStates['payment_method'] = payment_method031c1,
         codeStates['setpayment_method'] = setpayment_method031c1,
+        codeStates['payment_method031c1'] = payment_method031c1Props,
+        codeStates['setpayment_method031c1'] = setpayment_method031c1Props,
         codeStates['instruction_priority'] = instruction_priorityafb4d,
         codeStates['setinstruction_priority'] = setinstruction_priorityafb4d,
+        codeStates['instruction_priorityafb4d'] = instruction_priorityafb4dProps,
+        codeStates['setinstruction_priorityafb4d'] = setinstruction_priorityafb4dProps,
         codeStates['category_purpose'] = category_purposead521,
         codeStates['setcategory_purpose'] = setcategory_purposead521,
+        codeStates['category_purposead521'] = category_purposead521Props,
+        codeStates['setcategory_purposead521'] = setcategory_purposead521Props,
         codeStates['remittance_info'] = remittance_info6fbdf,
         codeStates['setremittance_info'] = setremittance_info6fbdf,
+        codeStates['remittance_info6fbdf'] = remittance_info6fbdfProps,
+        codeStates['setremittance_info6fbdf'] = setremittance_info6fbdfProps,
         codeStates['intermediary_institution'] = intermediary_institution45fe6,
         codeStates['setintermediary_institution'] = setintermediary_institution45fe6,
+        codeStates['intermediary_institution45fe6'] = intermediary_institution45fe6Props,
+        codeStates['setintermediary_institution45fe6'] = setintermediary_institution45fe6Props,
         codeStates['sender_receiver_info'] = sender_receiver_info30c67,
         codeStates['setsender_receiver_info'] = setsender_receiver_info30c67,
+        codeStates['sender_receiver_info30c67'] = sender_receiver_info30c67Props,
+        codeStates['setsender_receiver_info30c67'] = setsender_receiver_info30c67Props,
         codeStates['correspondent_bank'] = correspondent_bank2a7ae,
         codeStates['setcorrespondent_bank'] = setcorrespondent_bank2a7ae,
+        codeStates['correspondent_bank2a7ae'] = correspondent_bank2a7aeProps,
+        codeStates['setcorrespondent_bank2a7ae'] = setcorrespondent_bank2a7aeProps,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

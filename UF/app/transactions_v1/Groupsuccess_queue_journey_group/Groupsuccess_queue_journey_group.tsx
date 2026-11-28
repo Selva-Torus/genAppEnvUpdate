@@ -37,6 +37,8 @@ const Groupsuccess_queue_journey_group = ({lockedData={},setLockedData,primaryTa
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -163,6 +165,7 @@ const Groupsuccess_queue_journey_group = ({lockedData={},setLockedData,primaryTa
   const {success_queue_journey_group755eb, setsuccess_queue_journey_group755eb}= useContext(TotalContext) as TotalContextProps;
   const {success_queue_journey_group755ebProps, setsuccess_queue_journey_group755ebProps}= useContext(TotalContext) as TotalContextProps;
   const {success_queue_journey68ac9, setsuccess_queue_journey68ac9}= useContext(TotalContext) as TotalContextProps;
+  const {success_queue_journey68ac9Props, setsuccess_queue_journey68ac9Props}= useContext(TotalContext) as TotalContextProps;
   const {return_queue_tab5611e, setreturn_queue_tab5611e}= useContext(TotalContext) as TotalContextProps;
   const {return_queue_tab5611eProps, setreturn_queue_tab5611eProps}= useContext(TotalContext) as TotalContextProps;
   const {return_queue_journey_group92c55, setreturn_queue_journey_group92c55}= useContext(TotalContext) as TotalContextProps;
@@ -296,6 +299,8 @@ const Groupsuccess_queue_journey_group = ({lockedData={},setLockedData,primaryTa
         codeStates['setsuccess_queue_journey_group755eb'] = setsuccess_queue_journey_group755ebProps,
         codeStates['success_queue_journey'] = success_queue_journey68ac9,
         codeStates['setsuccess_queue_journey'] = setsuccess_queue_journey68ac9,
+        codeStates['success_queue_journey68ac9'] = success_queue_journey68ac9Props,
+        codeStates['setsuccess_queue_journey68ac9'] = setsuccess_queue_journey68ac9Props,
         codeStates['return_queue_tab'] = return_queue_tab5611e,
         codeStates['setreturn_queue_tab'] = setreturn_queue_tab5611e,
         codeStates['return_queue_tab5611e'] = return_queue_tab5611eProps,
@@ -360,6 +365,27 @@ const Groupsuccess_queue_journey_group = ({lockedData={},setLockedData,primaryTa
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(success_queue_journey_group755ebProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setsuccess_queue_journey_group755ebProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setsuccess_queue_journey68ac9((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = success_queue_journey_group755ebProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = success_queue_journey_group755ebProps?.isDisabled === true;
+      setsuccess_queue_journey68ac9((pre:any)=>({...pre,isDisabled:disabled}));
+},[success_queue_journey_group755ebProps?.isDisabled, success_queue_journey_group755ebProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -439,6 +465,8 @@ const Groupsuccess_queue_journey_group = ({lockedData={},setLockedData,primaryTa
         codeStates['setsuccess_queue_journey_group755eb'] = setsuccess_queue_journey_group755ebProps,
         codeStates['success_queue_journey'] = success_queue_journey68ac9,
         codeStates['setsuccess_queue_journey'] = setsuccess_queue_journey68ac9,
+        codeStates['success_queue_journey68ac9'] = success_queue_journey68ac9Props,
+        codeStates['setsuccess_queue_journey68ac9'] = setsuccess_queue_journey68ac9Props,
         codeStates['return_queue_tab'] = return_queue_tab5611e,
         codeStates['setreturn_queue_tab'] = setreturn_queue_tab5611e,
         codeStates['return_queue_tab5611e'] = return_queue_tab5611eProps,

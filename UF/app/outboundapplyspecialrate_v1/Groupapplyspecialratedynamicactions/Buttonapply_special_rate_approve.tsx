@@ -284,11 +284,15 @@ const Buttonapply_special_rate_approve = ({ lockedData, setLockedData, tableData
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (apply_special_rate_approve58219?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!apply_special_rate_approve58219?.trigger) return;
+      if(apply_special_rate_approve58219?.trigger){
       setapply_special_rate_approve58219((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[apply_special_rate_approve58219?.trigger])
 
@@ -1114,6 +1118,7 @@ const Buttonapply_special_rate_approve = ({ lockedData, setLockedData, tableData
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

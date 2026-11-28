@@ -41,6 +41,8 @@ const Groupinvestigationrequestcamt110subgroup = ({lockedData={},setLockedData,p
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -119,10 +121,15 @@ const Groupinvestigationrequestcamt110subgroup = ({lockedData={},setLockedData,p
   const {investigationrequestcamt110subgroup276a5, setinvestigationrequestcamt110subgroup276a5}= useContext(TotalContext) as TotalContextProps;
   const {investigationrequestcamt110subgroup276a5Props, setinvestigationrequestcamt110subgroup276a5Props}= useContext(TotalContext) as TotalContextProps;
   const {tran_date9acc4, settran_date9acc4}= useContext(TotalContext) as TotalContextProps;
+  const {tran_date9acc4Props, settran_date9acc4Props}= useContext(TotalContext) as TotalContextProps;
   const {message_code581ad, setmessage_code581ad}= useContext(TotalContext) as TotalContextProps;
+  const {message_code581adProps, setmessage_code581adProps}= useContext(TotalContext) as TotalContextProps;
   const {investigation_type576c6, setinvestigation_type576c6}= useContext(TotalContext) as TotalContextProps;
+  const {investigation_type576c6Props, setinvestigation_type576c6Props}= useContext(TotalContext) as TotalContextProps;
   const {investigation_reason74007, setinvestigation_reason74007}= useContext(TotalContext) as TotalContextProps;
+  const {investigation_reason74007Props, setinvestigation_reason74007Props}= useContext(TotalContext) as TotalContextProps;
   const {reason_description6d274, setreason_description6d274}= useContext(TotalContext) as TotalContextProps;
+  const {reason_description6d274Props, setreason_description6d274Props}= useContext(TotalContext) as TotalContextProps;
   const {investigationrequestcamt110dynamicactionsbfdc2, setinvestigationrequestcamt110dynamicactionsbfdc2}= useContext(TotalContext) as TotalContextProps;
   const {investigationrequestcamt110dynamicactionsbfdc2Props, setinvestigationrequestcamt110dynamicactionsbfdc2Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
@@ -232,14 +239,24 @@ const Groupinvestigationrequestcamt110subgroup = ({lockedData={},setLockedData,p
         codeStates['setinvestigationrequestcamt110subgroup276a5'] = setinvestigationrequestcamt110subgroup276a5Props,
         codeStates['tran_date'] = tran_date9acc4,
         codeStates['settran_date'] = settran_date9acc4,
+        codeStates['tran_date9acc4'] = tran_date9acc4Props,
+        codeStates['settran_date9acc4'] = settran_date9acc4Props,
         codeStates['message_code'] = message_code581ad,
         codeStates['setmessage_code'] = setmessage_code581ad,
+        codeStates['message_code581ad'] = message_code581adProps,
+        codeStates['setmessage_code581ad'] = setmessage_code581adProps,
         codeStates['investigation_type'] = investigation_type576c6,
         codeStates['setinvestigation_type'] = setinvestigation_type576c6,
+        codeStates['investigation_type576c6'] = investigation_type576c6Props,
+        codeStates['setinvestigation_type576c6'] = setinvestigation_type576c6Props,
         codeStates['investigation_reason'] = investigation_reason74007,
         codeStates['setinvestigation_reason'] = setinvestigation_reason74007,
+        codeStates['investigation_reason74007'] = investigation_reason74007Props,
+        codeStates['setinvestigation_reason74007'] = setinvestigation_reason74007Props,
         codeStates['reason_description'] = reason_description6d274,
         codeStates['setreason_description'] = setreason_description6d274,
+        codeStates['reason_description6d274'] = reason_description6d274Props,
+        codeStates['setreason_description6d274'] = setreason_description6d274Props,
         codeStates['investigationrequestcamt110dynamicactions'] = investigationrequestcamt110dynamicactionsbfdc2,
         codeStates['setinvestigationrequestcamt110dynamicactions'] = setinvestigationrequestcamt110dynamicactionsbfdc2,
         codeStates['investigationrequestcamt110dynamicactionsbfdc2'] = investigationrequestcamt110dynamicactionsbfdc2Props,
@@ -248,6 +265,35 @@ const Groupinvestigationrequestcamt110subgroup = ({lockedData={},setLockedData,p
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(investigationrequestcamt110subgroup276a5Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setinvestigationrequestcamt110subgroup276a5Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       settran_date9acc4((pre:any)=>({...pre,isDisabled:null}));
+       setmessage_code581ad((pre:any)=>({...pre,isDisabled:null}));
+       setinvestigation_type576c6((pre:any)=>({...pre,isDisabled:null}));
+       setinvestigation_reason74007((pre:any)=>({...pre,isDisabled:null}));
+       setreason_description6d274((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = investigationrequestcamt110subgroup276a5Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = investigationrequestcamt110subgroup276a5Props?.isDisabled === true;
+      settran_date9acc4((pre:any)=>({...pre,isDisabled:disabled}));
+      setmessage_code581ad((pre:any)=>({...pre,isDisabled:disabled}));
+      setinvestigation_type576c6((pre:any)=>({...pre,isDisabled:disabled}));
+      setinvestigation_reason74007((pre:any)=>({...pre,isDisabled:disabled}));
+      setreason_description6d274((pre:any)=>({...pre,isDisabled:disabled}));
+},[investigationrequestcamt110subgroup276a5Props?.isDisabled, investigationrequestcamt110subgroup276a5Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -291,14 +337,24 @@ const Groupinvestigationrequestcamt110subgroup = ({lockedData={},setLockedData,p
         codeStates['setinvestigationrequestcamt110subgroup276a5'] = setinvestigationrequestcamt110subgroup276a5Props,
         codeStates['tran_date'] = tran_date9acc4,
         codeStates['settran_date'] = settran_date9acc4,
+        codeStates['tran_date9acc4'] = tran_date9acc4Props,
+        codeStates['settran_date9acc4'] = settran_date9acc4Props,
         codeStates['message_code'] = message_code581ad,
         codeStates['setmessage_code'] = setmessage_code581ad,
+        codeStates['message_code581ad'] = message_code581adProps,
+        codeStates['setmessage_code581ad'] = setmessage_code581adProps,
         codeStates['investigation_type'] = investigation_type576c6,
         codeStates['setinvestigation_type'] = setinvestigation_type576c6,
+        codeStates['investigation_type576c6'] = investigation_type576c6Props,
+        codeStates['setinvestigation_type576c6'] = setinvestigation_type576c6Props,
         codeStates['investigation_reason'] = investigation_reason74007,
         codeStates['setinvestigation_reason'] = setinvestigation_reason74007,
+        codeStates['investigation_reason74007'] = investigation_reason74007Props,
+        codeStates['setinvestigation_reason74007'] = setinvestigation_reason74007Props,
         codeStates['reason_description'] = reason_description6d274,
         codeStates['setreason_description'] = setreason_description6d274,
+        codeStates['reason_description6d274'] = reason_description6d274Props,
+        codeStates['setreason_description6d274'] = setreason_description6d274Props,
         codeStates['investigationrequestcamt110dynamicactions'] = investigationrequestcamt110dynamicactionsbfdc2,
         codeStates['setinvestigationrequestcamt110dynamicactions'] = setinvestigationrequestcamt110dynamicactionsbfdc2,
         codeStates['investigationrequestcamt110dynamicactionsbfdc2'] = investigationrequestcamt110dynamicactionsbfdc2Props,

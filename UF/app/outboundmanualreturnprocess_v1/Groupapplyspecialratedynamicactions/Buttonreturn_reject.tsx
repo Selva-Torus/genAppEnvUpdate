@@ -284,11 +284,15 @@ const Buttonreturn_reject = ({ lockedData, setLockedData, tableData, setTableDat
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (return_rejectdab31?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!return_rejectdab31?.trigger) return;
+      if(return_rejectdab31?.trigger){
       setreturn_rejectdab31((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[return_rejectdab31?.trigger])
 
@@ -1111,6 +1115,7 @@ const Buttonreturn_reject = ({ lockedData, setLockedData, tableData, setTableDat
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

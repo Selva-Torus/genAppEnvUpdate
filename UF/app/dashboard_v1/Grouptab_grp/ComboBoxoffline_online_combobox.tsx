@@ -69,9 +69,7 @@ export default function ComboBoxoffline_online_combobox({lockedData,setLockedDat
   const [isRequredData,setIsRequredData]=useState<boolean>(false)
   const [error, setError] = useState<string>('')
   const { validate, setValidate } = useContext(TotalContext) as TotalContextProps
-  const { validateRefetch, setValidateRefetch } = useContext(
-    TotalContext
-  ) as TotalContextProps
+  const { validateRefetch, setValidateRefetch } = useContext(TotalContext) as TotalContextProps
   const {dashboard_v1, setdashboard_v1} = useContext(TotalContext) as TotalContextProps;
     //validation
   let schemaArray = [] ;

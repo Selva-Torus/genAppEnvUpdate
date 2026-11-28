@@ -37,6 +37,8 @@ const Groupfailure_queue_journey_group = ({lockedData={},setLockedData,primaryTa
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -157,6 +159,7 @@ const Groupfailure_queue_journey_group = ({lockedData={},setLockedData,primaryTa
   const {failure_queue_journey_group36aba, setfailure_queue_journey_group36aba}= useContext(TotalContext) as TotalContextProps;
   const {failure_queue_journey_group36abaProps, setfailure_queue_journey_group36abaProps}= useContext(TotalContext) as TotalContextProps;
   const {failure_queue_journeyc8638, setfailure_queue_journeyc8638}= useContext(TotalContext) as TotalContextProps;
+  const {failure_queue_journeyc8638Props, setfailure_queue_journeyc8638Props}= useContext(TotalContext) as TotalContextProps;
   const {success_queue_tabef582, setsuccess_queue_tabef582}= useContext(TotalContext) as TotalContextProps;
   const {success_queue_tabef582Props, setsuccess_queue_tabef582Props}= useContext(TotalContext) as TotalContextProps;
   const {success_queue_table63aae, setsuccess_queue_table63aae}= useContext(TotalContext) as TotalContextProps;
@@ -284,6 +287,8 @@ const Groupfailure_queue_journey_group = ({lockedData={},setLockedData,primaryTa
         codeStates['setfailure_queue_journey_group36aba'] = setfailure_queue_journey_group36abaProps,
         codeStates['failure_queue_journey'] = failure_queue_journeyc8638,
         codeStates['setfailure_queue_journey'] = setfailure_queue_journeyc8638,
+        codeStates['failure_queue_journeyc8638'] = failure_queue_journeyc8638Props,
+        codeStates['setfailure_queue_journeyc8638'] = setfailure_queue_journeyc8638Props,
         codeStates['success_queue_tab'] = success_queue_tabef582,
         codeStates['setsuccess_queue_tab'] = setsuccess_queue_tabef582,
         codeStates['success_queue_tabef582'] = success_queue_tabef582Props,
@@ -361,6 +366,27 @@ const Groupfailure_queue_journey_group = ({lockedData={},setLockedData,primaryTa
     } 
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(failure_queue_journey_group36abaProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setfailure_queue_journey_group36abaProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setfailure_queue_journeyc8638((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = failure_queue_journey_group36abaProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = failure_queue_journey_group36abaProps?.isDisabled === true;
+      setfailure_queue_journeyc8638((pre:any)=>({...pre,isDisabled:disabled}));
+},[failure_queue_journey_group36abaProps?.isDisabled, failure_queue_journey_group36abaProps?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "1d92ad18583447e2a1b3f3f7a1436aba");
@@ -427,6 +453,8 @@ const Groupfailure_queue_journey_group = ({lockedData={},setLockedData,primaryTa
         codeStates['setfailure_queue_journey_group36aba'] = setfailure_queue_journey_group36abaProps,
         codeStates['failure_queue_journey'] = failure_queue_journeyc8638,
         codeStates['setfailure_queue_journey'] = setfailure_queue_journeyc8638,
+        codeStates['failure_queue_journeyc8638'] = failure_queue_journeyc8638Props,
+        codeStates['setfailure_queue_journeyc8638'] = setfailure_queue_journeyc8638Props,
         codeStates['success_queue_tab'] = success_queue_tabef582,
         codeStates['setsuccess_queue_tab'] = setsuccess_queue_tabef582,
         codeStates['success_queue_tabef582'] = success_queue_tabef582Props,

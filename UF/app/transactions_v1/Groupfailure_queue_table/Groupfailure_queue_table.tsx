@@ -37,6 +37,8 @@ const Groupfailure_queue_table = ({lockedData={},setLockedData,primaryTableData=
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -173,15 +175,25 @@ const Groupfailure_queue_table = ({lockedData={},setLockedData,primaryTableData=
   const {failure_queue_tablea476f, setfailure_queue_tablea476f}= useContext(TotalContext) as TotalContextProps;
   const {failure_queue_tablea476fProps, setfailure_queue_tablea476fProps}= useContext(TotalContext) as TotalContextProps;
   const {value_date_failure_queue12297, setvalue_date_failure_queue12297}= useContext(TotalContext) as TotalContextProps;
+  const {value_date_failure_queue12297Props, setvalue_date_failure_queue12297Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_account_failure_queue42953, setdr_account_failure_queue42953}= useContext(TotalContext) as TotalContextProps;
+  const {dr_account_failure_queue42953Props, setdr_account_failure_queue42953Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_name_failure_queue03c86, setdr_name_failure_queue03c86}= useContext(TotalContext) as TotalContextProps;
+  const {dr_name_failure_queue03c86Props, setdr_name_failure_queue03c86Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_currency_failure_queuef9d2d, setdr_currency_failure_queuef9d2d}= useContext(TotalContext) as TotalContextProps;
+  const {dr_currency_failure_queuef9d2dProps, setdr_currency_failure_queuef9d2dProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_amount_failure_queue95d4e, setdr_amount_failure_queue95d4e}= useContext(TotalContext) as TotalContextProps;
+  const {dr_amount_failure_queue95d4eProps, setdr_amount_failure_queue95d4eProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_account_failure_queuea7246, setcr_account_failure_queuea7246}= useContext(TotalContext) as TotalContextProps;
+  const {cr_account_failure_queuea7246Props, setcr_account_failure_queuea7246Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_name_failure_queue57c4d, setcr_name_failure_queue57c4d}= useContext(TotalContext) as TotalContextProps;
+  const {cr_name_failure_queue57c4dProps, setcr_name_failure_queue57c4dProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_currency_failure_queue09d7a, setcr_currency_failure_queue09d7a}= useContext(TotalContext) as TotalContextProps;
+  const {cr_currency_failure_queue09d7aProps, setcr_currency_failure_queue09d7aProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_amount_failure_queue0aef8, setcr_amount_failure_queue0aef8}= useContext(TotalContext) as TotalContextProps;
+  const {cr_amount_failure_queue0aef8Props, setcr_amount_failure_queue0aef8Props}= useContext(TotalContext) as TotalContextProps;
   const {uuid_failure_queuea9c80, setuuid_failure_queuea9c80}= useContext(TotalContext) as TotalContextProps;
+  const {uuid_failure_queuea9c80Props, setuuid_failure_queuea9c80Props}= useContext(TotalContext) as TotalContextProps;
   const {failure_queue_journey_group36aba, setfailure_queue_journey_group36aba}= useContext(TotalContext) as TotalContextProps;
   const {failure_queue_journey_group36abaProps, setfailure_queue_journey_group36abaProps}= useContext(TotalContext) as TotalContextProps;
   const {success_queue_tabef582, setsuccess_queue_tabef582}= useContext(TotalContext) as TotalContextProps;
@@ -367,6 +379,45 @@ const Groupfailure_queue_table = ({lockedData={},setLockedData,primaryTableData=
   //////////////
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(failure_queue_tablea476fProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setfailure_queue_tablea476fProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setvalue_date_failure_queue12297((pre:any)=>({...pre,isDisabled:null}));
+       setdr_account_failure_queue42953((pre:any)=>({...pre,isDisabled:null}));
+       setdr_name_failure_queue03c86((pre:any)=>({...pre,isDisabled:null}));
+       setdr_currency_failure_queuef9d2d((pre:any)=>({...pre,isDisabled:null}));
+       setdr_amount_failure_queue95d4e((pre:any)=>({...pre,isDisabled:null}));
+       setcr_account_failure_queuea7246((pre:any)=>({...pre,isDisabled:null}));
+       setcr_name_failure_queue57c4d((pre:any)=>({...pre,isDisabled:null}));
+       setcr_currency_failure_queue09d7a((pre:any)=>({...pre,isDisabled:null}));
+       setcr_amount_failure_queue0aef8((pre:any)=>({...pre,isDisabled:null}));
+       setuuid_failure_queuea9c80((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = failure_queue_tablea476fProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = failure_queue_tablea476fProps?.isDisabled === true;
+      setvalue_date_failure_queue12297((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_account_failure_queue42953((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_name_failure_queue03c86((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_currency_failure_queuef9d2d((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_amount_failure_queue95d4e((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_account_failure_queuea7246((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_name_failure_queue57c4d((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_currency_failure_queue09d7a((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_amount_failure_queue0aef8((pre:any)=>({...pre,isDisabled:disabled}));
+      setuuid_failure_queuea9c80((pre:any)=>({...pre,isDisabled:disabled}));
+},[failure_queue_tablea476fProps?.isDisabled, failure_queue_tablea476fProps?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "30d27f3c0b15480fac0a14f04f6a476f");
@@ -429,24 +480,44 @@ const Groupfailure_queue_table = ({lockedData={},setLockedData,primaryTableData=
         codeStates['setfailure_queue_tablea476f'] = setfailure_queue_tablea476fProps,
         codeStates['value_date_failure_queue'] = value_date_failure_queue12297,
         codeStates['setvalue_date_failure_queue'] = setvalue_date_failure_queue12297,
+        codeStates['value_date_failure_queue12297'] = value_date_failure_queue12297Props,
+        codeStates['setvalue_date_failure_queue12297'] = setvalue_date_failure_queue12297Props,
         codeStates['dr_account_failure_queue'] = dr_account_failure_queue42953,
         codeStates['setdr_account_failure_queue'] = setdr_account_failure_queue42953,
+        codeStates['dr_account_failure_queue42953'] = dr_account_failure_queue42953Props,
+        codeStates['setdr_account_failure_queue42953'] = setdr_account_failure_queue42953Props,
         codeStates['dr_name_failure_queue'] = dr_name_failure_queue03c86,
         codeStates['setdr_name_failure_queue'] = setdr_name_failure_queue03c86,
+        codeStates['dr_name_failure_queue03c86'] = dr_name_failure_queue03c86Props,
+        codeStates['setdr_name_failure_queue03c86'] = setdr_name_failure_queue03c86Props,
         codeStates['dr_currency_failure_queue'] = dr_currency_failure_queuef9d2d,
         codeStates['setdr_currency_failure_queue'] = setdr_currency_failure_queuef9d2d,
+        codeStates['dr_currency_failure_queuef9d2d'] = dr_currency_failure_queuef9d2dProps,
+        codeStates['setdr_currency_failure_queuef9d2d'] = setdr_currency_failure_queuef9d2dProps,
         codeStates['dr_amount_failure_queue'] = dr_amount_failure_queue95d4e,
         codeStates['setdr_amount_failure_queue'] = setdr_amount_failure_queue95d4e,
+        codeStates['dr_amount_failure_queue95d4e'] = dr_amount_failure_queue95d4eProps,
+        codeStates['setdr_amount_failure_queue95d4e'] = setdr_amount_failure_queue95d4eProps,
         codeStates['cr_account_failure_queue'] = cr_account_failure_queuea7246,
         codeStates['setcr_account_failure_queue'] = setcr_account_failure_queuea7246,
+        codeStates['cr_account_failure_queuea7246'] = cr_account_failure_queuea7246Props,
+        codeStates['setcr_account_failure_queuea7246'] = setcr_account_failure_queuea7246Props,
         codeStates['cr_name_failure_queue'] = cr_name_failure_queue57c4d,
         codeStates['setcr_name_failure_queue'] = setcr_name_failure_queue57c4d,
+        codeStates['cr_name_failure_queue57c4d'] = cr_name_failure_queue57c4dProps,
+        codeStates['setcr_name_failure_queue57c4d'] = setcr_name_failure_queue57c4dProps,
         codeStates['cr_currency_failure_queue'] = cr_currency_failure_queue09d7a,
         codeStates['setcr_currency_failure_queue'] = setcr_currency_failure_queue09d7a,
+        codeStates['cr_currency_failure_queue09d7a'] = cr_currency_failure_queue09d7aProps,
+        codeStates['setcr_currency_failure_queue09d7a'] = setcr_currency_failure_queue09d7aProps,
         codeStates['cr_amount_failure_queue'] = cr_amount_failure_queue0aef8,
         codeStates['setcr_amount_failure_queue'] = setcr_amount_failure_queue0aef8,
+        codeStates['cr_amount_failure_queue0aef8'] = cr_amount_failure_queue0aef8Props,
+        codeStates['setcr_amount_failure_queue0aef8'] = setcr_amount_failure_queue0aef8Props,
         codeStates['uuid_failure_queue'] = uuid_failure_queuea9c80,
         codeStates['setuuid_failure_queue'] = setuuid_failure_queuea9c80,
+        codeStates['uuid_failure_queuea9c80'] = uuid_failure_queuea9c80Props,
+        codeStates['setuuid_failure_queuea9c80'] = setuuid_failure_queuea9c80Props,
         codeStates['failure_queue_journey_group'] = failure_queue_journey_group36aba,
         codeStates['setfailure_queue_journey_group'] = setfailure_queue_journey_group36aba,
         codeStates['failure_queue_journey_group36aba'] = failure_queue_journey_group36abaProps,

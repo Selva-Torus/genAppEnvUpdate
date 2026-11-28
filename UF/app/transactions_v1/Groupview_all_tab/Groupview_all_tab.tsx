@@ -38,6 +38,8 @@ const Groupview_all_tab = ({lockedData={},setLockedData,primaryTableData={},tabl
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -364,6 +366,29 @@ const Groupview_all_tab = ({lockedData={},setLockedData,primaryTableData={},tabl
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(view_all_tab4a963Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setview_all_tab4a963Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+        setview_all_tablec9e87Props((pre:any)=>({...pre,isDisabled:null}));
+       setview_all_journey_group67ce4((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = view_all_tab4a963Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = view_all_tab4a963Props?.isDisabled === true;
+      setview_all_tablec9e87Props((pre:any)=>({...pre,isDisabled:disabled}));
+      setview_all_journey_group67ce4((pre:any)=>({...pre,isDisabled:disabled}));
+},[view_all_tab4a963Props?.isDisabled, view_all_tab4a963Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();

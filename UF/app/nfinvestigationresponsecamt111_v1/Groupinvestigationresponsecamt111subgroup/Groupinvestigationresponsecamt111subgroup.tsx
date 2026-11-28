@@ -41,6 +41,8 @@ const Groupinvestigationresponsecamt111subgroup = ({lockedData={},setLockedData,
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -119,10 +121,15 @@ const Groupinvestigationresponsecamt111subgroup = ({lockedData={},setLockedData,
   const {investigationresponsecamt111subgroupafab5, setinvestigationresponsecamt111subgroupafab5}= useContext(TotalContext) as TotalContextProps;
   const {investigationresponsecamt111subgroupafab5Props, setinvestigationresponsecamt111subgroupafab5Props}= useContext(TotalContext) as TotalContextProps;
   const {tran_date51032, settran_date51032}= useContext(TotalContext) as TotalContextProps;
+  const {tran_date51032Props, settran_date51032Props}= useContext(TotalContext) as TotalContextProps;
   const {message_code3e093, setmessage_code3e093}= useContext(TotalContext) as TotalContextProps;
+  const {message_code3e093Props, setmessage_code3e093Props}= useContext(TotalContext) as TotalContextProps;
   const {response_type65b90, setresponse_type65b90}= useContext(TotalContext) as TotalContextProps;
+  const {response_type65b90Props, setresponse_type65b90Props}= useContext(TotalContext) as TotalContextProps;
   const {response_reason7039a, setresponse_reason7039a}= useContext(TotalContext) as TotalContextProps;
+  const {response_reason7039aProps, setresponse_reason7039aProps}= useContext(TotalContext) as TotalContextProps;
   const {reason_descriptiond33de, setreason_descriptiond33de}= useContext(TotalContext) as TotalContextProps;
+  const {reason_descriptiond33deProps, setreason_descriptiond33deProps}= useContext(TotalContext) as TotalContextProps;
   const {investigationresponsecamt111dynamicactionsceeed, setinvestigationresponsecamt111dynamicactionsceeed}= useContext(TotalContext) as TotalContextProps;
   const {investigationresponsecamt111dynamicactionsceeedProps, setinvestigationresponsecamt111dynamicactionsceeedProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
@@ -232,14 +239,24 @@ const Groupinvestigationresponsecamt111subgroup = ({lockedData={},setLockedData,
         codeStates['setinvestigationresponsecamt111subgroupafab5'] = setinvestigationresponsecamt111subgroupafab5Props,
         codeStates['tran_date'] = tran_date51032,
         codeStates['settran_date'] = settran_date51032,
+        codeStates['tran_date51032'] = tran_date51032Props,
+        codeStates['settran_date51032'] = settran_date51032Props,
         codeStates['message_code'] = message_code3e093,
         codeStates['setmessage_code'] = setmessage_code3e093,
+        codeStates['message_code3e093'] = message_code3e093Props,
+        codeStates['setmessage_code3e093'] = setmessage_code3e093Props,
         codeStates['response_type'] = response_type65b90,
         codeStates['setresponse_type'] = setresponse_type65b90,
+        codeStates['response_type65b90'] = response_type65b90Props,
+        codeStates['setresponse_type65b90'] = setresponse_type65b90Props,
         codeStates['response_reason'] = response_reason7039a,
         codeStates['setresponse_reason'] = setresponse_reason7039a,
+        codeStates['response_reason7039a'] = response_reason7039aProps,
+        codeStates['setresponse_reason7039a'] = setresponse_reason7039aProps,
         codeStates['reason_description'] = reason_descriptiond33de,
         codeStates['setreason_description'] = setreason_descriptiond33de,
+        codeStates['reason_descriptiond33de'] = reason_descriptiond33deProps,
+        codeStates['setreason_descriptiond33de'] = setreason_descriptiond33deProps,
         codeStates['investigationresponsecamt111dynamicactions'] = investigationresponsecamt111dynamicactionsceeed,
         codeStates['setinvestigationresponsecamt111dynamicactions'] = setinvestigationresponsecamt111dynamicactionsceeed,
         codeStates['investigationresponsecamt111dynamicactionsceeed'] = investigationresponsecamt111dynamicactionsceeedProps,
@@ -248,6 +265,35 @@ const Groupinvestigationresponsecamt111subgroup = ({lockedData={},setLockedData,
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(investigationresponsecamt111subgroupafab5Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setinvestigationresponsecamt111subgroupafab5Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       settran_date51032((pre:any)=>({...pre,isDisabled:null}));
+       setmessage_code3e093((pre:any)=>({...pre,isDisabled:null}));
+       setresponse_type65b90((pre:any)=>({...pre,isDisabled:null}));
+       setresponse_reason7039a((pre:any)=>({...pre,isDisabled:null}));
+       setreason_descriptiond33de((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = investigationresponsecamt111subgroupafab5Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = investigationresponsecamt111subgroupafab5Props?.isDisabled === true;
+      settran_date51032((pre:any)=>({...pre,isDisabled:disabled}));
+      setmessage_code3e093((pre:any)=>({...pre,isDisabled:disabled}));
+      setresponse_type65b90((pre:any)=>({...pre,isDisabled:disabled}));
+      setresponse_reason7039a((pre:any)=>({...pre,isDisabled:disabled}));
+      setreason_descriptiond33de((pre:any)=>({...pre,isDisabled:disabled}));
+},[investigationresponsecamt111subgroupafab5Props?.isDisabled, investigationresponsecamt111subgroupafab5Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -291,14 +337,24 @@ const Groupinvestigationresponsecamt111subgroup = ({lockedData={},setLockedData,
         codeStates['setinvestigationresponsecamt111subgroupafab5'] = setinvestigationresponsecamt111subgroupafab5Props,
         codeStates['tran_date'] = tran_date51032,
         codeStates['settran_date'] = settran_date51032,
+        codeStates['tran_date51032'] = tran_date51032Props,
+        codeStates['settran_date51032'] = settran_date51032Props,
         codeStates['message_code'] = message_code3e093,
         codeStates['setmessage_code'] = setmessage_code3e093,
+        codeStates['message_code3e093'] = message_code3e093Props,
+        codeStates['setmessage_code3e093'] = setmessage_code3e093Props,
         codeStates['response_type'] = response_type65b90,
         codeStates['setresponse_type'] = setresponse_type65b90,
+        codeStates['response_type65b90'] = response_type65b90Props,
+        codeStates['setresponse_type65b90'] = setresponse_type65b90Props,
         codeStates['response_reason'] = response_reason7039a,
         codeStates['setresponse_reason'] = setresponse_reason7039a,
+        codeStates['response_reason7039a'] = response_reason7039aProps,
+        codeStates['setresponse_reason7039a'] = setresponse_reason7039aProps,
         codeStates['reason_description'] = reason_descriptiond33de,
         codeStates['setreason_description'] = setreason_descriptiond33de,
+        codeStates['reason_descriptiond33de'] = reason_descriptiond33deProps,
+        codeStates['setreason_descriptiond33de'] = setreason_descriptiond33deProps,
         codeStates['investigationresponsecamt111dynamicactions'] = investigationresponsecamt111dynamicactionsceeed,
         codeStates['setinvestigationresponsecamt111dynamicactions'] = setinvestigationresponsecamt111dynamicactionsceeed,
         codeStates['investigationresponsecamt111dynamicactionsceeed'] = investigationresponsecamt111dynamicactionsceeedProps,

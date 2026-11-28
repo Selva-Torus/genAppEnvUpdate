@@ -37,6 +37,8 @@ const Groupop_110_dynamicactionsubgroup = ({lockedData={},setLockedData,primaryT
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -174,6 +176,7 @@ const Groupop_110_dynamicactionsubgroup = ({lockedData={},setLockedData,primaryT
   const {op_110_dynamicactionsubgroup56a89, setop_110_dynamicactionsubgroup56a89}= useContext(TotalContext) as TotalContextProps;
   const {op_110_dynamicactionsubgroup56a89Props, setop_110_dynamicactionsubgroup56a89Props}= useContext(TotalContext) as TotalContextProps;
   const {op_110_submit_btn08cbe, setop_110_submit_btn08cbe}= useContext(TotalContext) as TotalContextProps;
+  const {op_110_submit_btn08cbeProps, setop_110_submit_btn08cbeProps}= useContext(TotalContext) as TotalContextProps;
   const {op_nf_camt111_tab_header05ca0, setop_nf_camt111_tab_header05ca0}= useContext(TotalContext) as TotalContextProps;
   const {op_nf_camt111_tab_header05ca0Props, setop_nf_camt111_tab_header05ca0Props}= useContext(TotalContext) as TotalContextProps;
   const {op_camt111_simulator_sub_group120d6, setop_camt111_simulator_sub_group120d6}= useContext(TotalContext) as TotalContextProps;
@@ -305,6 +308,8 @@ const Groupop_110_dynamicactionsubgroup = ({lockedData={},setLockedData,primaryT
         codeStates['setop_110_dynamicactionsubgroup56a89'] = setop_110_dynamicactionsubgroup56a89Props,
         codeStates['op_110_submit_btn'] = op_110_submit_btn08cbe,
         codeStates['setop_110_submit_btn'] = setop_110_submit_btn08cbe,
+        codeStates['op_110_submit_btn08cbe'] = op_110_submit_btn08cbeProps,
+        codeStates['setop_110_submit_btn08cbe'] = setop_110_submit_btn08cbeProps,
         codeStates['op_nf_camt111_tab_header'] = op_nf_camt111_tab_header05ca0,
         codeStates['setop_nf_camt111_tab_header'] = setop_nf_camt111_tab_header05ca0,
         codeStates['op_nf_camt111_tab_header05ca0'] = op_nf_camt111_tab_header05ca0Props,
@@ -341,6 +346,27 @@ const Groupop_110_dynamicactionsubgroup = ({lockedData={},setLockedData,primaryT
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(op_110_dynamicactionsubgroup56a89Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setop_110_dynamicactionsubgroup56a89Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setop_110_submit_btn08cbe((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = op_110_dynamicactionsubgroup56a89Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = op_110_dynamicactionsubgroup56a89Props?.isDisabled === true;
+      setop_110_submit_btn08cbe((pre:any)=>({...pre,isDisabled:disabled}));
+},[op_110_dynamicactionsubgroup56a89Props?.isDisabled, op_110_dynamicactionsubgroup56a89Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -436,6 +462,8 @@ const Groupop_110_dynamicactionsubgroup = ({lockedData={},setLockedData,primaryT
         codeStates['setop_110_dynamicactionsubgroup56a89'] = setop_110_dynamicactionsubgroup56a89Props,
         codeStates['op_110_submit_btn'] = op_110_submit_btn08cbe,
         codeStates['setop_110_submit_btn'] = setop_110_submit_btn08cbe,
+        codeStates['op_110_submit_btn08cbe'] = op_110_submit_btn08cbeProps,
+        codeStates['setop_110_submit_btn08cbe'] = setop_110_submit_btn08cbeProps,
         codeStates['op_nf_camt111_tab_header'] = op_nf_camt111_tab_header05ca0,
         codeStates['setop_nf_camt111_tab_header'] = setop_nf_camt111_tab_header05ca0,
         codeStates['op_nf_camt111_tab_header05ca0'] = op_nf_camt111_tab_header05ca0Props,

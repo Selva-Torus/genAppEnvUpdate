@@ -115,6 +115,7 @@ const Buttonsearch_btn = ({ lockedData, setLockedData, tableData, setTableData, 
  /////////////
    //another screen
 
+  const {dfd_beneficiarylistquery_v1Props, setdfd_beneficiarylistquery_v1Props}= useContext(TotalContext) as TotalContextProps;
   const {beneficiary_list_group9d9c4, setbeneficiary_list_group9d9c4}= useContext(TotalContext) as TotalContextProps;
   const {beneficiary_list_group9d9c4Props, setbeneficiary_list_group9d9c4Props}= useContext(TotalContext) as TotalContextProps;
   const {benificiary_textb53b9, setbenificiary_textb53b9}= useContext(TotalContext) as TotalContextProps;
@@ -240,9 +241,10 @@ const Buttonsearch_btn = ({ lockedData, setLockedData, tableData, setTableData, 
     useEffect(()=>{
     if (!search_btne5c0a?.trigger) return;
       if(search_btne5c0a?.trigger){
-      setsearch_btne5c0a((prev:any) => ({...prev, trigger: !prev?.trigger}));
+      setsearch_btne5c0a((prev:any) => ({...prev, trigger: false}));
 (async()=>{
         await handleMapper();
+        await handleClick()
         pendingAutoSearch.current = true;
       })();
     }
@@ -343,8 +345,8 @@ async function handleSearch0() {
     upId: '',
     refreshFlag: 'Y',
     filterData: filterData,
-    count:paginationData.pageSize,
-    page:paginationData.page
+    count:paginationData.pageSize || 10,
+    page:paginationData.page || 1
   }
   if (encryptionFlagCont) {
     te_refreshBody['dpdKey'] = encryptionDpd
@@ -361,51 +363,31 @@ async function handleSearch0() {
     }
   )
 if(te_refresh.data.dataset=== "Bulk Data Processing"){
-      const paginationFilterData = filterData.reduce((acc: any, item: any) => {
-      Object.keys(item).forEach((key) => {
-        if (key !== 'nodeId' && item[key] !== undefined) {
-          acc[key] = item[key]
-        }
-      })
-      return acc
-    }, {})
+
 
     const { filterData: _, key, ...restBody } = te_refreshBody
-    let paginationBody =  {}
-    const hasPropertiesKey = Object.keys(paginationFilterData).some(key =>
-                                key.startsWith("properties.") 
-                              )|| false;
-    if(hasPropertiesKey)
-    {
-      paginationBody={...restBody,
-        key: key
-          ?.replace(':AFC:', ':AFCP:')
-          .replace(':AF:', ':AFP:')
-          .replace(':DF-DFD:', ':DF-DST:'),
-        filterData :[paginationFilterData]
-      }
-    }else
-    {
-      paginationBody = {
-      ...restBody,
+    let paginationBody =  {};
+    paginationBody={...restBody,
       key: key
         ?.replace(':AFC:', ':AFCP:')
         .replace(':AF:', ':AFP:')
         .replace(':DF-DFD:', ':DF-DST:'),
-      searchFilter: paginationFilterData
-      }
+      filterData :te_refreshBody?.filterData
     }
 
-    // const pagination = await AxiosService.post(
-    //   '/UF/pagination',
-    //   paginationBody,
-    //   {
-    //     headers: {
-    //       'Content-Type': 'application/json',
-    //       Authorization: `Bearer ${token}`
-    //     }
-    //   }
-    // )
+    const pagination = await AxiosService.post(
+      '/UF/pagination',
+      paginationBody,
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        }
+      }
+    )
+    setdfd_beneficiarylistquery_v1Props(
+      pagination?.data?.records
+    );
   }
   let neglet0:any=[]
   filterData = await clearSetSarchFilterData(filterData,neglet0)

@@ -37,6 +37,8 @@ const Groupacksimulatormaingroup = ({lockedData={},setLockedData,primaryTableDat
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -142,6 +144,7 @@ const Groupacksimulatormaingroup = ({lockedData={},setLockedData,primaryTableDat
   const {acksimulatormaingroup3a007, setacksimulatormaingroup3a007}= useContext(TotalContext) as TotalContextProps;
   const {acksimulatormaingroup3a007Props, setacksimulatormaingroup3a007Props}= useContext(TotalContext) as TotalContextProps;
   const {ack_simulator_tab_group0778c, setack_simulator_tab_group0778c}= useContext(TotalContext) as TotalContextProps;
+  const {ack_simulator_tab_group0778cProps, setack_simulator_tab_group0778cProps}= useContext(TotalContext) as TotalContextProps;
   const {op_financial_tab_headerc391f, setop_financial_tab_headerc391f}= useContext(TotalContext) as TotalContextProps;
   const {op_financial_tab_headerc391fProps, setop_financial_tab_headerc391fProps}= useContext(TotalContext) as TotalContextProps;
   const {op_simulator_sub_group467ba, setop_simulator_sub_group467ba}= useContext(TotalContext) as TotalContextProps;
@@ -247,6 +250,8 @@ const Groupacksimulatormaingroup = ({lockedData={},setLockedData,primaryTableDat
         codeStates['setacksimulatormaingroup3a007'] = setacksimulatormaingroup3a007Props,
         codeStates['ack_simulator_tab_group'] = ack_simulator_tab_group0778c,
         codeStates['setack_simulator_tab_group'] = setack_simulator_tab_group0778c,
+        codeStates['ack_simulator_tab_group0778c'] = ack_simulator_tab_group0778cProps,
+        codeStates['setack_simulator_tab_group0778c'] = setack_simulator_tab_group0778cProps,
         codeStates['op_financial_tab_header'] = op_financial_tab_headerc391f,
         codeStates['setop_financial_tab_header'] = setop_financial_tab_headerc391f,
         codeStates['op_financial_tab_headerc391f'] = op_financial_tab_headerc391fProps,
@@ -336,6 +341,27 @@ const Groupacksimulatormaingroup = ({lockedData={},setLockedData,primaryTableDat
     } 
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(acksimulatormaingroup3a007Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setacksimulatormaingroup3a007Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setack_simulator_tab_group0778c((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = acksimulatormaingroup3a007Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = acksimulatormaingroup3a007Props?.isDisabled === true;
+      setack_simulator_tab_group0778c((pre:any)=>({...pre,isDisabled:disabled}));
+},[acksimulatormaingroup3a007Props?.isDisabled, acksimulatormaingroup3a007Props?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "4e371813d1b899ab055dcc9badd3a007");
@@ -374,6 +400,8 @@ const Groupacksimulatormaingroup = ({lockedData={},setLockedData,primaryTableDat
         codeStates['setacksimulatormaingroup3a007'] = setacksimulatormaingroup3a007Props,
         codeStates['ack_simulator_tab_group'] = ack_simulator_tab_group0778c,
         codeStates['setack_simulator_tab_group'] = setack_simulator_tab_group0778c,
+        codeStates['ack_simulator_tab_group0778c'] = ack_simulator_tab_group0778cProps,
+        codeStates['setack_simulator_tab_group0778c'] = setack_simulator_tab_group0778cProps,
         codeStates['op_financial_tab_header'] = op_financial_tab_headerc391f,
         codeStates['setop_financial_tab_header'] = setop_financial_tab_headerc391f,
         codeStates['op_financial_tab_headerc391f'] = op_financial_tab_headerc391fProps,

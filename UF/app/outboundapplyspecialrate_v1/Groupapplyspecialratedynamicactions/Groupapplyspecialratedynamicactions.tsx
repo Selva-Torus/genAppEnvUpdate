@@ -40,6 +40,8 @@ const Groupapplyspecialratedynamicactions = ({lockedData={},setLockedData,primar
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -112,9 +114,13 @@ const Groupapplyspecialratedynamicactions = ({lockedData={},setLockedData,primar
   const {applyspecialratedynamicactionsc09cc, setapplyspecialratedynamicactionsc09cc}= useContext(TotalContext) as TotalContextProps;
   const {applyspecialratedynamicactionsc09ccProps, setapplyspecialratedynamicactionsc09ccProps}= useContext(TotalContext) as TotalContextProps;
   const {apply_special_rate_close57a71, setapply_special_rate_close57a71}= useContext(TotalContext) as TotalContextProps;
+  const {apply_special_rate_close57a71Props, setapply_special_rate_close57a71Props}= useContext(TotalContext) as TotalContextProps;
   const {apply_special_rate_rejectba9fa, setapply_special_rate_rejectba9fa}= useContext(TotalContext) as TotalContextProps;
+  const {apply_special_rate_rejectba9faProps, setapply_special_rate_rejectba9faProps}= useContext(TotalContext) as TotalContextProps;
   const {apply_special_rate_approve58219, setapply_special_rate_approve58219}= useContext(TotalContext) as TotalContextProps;
+  const {apply_special_rate_approve58219Props, setapply_special_rate_approve58219Props}= useContext(TotalContext) as TotalContextProps;
   const {apply_special_rate_savebdf41, setapply_special_rate_savebdf41}= useContext(TotalContext) as TotalContextProps;
+  const {apply_special_rate_savebdf41Props, setapply_special_rate_savebdf41Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -212,16 +218,51 @@ const Groupapplyspecialratedynamicactions = ({lockedData={},setLockedData,primar
         codeStates['setapplyspecialratedynamicactionsc09cc'] = setapplyspecialratedynamicactionsc09ccProps,
         codeStates['apply_special_rate_close'] = apply_special_rate_close57a71,
         codeStates['setapply_special_rate_close'] = setapply_special_rate_close57a71,
+        codeStates['apply_special_rate_close57a71'] = apply_special_rate_close57a71Props,
+        codeStates['setapply_special_rate_close57a71'] = setapply_special_rate_close57a71Props,
         codeStates['apply_special_rate_reject'] = apply_special_rate_rejectba9fa,
         codeStates['setapply_special_rate_reject'] = setapply_special_rate_rejectba9fa,
+        codeStates['apply_special_rate_rejectba9fa'] = apply_special_rate_rejectba9faProps,
+        codeStates['setapply_special_rate_rejectba9fa'] = setapply_special_rate_rejectba9faProps,
         codeStates['apply_special_rate_approve'] = apply_special_rate_approve58219,
         codeStates['setapply_special_rate_approve'] = setapply_special_rate_approve58219,
+        codeStates['apply_special_rate_approve58219'] = apply_special_rate_approve58219Props,
+        codeStates['setapply_special_rate_approve58219'] = setapply_special_rate_approve58219Props,
         codeStates['apply_special_rate_save'] = apply_special_rate_savebdf41,
         codeStates['setapply_special_rate_save'] = setapply_special_rate_savebdf41,
+        codeStates['apply_special_rate_savebdf41'] = apply_special_rate_savebdf41Props,
+        codeStates['setapply_special_rate_savebdf41'] = setapply_special_rate_savebdf41Props,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(applyspecialratedynamicactionsc09ccProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setapplyspecialratedynamicactionsc09ccProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setapply_special_rate_close57a71((pre:any)=>({...pre,isDisabled:null}));
+       setapply_special_rate_rejectba9fa((pre:any)=>({...pre,isDisabled:null}));
+       setapply_special_rate_approve58219((pre:any)=>({...pre,isDisabled:null}));
+       setapply_special_rate_savebdf41((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = applyspecialratedynamicactionsc09ccProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = applyspecialratedynamicactionsc09ccProps?.isDisabled === true;
+      setapply_special_rate_close57a71((pre:any)=>({...pre,isDisabled:disabled}));
+      setapply_special_rate_rejectba9fa((pre:any)=>({...pre,isDisabled:disabled}));
+      setapply_special_rate_approve58219((pre:any)=>({...pre,isDisabled:disabled}));
+      setapply_special_rate_savebdf41((pre:any)=>({...pre,isDisabled:disabled}));
+},[applyspecialratedynamicactionsc09ccProps?.isDisabled, applyspecialratedynamicactionsc09ccProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -269,12 +310,20 @@ const Groupapplyspecialratedynamicactions = ({lockedData={},setLockedData,primar
         codeStates['setapplyspecialratedynamicactionsc09cc'] = setapplyspecialratedynamicactionsc09ccProps,
         codeStates['apply_special_rate_close'] = apply_special_rate_close57a71,
         codeStates['setapply_special_rate_close'] = setapply_special_rate_close57a71,
+        codeStates['apply_special_rate_close57a71'] = apply_special_rate_close57a71Props,
+        codeStates['setapply_special_rate_close57a71'] = setapply_special_rate_close57a71Props,
         codeStates['apply_special_rate_reject'] = apply_special_rate_rejectba9fa,
         codeStates['setapply_special_rate_reject'] = setapply_special_rate_rejectba9fa,
+        codeStates['apply_special_rate_rejectba9fa'] = apply_special_rate_rejectba9faProps,
+        codeStates['setapply_special_rate_rejectba9fa'] = setapply_special_rate_rejectba9faProps,
         codeStates['apply_special_rate_approve'] = apply_special_rate_approve58219,
         codeStates['setapply_special_rate_approve'] = setapply_special_rate_approve58219,
+        codeStates['apply_special_rate_approve58219'] = apply_special_rate_approve58219Props,
+        codeStates['setapply_special_rate_approve58219'] = setapply_special_rate_approve58219Props,
         codeStates['apply_special_rate_save'] = apply_special_rate_savebdf41,
         codeStates['setapply_special_rate_save'] = setapply_special_rate_savebdf41,
+        codeStates['apply_special_rate_savebdf41'] = apply_special_rate_savebdf41Props,
+        codeStates['setapply_special_rate_savebdf41'] = setapply_special_rate_savebdf41Props,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

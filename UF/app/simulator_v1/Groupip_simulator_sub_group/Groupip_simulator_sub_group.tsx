@@ -40,6 +40,8 @@ const Groupip_simulator_sub_group = ({lockedData={},setLockedData,primaryTableDa
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -171,9 +173,13 @@ const Groupip_simulator_sub_group = ({lockedData={},setLockedData,primaryTableDa
   const {ip_simulator_sub_groupa1dc8, setip_simulator_sub_groupa1dc8}= useContext(TotalContext) as TotalContextProps;
   const {ip_simulator_sub_groupa1dc8Props, setip_simulator_sub_groupa1dc8Props}= useContext(TotalContext) as TotalContextProps;
   const {ip_productcodea41e0, setip_productcodea41e0}= useContext(TotalContext) as TotalContextProps;
+  const {ip_productcodea41e0Props, setip_productcodea41e0Props}= useContext(TotalContext) as TotalContextProps;
   const {ip_message_type89b47, setip_message_type89b47}= useContext(TotalContext) as TotalContextProps;
+  const {ip_message_type89b47Props, setip_message_type89b47Props}= useContext(TotalContext) as TotalContextProps;
   const {ip_dated0c4a, setip_dated0c4a}= useContext(TotalContext) as TotalContextProps;
+  const {ip_dated0c4aProps, setip_dated0c4aProps}= useContext(TotalContext) as TotalContextProps;
   const {amountdeca1, setamountdeca1}= useContext(TotalContext) as TotalContextProps;
+  const {amountdeca1Props, setamountdeca1Props}= useContext(TotalContext) as TotalContextProps;
   const {ip_dynamicactionmaingroup2f849, setip_dynamicactionmaingroup2f849}= useContext(TotalContext) as TotalContextProps;
   const {ip_dynamicactionmaingroup2f849Props, setip_dynamicactionmaingroup2f849Props}= useContext(TotalContext) as TotalContextProps;
   const {ip_dynamicactionsubgroup31c5b, setip_dynamicactionsubgroup31c5b}= useContext(TotalContext) as TotalContextProps;
@@ -327,12 +333,20 @@ const Groupip_simulator_sub_group = ({lockedData={},setLockedData,primaryTableDa
         codeStates['setip_simulator_sub_groupa1dc8'] = setip_simulator_sub_groupa1dc8Props,
         codeStates['ip_productcode'] = ip_productcodea41e0,
         codeStates['setip_productcode'] = setip_productcodea41e0,
+        codeStates['ip_productcodea41e0'] = ip_productcodea41e0Props,
+        codeStates['setip_productcodea41e0'] = setip_productcodea41e0Props,
         codeStates['ip_message_type'] = ip_message_type89b47,
         codeStates['setip_message_type'] = setip_message_type89b47,
+        codeStates['ip_message_type89b47'] = ip_message_type89b47Props,
+        codeStates['setip_message_type89b47'] = setip_message_type89b47Props,
         codeStates['ip_date'] = ip_dated0c4a,
         codeStates['setip_date'] = setip_dated0c4a,
+        codeStates['ip_dated0c4a'] = ip_dated0c4aProps,
+        codeStates['setip_dated0c4a'] = setip_dated0c4aProps,
         codeStates['amount'] = amountdeca1,
         codeStates['setamount'] = setamountdeca1,
+        codeStates['amountdeca1'] = amountdeca1Props,
+        codeStates['setamountdeca1'] = setamountdeca1Props,
         codeStates['ip_dynamicactionmaingroup'] = ip_dynamicactionmaingroup2f849,
         codeStates['setip_dynamicactionmaingroup'] = setip_dynamicactionmaingroup2f849,
         codeStates['ip_dynamicactionmaingroup2f849'] = ip_dynamicactionmaingroup2f849Props,
@@ -393,6 +407,33 @@ const Groupip_simulator_sub_group = ({lockedData={},setLockedData,primaryTableDa
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(ip_simulator_sub_groupa1dc8Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setip_simulator_sub_groupa1dc8Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setip_productcodea41e0((pre:any)=>({...pre,isDisabled:null}));
+       setip_message_type89b47((pre:any)=>({...pre,isDisabled:null}));
+       setip_dated0c4a((pre:any)=>({...pre,isDisabled:null}));
+       setamountdeca1((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = ip_simulator_sub_groupa1dc8Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = ip_simulator_sub_groupa1dc8Props?.isDisabled === true;
+      setip_productcodea41e0((pre:any)=>({...pre,isDisabled:disabled}));
+      setip_message_type89b47((pre:any)=>({...pre,isDisabled:disabled}));
+      setip_dated0c4a((pre:any)=>({...pre,isDisabled:disabled}));
+      setamountdeca1((pre:any)=>({...pre,isDisabled:disabled}));
+},[ip_simulator_sub_groupa1dc8Props?.isDisabled, ip_simulator_sub_groupa1dc8Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -464,12 +505,20 @@ const Groupip_simulator_sub_group = ({lockedData={},setLockedData,primaryTableDa
         codeStates['setip_simulator_sub_groupa1dc8'] = setip_simulator_sub_groupa1dc8Props,
         codeStates['ip_productcode'] = ip_productcodea41e0,
         codeStates['setip_productcode'] = setip_productcodea41e0,
+        codeStates['ip_productcodea41e0'] = ip_productcodea41e0Props,
+        codeStates['setip_productcodea41e0'] = setip_productcodea41e0Props,
         codeStates['ip_message_type'] = ip_message_type89b47,
         codeStates['setip_message_type'] = setip_message_type89b47,
+        codeStates['ip_message_type89b47'] = ip_message_type89b47Props,
+        codeStates['setip_message_type89b47'] = setip_message_type89b47Props,
         codeStates['ip_date'] = ip_dated0c4a,
         codeStates['setip_date'] = setip_dated0c4a,
+        codeStates['ip_dated0c4a'] = ip_dated0c4aProps,
+        codeStates['setip_dated0c4a'] = setip_dated0c4aProps,
         codeStates['amount'] = amountdeca1,
         codeStates['setamount'] = setamountdeca1,
+        codeStates['amountdeca1'] = amountdeca1Props,
+        codeStates['setamountdeca1'] = setamountdeca1Props,
         codeStates['ip_dynamicactionmaingroup'] = ip_dynamicactionmaingroup2f849,
         codeStates['setip_dynamicactionmaingroup'] = setip_dynamicactionmaingroup2f849,
         codeStates['ip_dynamicactionmaingroup2f849'] = ip_dynamicactionmaingroup2f849Props,

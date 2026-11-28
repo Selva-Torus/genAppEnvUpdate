@@ -42,6 +42,8 @@ const Groupip_camt055_simulator_sub_group = ({lockedData={},setLockedData,primar
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -201,11 +203,17 @@ const Groupip_camt055_simulator_sub_group = ({lockedData={},setLockedData,primar
   const {ip_camt055_simulator_sub_group52216, setip_camt055_simulator_sub_group52216}= useContext(TotalContext) as TotalContextProps;
   const {ip_camt055_simulator_sub_group52216Props, setip_camt055_simulator_sub_group52216Props}= useContext(TotalContext) as TotalContextProps;
   const {ip_055_productcode77a4c, setip_055_productcode77a4c}= useContext(TotalContext) as TotalContextProps;
+  const {ip_055_productcode77a4cProps, setip_055_productcode77a4cProps}= useContext(TotalContext) as TotalContextProps;
   const {ip_055_message_typed8915, setip_055_message_typed8915}= useContext(TotalContext) as TotalContextProps;
+  const {ip_055_message_typed8915Props, setip_055_message_typed8915Props}= useContext(TotalContext) as TotalContextProps;
   const {ip_055_date87912, setip_055_date87912}= useContext(TotalContext) as TotalContextProps;
+  const {ip_055_date87912Props, setip_055_date87912Props}= useContext(TotalContext) as TotalContextProps;
   const {ip_055_uuidf2ab4, setip_055_uuidf2ab4}= useContext(TotalContext) as TotalContextProps;
+  const {ip_055_uuidf2ab4Props, setip_055_uuidf2ab4Props}= useContext(TotalContext) as TotalContextProps;
   const {ip_055_reason_code579a1, setip_055_reason_code579a1}= useContext(TotalContext) as TotalContextProps;
+  const {ip_055_reason_code579a1Props, setip_055_reason_code579a1Props}= useContext(TotalContext) as TotalContextProps;
   const {ip_055_additional_info7ae0a, setip_055_additional_info7ae0a}= useContext(TotalContext) as TotalContextProps;
+  const {ip_055_additional_info7ae0aProps, setip_055_additional_info7ae0aProps}= useContext(TotalContext) as TotalContextProps;
   const {ip_055_dynamicactionmaingroup84550, setip_055_dynamicactionmaingroup84550}= useContext(TotalContext) as TotalContextProps;
   const {ip_055_dynamicactionmaingroup84550Props, setip_055_dynamicactionmaingroup84550Props}= useContext(TotalContext) as TotalContextProps;
   const {ip_055_dynamicactionsubgroup2ae9c, setip_055_dynamicactionsubgroup2ae9c}= useContext(TotalContext) as TotalContextProps;
@@ -403,16 +411,28 @@ const Groupip_camt055_simulator_sub_group = ({lockedData={},setLockedData,primar
         codeStates['setip_camt055_simulator_sub_group52216'] = setip_camt055_simulator_sub_group52216Props,
         codeStates['ip_055_productcode'] = ip_055_productcode77a4c,
         codeStates['setip_055_productcode'] = setip_055_productcode77a4c,
+        codeStates['ip_055_productcode77a4c'] = ip_055_productcode77a4cProps,
+        codeStates['setip_055_productcode77a4c'] = setip_055_productcode77a4cProps,
         codeStates['ip_055_message_type'] = ip_055_message_typed8915,
         codeStates['setip_055_message_type'] = setip_055_message_typed8915,
+        codeStates['ip_055_message_typed8915'] = ip_055_message_typed8915Props,
+        codeStates['setip_055_message_typed8915'] = setip_055_message_typed8915Props,
         codeStates['ip_055_date'] = ip_055_date87912,
         codeStates['setip_055_date'] = setip_055_date87912,
+        codeStates['ip_055_date87912'] = ip_055_date87912Props,
+        codeStates['setip_055_date87912'] = setip_055_date87912Props,
         codeStates['ip_055_uuid'] = ip_055_uuidf2ab4,
         codeStates['setip_055_uuid'] = setip_055_uuidf2ab4,
+        codeStates['ip_055_uuidf2ab4'] = ip_055_uuidf2ab4Props,
+        codeStates['setip_055_uuidf2ab4'] = setip_055_uuidf2ab4Props,
         codeStates['ip_055_reason_code'] = ip_055_reason_code579a1,
         codeStates['setip_055_reason_code'] = setip_055_reason_code579a1,
+        codeStates['ip_055_reason_code579a1'] = ip_055_reason_code579a1Props,
+        codeStates['setip_055_reason_code579a1'] = setip_055_reason_code579a1Props,
         codeStates['ip_055_additional_info'] = ip_055_additional_info7ae0a,
         codeStates['setip_055_additional_info'] = setip_055_additional_info7ae0a,
+        codeStates['ip_055_additional_info7ae0a'] = ip_055_additional_info7ae0aProps,
+        codeStates['setip_055_additional_info7ae0a'] = setip_055_additional_info7ae0aProps,
         codeStates['ip_055_dynamicactionmaingroup'] = ip_055_dynamicactionmaingroup84550,
         codeStates['setip_055_dynamicactionmaingroup'] = setip_055_dynamicactionmaingroup84550,
         codeStates['ip_055_dynamicactionmaingroup84550'] = ip_055_dynamicactionmaingroup84550Props,
@@ -425,6 +445,37 @@ const Groupip_camt055_simulator_sub_group = ({lockedData={},setLockedData,primar
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(ip_camt055_simulator_sub_group52216Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setip_camt055_simulator_sub_group52216Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setip_055_productcode77a4c((pre:any)=>({...pre,isDisabled:null}));
+       setip_055_message_typed8915((pre:any)=>({...pre,isDisabled:null}));
+       setip_055_date87912((pre:any)=>({...pre,isDisabled:null}));
+       setip_055_uuidf2ab4((pre:any)=>({...pre,isDisabled:null}));
+       setip_055_reason_code579a1((pre:any)=>({...pre,isDisabled:null}));
+       setip_055_additional_info7ae0a((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = ip_camt055_simulator_sub_group52216Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = ip_camt055_simulator_sub_group52216Props?.isDisabled === true;
+      setip_055_productcode77a4c((pre:any)=>({...pre,isDisabled:disabled}));
+      setip_055_message_typed8915((pre:any)=>({...pre,isDisabled:disabled}));
+      setip_055_date87912((pre:any)=>({...pre,isDisabled:disabled}));
+      setip_055_uuidf2ab4((pre:any)=>({...pre,isDisabled:disabled}));
+      setip_055_reason_code579a1((pre:any)=>({...pre,isDisabled:disabled}));
+      setip_055_additional_info7ae0a((pre:any)=>({...pre,isDisabled:disabled}));
+},[ip_camt055_simulator_sub_group52216Props?.isDisabled, ip_camt055_simulator_sub_group52216Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -544,16 +595,28 @@ const Groupip_camt055_simulator_sub_group = ({lockedData={},setLockedData,primar
         codeStates['setip_camt055_simulator_sub_group52216'] = setip_camt055_simulator_sub_group52216Props,
         codeStates['ip_055_productcode'] = ip_055_productcode77a4c,
         codeStates['setip_055_productcode'] = setip_055_productcode77a4c,
+        codeStates['ip_055_productcode77a4c'] = ip_055_productcode77a4cProps,
+        codeStates['setip_055_productcode77a4c'] = setip_055_productcode77a4cProps,
         codeStates['ip_055_message_type'] = ip_055_message_typed8915,
         codeStates['setip_055_message_type'] = setip_055_message_typed8915,
+        codeStates['ip_055_message_typed8915'] = ip_055_message_typed8915Props,
+        codeStates['setip_055_message_typed8915'] = setip_055_message_typed8915Props,
         codeStates['ip_055_date'] = ip_055_date87912,
         codeStates['setip_055_date'] = setip_055_date87912,
+        codeStates['ip_055_date87912'] = ip_055_date87912Props,
+        codeStates['setip_055_date87912'] = setip_055_date87912Props,
         codeStates['ip_055_uuid'] = ip_055_uuidf2ab4,
         codeStates['setip_055_uuid'] = setip_055_uuidf2ab4,
+        codeStates['ip_055_uuidf2ab4'] = ip_055_uuidf2ab4Props,
+        codeStates['setip_055_uuidf2ab4'] = setip_055_uuidf2ab4Props,
         codeStates['ip_055_reason_code'] = ip_055_reason_code579a1,
         codeStates['setip_055_reason_code'] = setip_055_reason_code579a1,
+        codeStates['ip_055_reason_code579a1'] = ip_055_reason_code579a1Props,
+        codeStates['setip_055_reason_code579a1'] = setip_055_reason_code579a1Props,
         codeStates['ip_055_additional_info'] = ip_055_additional_info7ae0a,
         codeStates['setip_055_additional_info'] = setip_055_additional_info7ae0a,
+        codeStates['ip_055_additional_info7ae0a'] = ip_055_additional_info7ae0aProps,
+        codeStates['setip_055_additional_info7ae0a'] = setip_055_additional_info7ae0aProps,
         codeStates['ip_055_dynamicactionmaingroup'] = ip_055_dynamicactionmaingroup84550,
         codeStates['setip_055_dynamicactionmaingroup'] = setip_055_dynamicactionmaingroup84550,
         codeStates['ip_055_dynamicactionmaingroup84550'] = ip_055_dynamicactionmaingroup84550Props,

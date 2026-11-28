@@ -276,11 +276,15 @@ const Buttonclear = ({ lockedData, setLockedData, tableData, setTableData, prima
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (clear91c04?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!clear91c04?.trigger) return;
+      if(clear91c04?.trigger){
       setclear91c04((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[clear91c04?.trigger])
 
@@ -385,6 +389,7 @@ const Buttonclear = ({ lockedData, setLockedData, tableData, setTableData, prima
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true
@@ -410,6 +415,7 @@ const Buttonclear = ({ lockedData, setLockedData, tableData, setTableData, prima
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true
@@ -435,6 +441,7 @@ const Buttonclear = ({ lockedData, setLockedData, tableData, setTableData, prima
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true
@@ -460,6 +467,7 @@ const Buttonclear = ({ lockedData, setLockedData, tableData, setTableData, prima
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

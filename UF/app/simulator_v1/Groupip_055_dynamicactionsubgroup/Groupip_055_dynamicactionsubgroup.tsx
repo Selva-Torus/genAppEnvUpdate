@@ -37,6 +37,8 @@ const Groupip_055_dynamicactionsubgroup = ({lockedData={},setLockedData,primaryT
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -190,6 +192,7 @@ const Groupip_055_dynamicactionsubgroup = ({lockedData={},setLockedData,primaryT
   const {ip_055_dynamicactionsubgroup2ae9c, setip_055_dynamicactionsubgroup2ae9c}= useContext(TotalContext) as TotalContextProps;
   const {ip_055_dynamicactionsubgroup2ae9cProps, setip_055_dynamicactionsubgroup2ae9cProps}= useContext(TotalContext) as TotalContextProps;
   const {ip_055_submit_btnfff0c, setip_055_submit_btnfff0c}= useContext(TotalContext) as TotalContextProps;
+  const {ip_055_submit_btnfff0cProps, setip_055_submit_btnfff0cProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -337,10 +340,33 @@ const Groupip_055_dynamicactionsubgroup = ({lockedData={},setLockedData,primaryT
         codeStates['setip_055_dynamicactionsubgroup2ae9c'] = setip_055_dynamicactionsubgroup2ae9cProps,
         codeStates['ip_055_submit_btn'] = ip_055_submit_btnfff0c,
         codeStates['setip_055_submit_btn'] = setip_055_submit_btnfff0c,
+        codeStates['ip_055_submit_btnfff0c'] = ip_055_submit_btnfff0cProps,
+        codeStates['setip_055_submit_btnfff0c'] = setip_055_submit_btnfff0cProps,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(ip_055_dynamicactionsubgroup2ae9cProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setip_055_dynamicactionsubgroup2ae9cProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setip_055_submit_btnfff0c((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = ip_055_dynamicactionsubgroup2ae9cProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = ip_055_dynamicactionsubgroup2ae9cProps?.isDisabled === true;
+      setip_055_submit_btnfff0c((pre:any)=>({...pre,isDisabled:disabled}));
+},[ip_055_dynamicactionsubgroup2ae9cProps?.isDisabled, ip_055_dynamicactionsubgroup2ae9cProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -468,6 +494,8 @@ const Groupip_055_dynamicactionsubgroup = ({lockedData={},setLockedData,primaryT
         codeStates['setip_055_dynamicactionsubgroup2ae9c'] = setip_055_dynamicactionsubgroup2ae9cProps,
         codeStates['ip_055_submit_btn'] = ip_055_submit_btnfff0c,
         codeStates['setip_055_submit_btn'] = setip_055_submit_btnfff0c,
+        codeStates['ip_055_submit_btnfff0c'] = ip_055_submit_btnfff0cProps,
+        codeStates['setip_055_submit_btnfff0c'] = setip_055_submit_btnfff0cProps,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

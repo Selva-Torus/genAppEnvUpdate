@@ -37,6 +37,8 @@ const Groupsuccess_queue_table = ({lockedData={},setLockedData,primaryTableData=
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -179,15 +181,25 @@ const Groupsuccess_queue_table = ({lockedData={},setLockedData,primaryTableData=
   const {success_queue_table63aae, setsuccess_queue_table63aae}= useContext(TotalContext) as TotalContextProps;
   const {success_queue_table63aaeProps, setsuccess_queue_table63aaeProps}= useContext(TotalContext) as TotalContextProps;
   const {value_date_success_queue7c209, setvalue_date_success_queue7c209}= useContext(TotalContext) as TotalContextProps;
+  const {value_date_success_queue7c209Props, setvalue_date_success_queue7c209Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_account_success_queueeddaf, setdr_account_success_queueeddaf}= useContext(TotalContext) as TotalContextProps;
+  const {dr_account_success_queueeddafProps, setdr_account_success_queueeddafProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_name_success_queuec805b, setdr_name_success_queuec805b}= useContext(TotalContext) as TotalContextProps;
+  const {dr_name_success_queuec805bProps, setdr_name_success_queuec805bProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_currency_success_queue10a49, setdr_currency_success_queue10a49}= useContext(TotalContext) as TotalContextProps;
+  const {dr_currency_success_queue10a49Props, setdr_currency_success_queue10a49Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_amount_success_queueda254, setdr_amount_success_queueda254}= useContext(TotalContext) as TotalContextProps;
+  const {dr_amount_success_queueda254Props, setdr_amount_success_queueda254Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_account_success_queue60480, setcr_account_success_queue60480}= useContext(TotalContext) as TotalContextProps;
+  const {cr_account_success_queue60480Props, setcr_account_success_queue60480Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_name_success_queueb80d4, setcr_name_success_queueb80d4}= useContext(TotalContext) as TotalContextProps;
+  const {cr_name_success_queueb80d4Props, setcr_name_success_queueb80d4Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_currency_success_queue2f950, setcr_currency_success_queue2f950}= useContext(TotalContext) as TotalContextProps;
+  const {cr_currency_success_queue2f950Props, setcr_currency_success_queue2f950Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_amount_success_queue019a2, setcr_amount_success_queue019a2}= useContext(TotalContext) as TotalContextProps;
+  const {cr_amount_success_queue019a2Props, setcr_amount_success_queue019a2Props}= useContext(TotalContext) as TotalContextProps;
   const {uuid_success_queue87fbe, setuuid_success_queue87fbe}= useContext(TotalContext) as TotalContextProps;
+  const {uuid_success_queue87fbeProps, setuuid_success_queue87fbeProps}= useContext(TotalContext) as TotalContextProps;
   const {success_queue_journey_group755eb, setsuccess_queue_journey_group755eb}= useContext(TotalContext) as TotalContextProps;
   const {success_queue_journey_group755ebProps, setsuccess_queue_journey_group755ebProps}= useContext(TotalContext) as TotalContextProps;
   const {return_queue_tab5611e, setreturn_queue_tab5611e}= useContext(TotalContext) as TotalContextProps;
@@ -367,6 +379,45 @@ const Groupsuccess_queue_table = ({lockedData={},setLockedData,primaryTableData=
   //////////////
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(success_queue_table63aaeProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setsuccess_queue_table63aaeProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setvalue_date_success_queue7c209((pre:any)=>({...pre,isDisabled:null}));
+       setdr_account_success_queueeddaf((pre:any)=>({...pre,isDisabled:null}));
+       setdr_name_success_queuec805b((pre:any)=>({...pre,isDisabled:null}));
+       setdr_currency_success_queue10a49((pre:any)=>({...pre,isDisabled:null}));
+       setdr_amount_success_queueda254((pre:any)=>({...pre,isDisabled:null}));
+       setcr_account_success_queue60480((pre:any)=>({...pre,isDisabled:null}));
+       setcr_name_success_queueb80d4((pre:any)=>({...pre,isDisabled:null}));
+       setcr_currency_success_queue2f950((pre:any)=>({...pre,isDisabled:null}));
+       setcr_amount_success_queue019a2((pre:any)=>({...pre,isDisabled:null}));
+       setuuid_success_queue87fbe((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = success_queue_table63aaeProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = success_queue_table63aaeProps?.isDisabled === true;
+      setvalue_date_success_queue7c209((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_account_success_queueeddaf((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_name_success_queuec805b((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_currency_success_queue10a49((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_amount_success_queueda254((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_account_success_queue60480((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_name_success_queueb80d4((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_currency_success_queue2f950((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_amount_success_queue019a2((pre:any)=>({...pre,isDisabled:disabled}));
+      setuuid_success_queue87fbe((pre:any)=>({...pre,isDisabled:disabled}));
+},[success_queue_table63aaeProps?.isDisabled, success_queue_table63aaeProps?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "479889fb285d4c6ba08dce5b04663aae");
@@ -441,24 +492,44 @@ const Groupsuccess_queue_table = ({lockedData={},setLockedData,primaryTableData=
         codeStates['setsuccess_queue_table63aae'] = setsuccess_queue_table63aaeProps,
         codeStates['value_date_success_queue'] = value_date_success_queue7c209,
         codeStates['setvalue_date_success_queue'] = setvalue_date_success_queue7c209,
+        codeStates['value_date_success_queue7c209'] = value_date_success_queue7c209Props,
+        codeStates['setvalue_date_success_queue7c209'] = setvalue_date_success_queue7c209Props,
         codeStates['dr_account_success_queue'] = dr_account_success_queueeddaf,
         codeStates['setdr_account_success_queue'] = setdr_account_success_queueeddaf,
+        codeStates['dr_account_success_queueeddaf'] = dr_account_success_queueeddafProps,
+        codeStates['setdr_account_success_queueeddaf'] = setdr_account_success_queueeddafProps,
         codeStates['dr_name_success_queue'] = dr_name_success_queuec805b,
         codeStates['setdr_name_success_queue'] = setdr_name_success_queuec805b,
+        codeStates['dr_name_success_queuec805b'] = dr_name_success_queuec805bProps,
+        codeStates['setdr_name_success_queuec805b'] = setdr_name_success_queuec805bProps,
         codeStates['dr_currency_success_queue'] = dr_currency_success_queue10a49,
         codeStates['setdr_currency_success_queue'] = setdr_currency_success_queue10a49,
+        codeStates['dr_currency_success_queue10a49'] = dr_currency_success_queue10a49Props,
+        codeStates['setdr_currency_success_queue10a49'] = setdr_currency_success_queue10a49Props,
         codeStates['dr_amount_success_queue'] = dr_amount_success_queueda254,
         codeStates['setdr_amount_success_queue'] = setdr_amount_success_queueda254,
+        codeStates['dr_amount_success_queueda254'] = dr_amount_success_queueda254Props,
+        codeStates['setdr_amount_success_queueda254'] = setdr_amount_success_queueda254Props,
         codeStates['cr_account_success_queue'] = cr_account_success_queue60480,
         codeStates['setcr_account_success_queue'] = setcr_account_success_queue60480,
+        codeStates['cr_account_success_queue60480'] = cr_account_success_queue60480Props,
+        codeStates['setcr_account_success_queue60480'] = setcr_account_success_queue60480Props,
         codeStates['cr_name_success_queue'] = cr_name_success_queueb80d4,
         codeStates['setcr_name_success_queue'] = setcr_name_success_queueb80d4,
+        codeStates['cr_name_success_queueb80d4'] = cr_name_success_queueb80d4Props,
+        codeStates['setcr_name_success_queueb80d4'] = setcr_name_success_queueb80d4Props,
         codeStates['cr_currency_success_queue'] = cr_currency_success_queue2f950,
         codeStates['setcr_currency_success_queue'] = setcr_currency_success_queue2f950,
+        codeStates['cr_currency_success_queue2f950'] = cr_currency_success_queue2f950Props,
+        codeStates['setcr_currency_success_queue2f950'] = setcr_currency_success_queue2f950Props,
         codeStates['cr_amount_success_queue'] = cr_amount_success_queue019a2,
         codeStates['setcr_amount_success_queue'] = setcr_amount_success_queue019a2,
+        codeStates['cr_amount_success_queue019a2'] = cr_amount_success_queue019a2Props,
+        codeStates['setcr_amount_success_queue019a2'] = setcr_amount_success_queue019a2Props,
         codeStates['uuid_success_queue'] = uuid_success_queue87fbe,
         codeStates['setuuid_success_queue'] = setuuid_success_queue87fbe,
+        codeStates['uuid_success_queue87fbe'] = uuid_success_queue87fbeProps,
+        codeStates['setuuid_success_queue87fbe'] = setuuid_success_queue87fbeProps,
         codeStates['success_queue_journey_group'] = success_queue_journey_group755eb,
         codeStates['setsuccess_queue_journey_group'] = setsuccess_queue_journey_group755eb,
         codeStates['success_queue_journey_group755eb'] = success_queue_journey_group755ebProps,

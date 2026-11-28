@@ -37,6 +37,8 @@ const Groupoperational_pending_journey_group = ({lockedData={},setLockedData,pri
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -175,6 +177,7 @@ const Groupoperational_pending_journey_group = ({lockedData={},setLockedData,pri
   const {operational_pending_journey_group63667, setoperational_pending_journey_group63667}= useContext(TotalContext) as TotalContextProps;
   const {operational_pending_journey_group63667Props, setoperational_pending_journey_group63667Props}= useContext(TotalContext) as TotalContextProps;
   const {operational_pending_journey1a1a5, setoperational_pending_journey1a1a5}= useContext(TotalContext) as TotalContextProps;
+  const {operational_pending_journey1a1a5Props, setoperational_pending_journey1a1a5Props}= useContext(TotalContext) as TotalContextProps;
   const {technical_pending_tab0b23f, settechnical_pending_tab0b23f}= useContext(TotalContext) as TotalContextProps;
   const {technical_pending_tab0b23fProps, settechnical_pending_tab0b23fProps}= useContext(TotalContext) as TotalContextProps;
   const {technical_pending_table84f30, settechnical_pending_table84f30}= useContext(TotalContext) as TotalContextProps;
@@ -320,6 +323,8 @@ const Groupoperational_pending_journey_group = ({lockedData={},setLockedData,pri
         codeStates['setoperational_pending_journey_group63667'] = setoperational_pending_journey_group63667Props,
         codeStates['operational_pending_journey'] = operational_pending_journey1a1a5,
         codeStates['setoperational_pending_journey'] = setoperational_pending_journey1a1a5,
+        codeStates['operational_pending_journey1a1a5'] = operational_pending_journey1a1a5Props,
+        codeStates['setoperational_pending_journey1a1a5'] = setoperational_pending_journey1a1a5Props,
         codeStates['technical_pending_tab'] = technical_pending_tab0b23f,
         codeStates['settechnical_pending_tab'] = settechnical_pending_tab0b23f,
         codeStates['technical_pending_tab0b23f'] = technical_pending_tab0b23fProps,
@@ -360,6 +365,27 @@ const Groupoperational_pending_journey_group = ({lockedData={},setLockedData,pri
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(operational_pending_journey_group63667Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setoperational_pending_journey_group63667Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setoperational_pending_journey1a1a5((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = operational_pending_journey_group63667Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = operational_pending_journey_group63667Props?.isDisabled === true;
+      setoperational_pending_journey1a1a5((pre:any)=>({...pre,isDisabled:disabled}));
+},[operational_pending_journey_group63667Props?.isDisabled, operational_pending_journey_group63667Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -463,6 +489,8 @@ const Groupoperational_pending_journey_group = ({lockedData={},setLockedData,pri
         codeStates['setoperational_pending_journey_group63667'] = setoperational_pending_journey_group63667Props,
         codeStates['operational_pending_journey'] = operational_pending_journey1a1a5,
         codeStates['setoperational_pending_journey'] = setoperational_pending_journey1a1a5,
+        codeStates['operational_pending_journey1a1a5'] = operational_pending_journey1a1a5Props,
+        codeStates['setoperational_pending_journey1a1a5'] = setoperational_pending_journey1a1a5Props,
         codeStates['technical_pending_tab'] = technical_pending_tab0b23f,
         codeStates['settechnical_pending_tab'] = settechnical_pending_tab0b23f,
         codeStates['technical_pending_tab0b23f'] = technical_pending_tab0b23fProps,

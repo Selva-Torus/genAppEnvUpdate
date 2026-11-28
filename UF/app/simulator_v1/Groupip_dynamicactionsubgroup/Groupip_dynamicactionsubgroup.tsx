@@ -37,6 +37,8 @@ const Groupip_dynamicactionsubgroup = ({lockedData={},setLockedData,primaryTable
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -166,6 +168,7 @@ const Groupip_dynamicactionsubgroup = ({lockedData={},setLockedData,primaryTable
   const {ip_dynamicactionsubgroup31c5b, setip_dynamicactionsubgroup31c5b}= useContext(TotalContext) as TotalContextProps;
   const {ip_dynamicactionsubgroup31c5bProps, setip_dynamicactionsubgroup31c5bProps}= useContext(TotalContext) as TotalContextProps;
   const {ip_financial_submit_btne9bd8, setip_financial_submit_btne9bd8}= useContext(TotalContext) as TotalContextProps;
+  const {ip_financial_submit_btne9bd8Props, setip_financial_submit_btne9bd8Props}= useContext(TotalContext) as TotalContextProps;
   const {op_nf_camt110_tab_header4fa71, setop_nf_camt110_tab_header4fa71}= useContext(TotalContext) as TotalContextProps;
   const {op_nf_camt110_tab_header4fa71Props, setop_nf_camt110_tab_header4fa71Props}= useContext(TotalContext) as TotalContextProps;
   const {op_camt110_simulator_sub_group6f9ed, setop_camt110_simulator_sub_group6f9ed}= useContext(TotalContext) as TotalContextProps;
@@ -289,6 +292,8 @@ const Groupip_dynamicactionsubgroup = ({lockedData={},setLockedData,primaryTable
         codeStates['setip_dynamicactionsubgroup31c5b'] = setip_dynamicactionsubgroup31c5bProps,
         codeStates['ip_financial_submit_btn'] = ip_financial_submit_btne9bd8,
         codeStates['setip_financial_submit_btn'] = setip_financial_submit_btne9bd8,
+        codeStates['ip_financial_submit_btne9bd8'] = ip_financial_submit_btne9bd8Props,
+        codeStates['setip_financial_submit_btne9bd8'] = setip_financial_submit_btne9bd8Props,
         codeStates['op_nf_camt110_tab_header'] = op_nf_camt110_tab_header4fa71,
         codeStates['setop_nf_camt110_tab_header'] = setop_nf_camt110_tab_header4fa71,
         codeStates['op_nf_camt110_tab_header4fa71'] = op_nf_camt110_tab_header4fa71Props,
@@ -341,6 +346,27 @@ const Groupip_dynamicactionsubgroup = ({lockedData={},setLockedData,primaryTable
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(ip_dynamicactionsubgroup31c5bProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setip_dynamicactionsubgroup31c5bProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setip_financial_submit_btne9bd8((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = ip_dynamicactionsubgroup31c5bProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = ip_dynamicactionsubgroup31c5bProps?.isDisabled === true;
+      setip_financial_submit_btne9bd8((pre:any)=>({...pre,isDisabled:disabled}));
+},[ip_dynamicactionsubgroup31c5bProps?.isDisabled, ip_dynamicactionsubgroup31c5bProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -420,6 +446,8 @@ const Groupip_dynamicactionsubgroup = ({lockedData={},setLockedData,primaryTable
         codeStates['setip_dynamicactionsubgroup31c5b'] = setip_dynamicactionsubgroup31c5bProps,
         codeStates['ip_financial_submit_btn'] = ip_financial_submit_btne9bd8,
         codeStates['setip_financial_submit_btn'] = setip_financial_submit_btne9bd8,
+        codeStates['ip_financial_submit_btne9bd8'] = ip_financial_submit_btne9bd8Props,
+        codeStates['setip_financial_submit_btne9bd8'] = setip_financial_submit_btne9bd8Props,
         codeStates['op_nf_camt110_tab_header'] = op_nf_camt110_tab_header4fa71,
         codeStates['setop_nf_camt110_tab_header'] = setop_nf_camt110_tab_header4fa71,
         codeStates['op_nf_camt110_tab_header4fa71'] = op_nf_camt110_tab_header4fa71Props,

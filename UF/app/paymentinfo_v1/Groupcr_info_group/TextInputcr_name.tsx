@@ -77,9 +77,7 @@ const TextInputcr_name = ({lockedData,setLockedData,checkToAdd,setCheckToAdd,ref
   ],
   "dfdKey": "CK:CT005:FNGK:AF:FNK:DF-DFD:CATK:GSS:AFGK:SMX:AFK:manualInitiationUIMappingQuery:AFVK:v1:",
   "schemaData": {
-    "type": "string",
-    "x-pg-type": "character varying",
-    "x-expression": "cr_name"
+    "type": "string"
   },
   "dataType": "string"
 }

@@ -37,6 +37,8 @@ const Groupreq_data_group = ({lockedData={},setLockedData,primaryTableData={},ta
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -101,6 +103,7 @@ const Groupreq_data_group = ({lockedData={},setLockedData,primaryTableData={},ta
   const {req_data_group8d4d7, setreq_data_group8d4d7}= useContext(TotalContext) as TotalContextProps;
   const {req_data_group8d4d7Props, setreq_data_group8d4d7Props}= useContext(TotalContext) as TotalContextProps;
   const {req_jsonviewer8d071, setreq_jsonviewer8d071}= useContext(TotalContext) as TotalContextProps;
+  const {req_jsonviewer8d071Props, setreq_jsonviewer8d071Props}= useContext(TotalContext) as TotalContextProps;
   const {res_data_group9d75a, setres_data_group9d75a}= useContext(TotalContext) as TotalContextProps;
   const {res_data_group9d75aProps, setres_data_group9d75aProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
@@ -170,6 +173,8 @@ const Groupreq_data_group = ({lockedData={},setLockedData,primaryTableData={},ta
         codeStates['setreq_data_group8d4d7'] = setreq_data_group8d4d7Props,
         codeStates['req_jsonviewer'] = req_jsonviewer8d071,
         codeStates['setreq_jsonviewer'] = setreq_jsonviewer8d071,
+        codeStates['req_jsonviewer8d071'] = req_jsonviewer8d071Props,
+        codeStates['setreq_jsonviewer8d071'] = setreq_jsonviewer8d071Props,
         codeStates['res_data_group'] = res_data_group9d75a,
         codeStates['setres_data_group'] = setres_data_group9d75a,
         codeStates['res_data_group9d75a'] = res_data_group9d75aProps,
@@ -178,6 +183,27 @@ const Groupreq_data_group = ({lockedData={},setLockedData,primaryTableData={},ta
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(req_data_group8d4d7Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setreq_data_group8d4d7Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setreq_jsonviewer8d071((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = req_data_group8d4d7Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = req_data_group8d4d7Props?.isDisabled === true;
+      setreq_jsonviewer8d071((pre:any)=>({...pre,isDisabled:disabled}));
+},[req_data_group8d4d7Props?.isDisabled, req_data_group8d4d7Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -221,6 +247,8 @@ const Groupreq_data_group = ({lockedData={},setLockedData,primaryTableData={},ta
         codeStates['setreq_data_group8d4d7'] = setreq_data_group8d4d7Props,
         codeStates['req_jsonviewer'] = req_jsonviewer8d071,
         codeStates['setreq_jsonviewer'] = setreq_jsonviewer8d071,
+        codeStates['req_jsonviewer8d071'] = req_jsonviewer8d071Props,
+        codeStates['setreq_jsonviewer8d071'] = setreq_jsonviewer8d071Props,
         codeStates['res_data_group'] = res_data_group9d75a,
         codeStates['setres_data_group'] = setres_data_group9d75a,
         codeStates['res_data_group9d75a'] = res_data_group9d75aProps,

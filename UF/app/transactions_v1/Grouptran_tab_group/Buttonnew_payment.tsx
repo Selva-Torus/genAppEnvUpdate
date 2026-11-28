@@ -351,11 +351,15 @@ const Buttonnew_payment = ({ lockedData, setLockedData, tableData, setTableData,
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (new_payment7f5db?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!new_payment7f5db?.trigger) return;
+      if(new_payment7f5db?.trigger){
       setnew_payment7f5db((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[new_payment7f5db?.trigger])
 

@@ -293,11 +293,15 @@ const Buttoncr_benif_action = ({ lockedData, setLockedData, tableData, setTableD
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (cr_benif_action9998d?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!cr_benif_action9998d?.trigger) return;
+      if(cr_benif_action9998d?.trigger){
       setcr_benif_action9998d((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[cr_benif_action9998d?.trigger])
 

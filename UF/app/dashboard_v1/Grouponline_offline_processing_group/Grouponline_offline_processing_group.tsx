@@ -39,6 +39,8 @@ const Grouponline_offline_processing_group = ({lockedData={},setLockedData,prima
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -141,8 +143,11 @@ const Grouponline_offline_processing_group = ({lockedData={},setLockedData,prima
   const {online_offline_processing_group7ad24, setonline_offline_processing_group7ad24}= useContext(TotalContext) as TotalContextProps;
   const {online_offline_processing_group7ad24Props, setonline_offline_processing_group7ad24Props}= useContext(TotalContext) as TotalContextProps;
   const {online_offline_processing_icon87fd3, setonline_offline_processing_icon87fd3}= useContext(TotalContext) as TotalContextProps;
+  const {online_offline_processing_icon87fd3Props, setonline_offline_processing_icon87fd3Props}= useContext(TotalContext) as TotalContextProps;
   const {online_offline_processing_label9cdc2, setonline_offline_processing_label9cdc2}= useContext(TotalContext) as TotalContextProps;
+  const {online_offline_processing_label9cdc2Props, setonline_offline_processing_label9cdc2Props}= useContext(TotalContext) as TotalContextProps;
   const {online_offline_process41265, setonline_offline_process41265}= useContext(TotalContext) as TotalContextProps;
+  const {online_offline_process41265Props, setonline_offline_process41265Props}= useContext(TotalContext) as TotalContextProps;
   const {line_chart_group61ee8, setline_chart_group61ee8}= useContext(TotalContext) as TotalContextProps;
   const {line_chart_group61ee8Props, setline_chart_group61ee8Props}= useContext(TotalContext) as TotalContextProps;
   const {bar_chart_group737a3, setbar_chart_group737a3}= useContext(TotalContext) as TotalContextProps;
@@ -258,10 +263,16 @@ const Grouponline_offline_processing_group = ({lockedData={},setLockedData,prima
         codeStates['setonline_offline_processing_group7ad24'] = setonline_offline_processing_group7ad24Props,
         codeStates['online_offline_processing_icon'] = online_offline_processing_icon87fd3,
         codeStates['setonline_offline_processing_icon'] = setonline_offline_processing_icon87fd3,
+        codeStates['online_offline_processing_icon87fd3'] = online_offline_processing_icon87fd3Props,
+        codeStates['setonline_offline_processing_icon87fd3'] = setonline_offline_processing_icon87fd3Props,
         codeStates['online_offline_processing_label'] = online_offline_processing_label9cdc2,
         codeStates['setonline_offline_processing_label'] = setonline_offline_processing_label9cdc2,
+        codeStates['online_offline_processing_label9cdc2'] = online_offline_processing_label9cdc2Props,
+        codeStates['setonline_offline_processing_label9cdc2'] = setonline_offline_processing_label9cdc2Props,
         codeStates['online_offline_process'] = online_offline_process41265,
         codeStates['setonline_offline_process'] = setonline_offline_process41265,
+        codeStates['online_offline_process41265'] = online_offline_process41265Props,
+        codeStates['setonline_offline_process41265'] = setonline_offline_process41265Props,
         codeStates['line_chart_group'] = line_chart_group61ee8,
         codeStates['setline_chart_group'] = setline_chart_group61ee8,
         codeStates['line_chart_group61ee8'] = line_chart_group61ee8Props,
@@ -282,6 +293,31 @@ const Grouponline_offline_processing_group = ({lockedData={},setLockedData,prima
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(online_offline_processing_group7ad24Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setonline_offline_processing_group7ad24Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setonline_offline_processing_icon87fd3((pre:any)=>({...pre,isDisabled:null}));
+       setonline_offline_processing_label9cdc2((pre:any)=>({...pre,isDisabled:null}));
+       setonline_offline_process41265((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = online_offline_processing_group7ad24Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = online_offline_processing_group7ad24Props?.isDisabled === true;
+      setonline_offline_processing_icon87fd3((pre:any)=>({...pre,isDisabled:disabled}));
+      setonline_offline_processing_label9cdc2((pre:any)=>({...pre,isDisabled:disabled}));
+      setonline_offline_process41265((pre:any)=>({...pre,isDisabled:disabled}));
+},[online_offline_processing_group7ad24Props?.isDisabled, online_offline_processing_group7ad24Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -345,10 +381,16 @@ const Grouponline_offline_processing_group = ({lockedData={},setLockedData,prima
         codeStates['setonline_offline_processing_group7ad24'] = setonline_offline_processing_group7ad24Props,
         codeStates['online_offline_processing_icon'] = online_offline_processing_icon87fd3,
         codeStates['setonline_offline_processing_icon'] = setonline_offline_processing_icon87fd3,
+        codeStates['online_offline_processing_icon87fd3'] = online_offline_processing_icon87fd3Props,
+        codeStates['setonline_offline_processing_icon87fd3'] = setonline_offline_processing_icon87fd3Props,
         codeStates['online_offline_processing_label'] = online_offline_processing_label9cdc2,
         codeStates['setonline_offline_processing_label'] = setonline_offline_processing_label9cdc2,
+        codeStates['online_offline_processing_label9cdc2'] = online_offline_processing_label9cdc2Props,
+        codeStates['setonline_offline_processing_label9cdc2'] = setonline_offline_processing_label9cdc2Props,
         codeStates['online_offline_process'] = online_offline_process41265,
         codeStates['setonline_offline_process'] = setonline_offline_process41265,
+        codeStates['online_offline_process41265'] = online_offline_process41265Props,
+        codeStates['setonline_offline_process41265'] = setonline_offline_process41265Props,
         codeStates['line_chart_group'] = line_chart_group61ee8,
         codeStates['setline_chart_group'] = setline_chart_group61ee8,
         codeStates['line_chart_group61ee8'] = line_chart_group61ee8Props,

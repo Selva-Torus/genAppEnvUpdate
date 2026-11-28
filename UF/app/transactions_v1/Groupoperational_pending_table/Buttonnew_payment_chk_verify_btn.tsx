@@ -208,6 +208,18 @@ const Buttonnew_payment_chk_verify_btn = ({ mainData,lockedData,setLockedData,pr
   const {midynamicactions3b39dProps, setmidynamicactions3b39dProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
 
+  const pendingAutoSearch = useRef(false);
+
+  // keep update group state in ref to access latest state value
+  const operational_pending_table0a253Ref = useRef(operational_pending_table0a253);
+  useEffect(() => {
+    operational_pending_table0a253Ref.current = operational_pending_table0a253;
+    if(pendingAutoSearch.current){
+      pendingAutoSearch.current = false;
+      handleClick();
+    }
+  }, [operational_pending_table0a253]);
+
 
   const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
   let customCode:any;
@@ -434,14 +446,38 @@ const Buttonnew_payment_chk_verify_btn = ({ mainData,lockedData,setLockedData,pr
 
   useEffect(()=>{
     handleMapper();
-    eventBus.on("triggerButton", (id:any) => {
+    const handler = (id:any) => {
       if (id === "new_payment_chk_verify_btn3918d") {
         handleClick();
       }
-    });
+    };
+    eventBus.on("triggerButton", handler);
+    eventBus.emit("buttonReady", "new_payment_chk_verify_btn3918d");
+    return () => {
+      eventBus.off("triggerButton", handler);
+    };
   },[currentToken,memoryVariables])
 
+
   useEffect(()=>{
+    if (!new_payment_chk_verify_btn3918d?.trigger) return;
+      if(new_payment_chk_verify_btn3918d?.trigger){
+      setnew_payment_chk_verify_btn3918d((prev:any) => ({...prev, trigger: false}));
+      (async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
+    }
+  },[new_payment_chk_verify_btn3918d?.trigger])
+
+  useEffect(()=>{
+    if(new_payment_chk_verify_btn3918d?.refresh){
+    (async()=>{
+      await handleMapper();
+      pendingAutoSearch.current = true;
+    })();
+    }
   },[new_payment_chk_verify_btn3918d?.refresh])
 
 

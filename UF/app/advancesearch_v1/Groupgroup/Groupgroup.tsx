@@ -37,6 +37,8 @@ const Groupgroup = ({lockedData={},setLockedData,primaryTableData={},tableData=[
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -95,6 +97,7 @@ const Groupgroup = ({lockedData={},setLockedData,primaryTableData={},tableData=[
   const {group7e695, setgroup7e695}= useContext(TotalContext) as TotalContextProps;
   const {group7e695Props, setgroup7e695Props}= useContext(TotalContext) as TotalContextProps;
   const {advancesearch50825, setadvancesearch50825}= useContext(TotalContext) as TotalContextProps;
+  const {advancesearch50825Props, setadvancesearch50825Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -158,10 +161,33 @@ const Groupgroup = ({lockedData={},setLockedData,primaryTableData={},tableData=[
         codeStates['setgroup7e695'] = setgroup7e695Props,
         codeStates['advancesearch'] = advancesearch50825,
         codeStates['setadvancesearch'] = setadvancesearch50825,
+        codeStates['advancesearch50825'] = advancesearch50825Props,
+        codeStates['setadvancesearch50825'] = setadvancesearch50825Props,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(group7e695Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setgroup7e695Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setadvancesearch50825((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = group7e695Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = group7e695Props?.isDisabled === true;
+      setadvancesearch50825((pre:any)=>({...pre,isDisabled:disabled}));
+},[group7e695Props?.isDisabled, group7e695Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -201,6 +227,8 @@ const Groupgroup = ({lockedData={},setLockedData,primaryTableData={},tableData=[
         codeStates['setgroup7e695'] = setgroup7e695Props,
         codeStates['advancesearch'] = advancesearch50825,
         codeStates['setadvancesearch'] = setadvancesearch50825,
+        codeStates['advancesearch50825'] = advancesearch50825Props,
+        codeStates['setadvancesearch50825'] = setadvancesearch50825Props,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

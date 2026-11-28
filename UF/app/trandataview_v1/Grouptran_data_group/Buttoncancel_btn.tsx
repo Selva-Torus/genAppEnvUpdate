@@ -225,11 +225,15 @@ const Buttoncancel_btn = ({ lockedData, setLockedData, tableData, setTableData, 
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (cancel_btn5e840?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!cancel_btn5e840?.trigger) return;
+      if(cancel_btn5e840?.trigger){
       setcancel_btn5e840((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[cancel_btn5e840?.trigger])
 

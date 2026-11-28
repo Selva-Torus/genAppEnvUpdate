@@ -277,11 +277,15 @@ const Buttoninvesreqcamt110_close = ({ lockedData, setLockedData, tableData, set
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (invesreqcamt110_closee3b00?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!invesreqcamt110_closee3b00?.trigger) return;
+      if(invesreqcamt110_closee3b00?.trigger){
       setinvesreqcamt110_closee3b00((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[invesreqcamt110_closee3b00?.trigger])
 

@@ -181,6 +181,18 @@ const Buttonenquiry_mk_btn = ({ mainData,lockedData,setLockedData,primaryTableDa
   const {dynamicactions13e5eProps, setdynamicactions13e5eProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
 
+  const pendingAutoSearch = useRef(false);
+
+  // keep update group state in ref to access latest state value
+  const enquiry_tableb3b4eRef = useRef(enquiry_tableb3b4e);
+  useEffect(() => {
+    enquiry_tableb3b4eRef.current = enquiry_tableb3b4e;
+    if(pendingAutoSearch.current){
+      pendingAutoSearch.current = false;
+      handleClick();
+    }
+  }, [enquiry_tableb3b4e]);
+
 
   const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
   let customCode:any;
@@ -349,15 +361,39 @@ const Buttonenquiry_mk_btn = ({ mainData,lockedData,setLockedData,primaryTableDa
 
   useEffect(()=>{
     handleMapper();
-    eventBus.on("triggerButton", (id:any) => {
+    const handler = (id:any) => {
       if (id === "enquiry_mk_btnd1038") {
         handleClick();
       }
-    });
+    };
+    eventBus.on("triggerButton", handler);
+    eventBus.emit("buttonReady", "enquiry_mk_btnd1038");
+    return () => {
+      eventBus.off("triggerButton", handler);
+    };
   },[currentToken,memoryVariables])
+
+
+  useEffect(()=>{
+    if (!enquiry_mk_btnd1038?.trigger) return;
+      if(enquiry_mk_btnd1038?.trigger){
+      setenquiry_mk_btnd1038((prev:any) => ({...prev, trigger: false}));
+      (async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
+    }
+  },[enquiry_mk_btnd1038?.trigger])
 
   useEffect(()=>{
     setShowProfileAsModalOpen2(false)
+    if(enquiry_mk_btnd1038?.refresh){
+    (async()=>{
+      await handleMapper();
+      pendingAutoSearch.current = true;
+    })();
+    }
   },[enquiry_mk_btnd1038?.refresh])
 
 

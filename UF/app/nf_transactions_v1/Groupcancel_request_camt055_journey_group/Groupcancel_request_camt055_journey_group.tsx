@@ -37,6 +37,8 @@ const Groupcancel_request_camt055_journey_group = ({lockedData={},setLockedData,
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -137,6 +139,7 @@ const Groupcancel_request_camt055_journey_group = ({lockedData={},setLockedData,
   const {cancel_request_camt055_journey_groupd18a2, setcancel_request_camt055_journey_groupd18a2}= useContext(TotalContext) as TotalContextProps;
   const {cancel_request_camt055_journey_groupd18a2Props, setcancel_request_camt055_journey_groupd18a2Props}= useContext(TotalContext) as TotalContextProps;
   const {cancel_request_camt055_journeyb00e8, setcancel_request_camt055_journeyb00e8}= useContext(TotalContext) as TotalContextProps;
+  const {cancel_request_camt055_journeyb00e8Props, setcancel_request_camt055_journeyb00e8Props}= useContext(TotalContext) as TotalContextProps;
   const {inves_req_camt110_tab81869, setinves_req_camt110_tab81869}= useContext(TotalContext) as TotalContextProps;
   const {inves_req_camt110_tab81869Props, setinves_req_camt110_tab81869Props}= useContext(TotalContext) as TotalContextProps;
   const {inves_req_camt110_tablefa00e, setinves_req_camt110_tablefa00e}= useContext(TotalContext) as TotalContextProps;
@@ -240,6 +243,8 @@ const Groupcancel_request_camt055_journey_group = ({lockedData={},setLockedData,
         codeStates['setcancel_request_camt055_journey_groupd18a2'] = setcancel_request_camt055_journey_groupd18a2Props,
         codeStates['cancel_request_camt055_journey'] = cancel_request_camt055_journeyb00e8,
         codeStates['setcancel_request_camt055_journey'] = setcancel_request_camt055_journeyb00e8,
+        codeStates['cancel_request_camt055_journeyb00e8'] = cancel_request_camt055_journeyb00e8Props,
+        codeStates['setcancel_request_camt055_journeyb00e8'] = setcancel_request_camt055_journeyb00e8Props,
         codeStates['inves_req_camt110_tab'] = inves_req_camt110_tab81869,
         codeStates['setinves_req_camt110_tab'] = setinves_req_camt110_tab81869,
         codeStates['inves_req_camt110_tab81869'] = inves_req_camt110_tab81869Props,
@@ -268,6 +273,27 @@ const Groupcancel_request_camt055_journey_group = ({lockedData={},setLockedData,
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(cancel_request_camt055_journey_groupd18a2Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setcancel_request_camt055_journey_groupd18a2Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setcancel_request_camt055_journeyb00e8((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = cancel_request_camt055_journey_groupd18a2Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = cancel_request_camt055_journey_groupd18a2Props?.isDisabled === true;
+      setcancel_request_camt055_journeyb00e8((pre:any)=>({...pre,isDisabled:disabled}));
+},[cancel_request_camt055_journey_groupd18a2Props?.isDisabled, cancel_request_camt055_journey_groupd18a2Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -335,6 +361,8 @@ const Groupcancel_request_camt055_journey_group = ({lockedData={},setLockedData,
         codeStates['setcancel_request_camt055_journey_groupd18a2'] = setcancel_request_camt055_journey_groupd18a2Props,
         codeStates['cancel_request_camt055_journey'] = cancel_request_camt055_journeyb00e8,
         codeStates['setcancel_request_camt055_journey'] = setcancel_request_camt055_journeyb00e8,
+        codeStates['cancel_request_camt055_journeyb00e8'] = cancel_request_camt055_journeyb00e8Props,
+        codeStates['setcancel_request_camt055_journeyb00e8'] = setcancel_request_camt055_journeyb00e8Props,
         codeStates['inves_req_camt110_tab'] = inves_req_camt110_tab81869,
         codeStates['setinves_req_camt110_tab'] = setinves_req_camt110_tab81869,
         codeStates['inves_req_camt110_tab81869'] = inves_req_camt110_tab81869Props,

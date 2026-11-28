@@ -40,6 +40,8 @@ const Groupgeneral_info_group = ({lockedData={},setLockedData,primaryTableData={
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -131,9 +133,13 @@ const Groupgeneral_info_group = ({lockedData={},setLockedData,primaryTableData={
   const {general_info_groupc83e6, setgeneral_info_groupc83e6}= useContext(TotalContext) as TotalContextProps;
   const {general_info_groupc83e6Props, setgeneral_info_groupc83e6Props}= useContext(TotalContext) as TotalContextProps;
   const {general_info_text_label92c1e, setgeneral_info_text_label92c1e}= useContext(TotalContext) as TotalContextProps;
+  const {general_info_text_label92c1eProps, setgeneral_info_text_label92c1eProps}= useContext(TotalContext) as TotalContextProps;
   const {value_date45767, setvalue_date45767}= useContext(TotalContext) as TotalContextProps;
+  const {value_date45767Props, setvalue_date45767Props}= useContext(TotalContext) as TotalContextProps;
   const {service_level75e42, setservice_level75e42}= useContext(TotalContext) as TotalContextProps;
+  const {service_level75e42Props, setservice_level75e42Props}= useContext(TotalContext) as TotalContextProps;
   const {purpose75771, setpurpose75771}= useContext(TotalContext) as TotalContextProps;
+  const {purpose75771Props, setpurpose75771Props}= useContext(TotalContext) as TotalContextProps;
   const {dbtr_info_group4e8ea, setdbtr_info_group4e8ea}= useContext(TotalContext) as TotalContextProps;
   const {dbtr_info_group4e8eaProps, setdbtr_info_group4e8eaProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_info_groupb01e8, setcr_info_groupb01e8}= useContext(TotalContext) as TotalContextProps;
@@ -243,12 +249,20 @@ const Groupgeneral_info_group = ({lockedData={},setLockedData,primaryTableData={
         codeStates['setgeneral_info_groupc83e6'] = setgeneral_info_groupc83e6Props,
         codeStates['general_info_text_label'] = general_info_text_label92c1e,
         codeStates['setgeneral_info_text_label'] = setgeneral_info_text_label92c1e,
+        codeStates['general_info_text_label92c1e'] = general_info_text_label92c1eProps,
+        codeStates['setgeneral_info_text_label92c1e'] = setgeneral_info_text_label92c1eProps,
         codeStates['value_date'] = value_date45767,
         codeStates['setvalue_date'] = setvalue_date45767,
+        codeStates['value_date45767'] = value_date45767Props,
+        codeStates['setvalue_date45767'] = setvalue_date45767Props,
         codeStates['service_level'] = service_level75e42,
         codeStates['setservice_level'] = setservice_level75e42,
+        codeStates['service_level75e42'] = service_level75e42Props,
+        codeStates['setservice_level75e42'] = setservice_level75e42Props,
         codeStates['purpose'] = purpose75771,
         codeStates['setpurpose'] = setpurpose75771,
+        codeStates['purpose75771'] = purpose75771Props,
+        codeStates['setpurpose75771'] = setpurpose75771Props,
         codeStates['dbtr_info_group'] = dbtr_info_group4e8ea,
         codeStates['setdbtr_info_group'] = setdbtr_info_group4e8ea,
         codeStates['dbtr_info_group4e8ea'] = dbtr_info_group4e8eaProps,
@@ -269,6 +283,33 @@ const Groupgeneral_info_group = ({lockedData={},setLockedData,primaryTableData={
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(general_info_groupc83e6Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setgeneral_info_groupc83e6Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setgeneral_info_text_label92c1e((pre:any)=>({...pre,isDisabled:null}));
+       setvalue_date45767((pre:any)=>({...pre,isDisabled:null}));
+       setservice_level75e42((pre:any)=>({...pre,isDisabled:null}));
+       setpurpose75771((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = general_info_groupc83e6Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = general_info_groupc83e6Props?.isDisabled === true;
+      setgeneral_info_text_label92c1e((pre:any)=>({...pre,isDisabled:disabled}));
+      setvalue_date45767((pre:any)=>({...pre,isDisabled:disabled}));
+      setservice_level75e42((pre:any)=>({...pre,isDisabled:disabled}));
+      setpurpose75771((pre:any)=>({...pre,isDisabled:disabled}));
+},[general_info_groupc83e6Props?.isDisabled, general_info_groupc83e6Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -316,12 +357,20 @@ const Groupgeneral_info_group = ({lockedData={},setLockedData,primaryTableData={
         codeStates['setgeneral_info_groupc83e6'] = setgeneral_info_groupc83e6Props,
         codeStates['general_info_text_label'] = general_info_text_label92c1e,
         codeStates['setgeneral_info_text_label'] = setgeneral_info_text_label92c1e,
+        codeStates['general_info_text_label92c1e'] = general_info_text_label92c1eProps,
+        codeStates['setgeneral_info_text_label92c1e'] = setgeneral_info_text_label92c1eProps,
         codeStates['value_date'] = value_date45767,
         codeStates['setvalue_date'] = setvalue_date45767,
+        codeStates['value_date45767'] = value_date45767Props,
+        codeStates['setvalue_date45767'] = setvalue_date45767Props,
         codeStates['service_level'] = service_level75e42,
         codeStates['setservice_level'] = setservice_level75e42,
+        codeStates['service_level75e42'] = service_level75e42Props,
+        codeStates['setservice_level75e42'] = setservice_level75e42Props,
         codeStates['purpose'] = purpose75771,
         codeStates['setpurpose'] = setpurpose75771,
+        codeStates['purpose75771'] = purpose75771Props,
+        codeStates['setpurpose75771'] = setpurpose75771Props,
         codeStates['dbtr_info_group'] = dbtr_info_group4e8ea,
         codeStates['setdbtr_info_group'] = setdbtr_info_group4e8ea,
         codeStates['dbtr_info_group4e8ea'] = dbtr_info_group4e8eaProps,

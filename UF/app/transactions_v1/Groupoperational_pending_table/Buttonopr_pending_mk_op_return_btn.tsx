@@ -207,6 +207,18 @@ const Buttonopr_pending_mk_op_return_btn = ({ mainData,lockedData,setLockedData,
   const {outboundmanualreturnprocess_v1Props, setoutboundmanualreturnprocess_v1Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
 
+  const pendingAutoSearch = useRef(false);
+
+  // keep update group state in ref to access latest state value
+  const operational_pending_table0a253Ref = useRef(operational_pending_table0a253);
+  useEffect(() => {
+    operational_pending_table0a253Ref.current = operational_pending_table0a253;
+    if(pendingAutoSearch.current){
+      pendingAutoSearch.current = false;
+      handleClick();
+    }
+  }, [operational_pending_table0a253]);
+
 
   const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
   let customCode:any;
@@ -427,15 +439,39 @@ const Buttonopr_pending_mk_op_return_btn = ({ mainData,lockedData,setLockedData,
 
   useEffect(()=>{
     handleMapper();
-    eventBus.on("triggerButton", (id:any) => {
+    const handler = (id:any) => {
       if (id === "opr_pending_mk_op_return_btn311fd") {
         handleClick();
       }
-    });
+    };
+    eventBus.on("triggerButton", handler);
+    eventBus.emit("buttonReady", "opr_pending_mk_op_return_btn311fd");
+    return () => {
+      eventBus.off("triggerButton", handler);
+    };
   },[currentToken,memoryVariables])
+
+
+  useEffect(()=>{
+    if (!opr_pending_mk_op_return_btn311fd?.trigger) return;
+      if(opr_pending_mk_op_return_btn311fd?.trigger){
+      setopr_pending_mk_op_return_btn311fd((prev:any) => ({...prev, trigger: false}));
+      (async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
+    }
+  },[opr_pending_mk_op_return_btn311fd?.trigger])
 
   useEffect(()=>{
     setShowProfileAsModalOpen17(false)
+    if(opr_pending_mk_op_return_btn311fd?.refresh){
+    (async()=>{
+      await handleMapper();
+      pendingAutoSearch.current = true;
+    })();
+    }
   },[opr_pending_mk_op_return_btn311fd?.refresh])
 
 

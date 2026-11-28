@@ -37,6 +37,8 @@ const Groupinves_res_camt111_journey_group = ({lockedData={},setLockedData,prima
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -149,6 +151,7 @@ const Groupinves_res_camt111_journey_group = ({lockedData={},setLockedData,prima
   const {inves_res_camt111_journey_group785d4, setinves_res_camt111_journey_group785d4}= useContext(TotalContext) as TotalContextProps;
   const {inves_res_camt111_journey_group785d4Props, setinves_res_camt111_journey_group785d4Props}= useContext(TotalContext) as TotalContextProps;
   const {inves_res_camt111_journey3d289, setinves_res_camt111_journey3d289}= useContext(TotalContext) as TotalContextProps;
+  const {inves_res_camt111_journey3d289Props, setinves_res_camt111_journey3d289Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -264,10 +267,33 @@ const Groupinves_res_camt111_journey_group = ({lockedData={},setLockedData,prima
         codeStates['setinves_res_camt111_journey_group785d4'] = setinves_res_camt111_journey_group785d4Props,
         codeStates['inves_res_camt111_journey'] = inves_res_camt111_journey3d289,
         codeStates['setinves_res_camt111_journey'] = setinves_res_camt111_journey3d289,
+        codeStates['inves_res_camt111_journey3d289'] = inves_res_camt111_journey3d289Props,
+        codeStates['setinves_res_camt111_journey3d289'] = setinves_res_camt111_journey3d289Props,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(inves_res_camt111_journey_group785d4Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setinves_res_camt111_journey_group785d4Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setinves_res_camt111_journey3d289((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = inves_res_camt111_journey_group785d4Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = inves_res_camt111_journey_group785d4Props?.isDisabled === true;
+      setinves_res_camt111_journey3d289((pre:any)=>({...pre,isDisabled:disabled}));
+},[inves_res_camt111_journey_group785d4Props?.isDisabled, inves_res_camt111_journey_group785d4Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -359,6 +385,8 @@ const Groupinves_res_camt111_journey_group = ({lockedData={},setLockedData,prima
         codeStates['setinves_res_camt111_journey_group785d4'] = setinves_res_camt111_journey_group785d4Props,
         codeStates['inves_res_camt111_journey'] = inves_res_camt111_journey3d289,
         codeStates['setinves_res_camt111_journey'] = setinves_res_camt111_journey3d289,
+        codeStates['inves_res_camt111_journey3d289'] = inves_res_camt111_journey3d289Props,
+        codeStates['setinves_res_camt111_journey3d289'] = setinves_res_camt111_journey3d289Props,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

@@ -284,11 +284,15 @@ const Buttonreturn_save = ({ lockedData, setLockedData, tableData, setTableData,
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (return_save03b4e?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!return_save03b4e?.trigger) return;
+      if(return_save03b4e?.trigger){
       setreturn_save03b4e((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[return_save03b4e?.trigger])
 
@@ -1114,6 +1118,7 @@ const Buttonreturn_save = ({ lockedData, setLockedData, tableData, setTableData,
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

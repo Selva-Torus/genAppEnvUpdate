@@ -160,6 +160,18 @@ const Buttoncancel_request_camt055_chk_verify_btn = ({ mainData,lockedData,setLo
   const {cancelrequestcamt055subgroup5ac44Props, setcancelrequestcamt055subgroup5ac44Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
 
+  const pendingAutoSearch = useRef(false);
+
+  // keep update group state in ref to access latest state value
+  const cancel_request_camt055_table9e976Ref = useRef(cancel_request_camt055_table9e976);
+  useEffect(() => {
+    cancel_request_camt055_table9e976Ref.current = cancel_request_camt055_table9e976;
+    if(pendingAutoSearch.current){
+      pendingAutoSearch.current = false;
+      handleClick();
+    }
+  }, [cancel_request_camt055_table9e976]);
+
 
   const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
   let customCode:any;
@@ -286,15 +298,39 @@ const Buttoncancel_request_camt055_chk_verify_btn = ({ mainData,lockedData,setLo
 
   useEffect(()=>{
     handleMapper();
-    eventBus.on("triggerButton", (id:any) => {
+    const handler = (id:any) => {
       if (id === "cancel_request_camt055_chk_verify_btn42585") {
         handleClick();
       }
-    });
+    };
+    eventBus.on("triggerButton", handler);
+    eventBus.emit("buttonReady", "cancel_request_camt055_chk_verify_btn42585");
+    return () => {
+      eventBus.off("triggerButton", handler);
+    };
   },[currentToken,memoryVariables])
+
+
+  useEffect(()=>{
+    if (!cancel_request_camt055_chk_verify_btn42585?.trigger) return;
+      if(cancel_request_camt055_chk_verify_btn42585?.trigger){
+      setcancel_request_camt055_chk_verify_btn42585((prev:any) => ({...prev, trigger: false}));
+      (async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
+    }
+  },[cancel_request_camt055_chk_verify_btn42585?.trigger])
 
   useEffect(()=>{
     setShowProfileAsModalOpen2(false)
+    if(cancel_request_camt055_chk_verify_btn42585?.refresh){
+    (async()=>{
+      await handleMapper();
+      pendingAutoSearch.current = true;
+    })();
+    }
   },[cancel_request_camt055_chk_verify_btn42585?.refresh])
 
 

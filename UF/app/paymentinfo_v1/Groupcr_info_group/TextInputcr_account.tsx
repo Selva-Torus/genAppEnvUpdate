@@ -497,9 +497,7 @@ const TextInputcr_account = ({lockedData,setLockedData,checkToAdd,setCheckToAdd,
   ],
   "dfdKey": "CK:CT005:FNGK:AF:FNK:DF-DFD:CATK:GSS:AFGK:SMX:AFK:manualInitiationUIMappingQuery:AFVK:v1:",
   "schemaData": {
-    "type": "string",
-    "x-pg-type": "character varying",
-    "x-expression": "cr_account"
+    "type": "string"
   },
   "dataType": "string"
 }

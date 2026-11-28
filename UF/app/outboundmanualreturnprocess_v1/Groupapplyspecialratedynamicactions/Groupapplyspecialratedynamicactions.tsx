@@ -40,6 +40,8 @@ const Groupapplyspecialratedynamicactions = ({lockedData={},setLockedData,primar
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -110,9 +112,13 @@ const Groupapplyspecialratedynamicactions = ({lockedData={},setLockedData,primar
   const {applyspecialratedynamicactions8ee48, setapplyspecialratedynamicactions8ee48}= useContext(TotalContext) as TotalContextProps;
   const {applyspecialratedynamicactions8ee48Props, setapplyspecialratedynamicactions8ee48Props}= useContext(TotalContext) as TotalContextProps;
   const {apply_special_rate_closef2db0, setapply_special_rate_closef2db0}= useContext(TotalContext) as TotalContextProps;
+  const {apply_special_rate_closef2db0Props, setapply_special_rate_closef2db0Props}= useContext(TotalContext) as TotalContextProps;
   const {return_rejectdab31, setreturn_rejectdab31}= useContext(TotalContext) as TotalContextProps;
+  const {return_rejectdab31Props, setreturn_rejectdab31Props}= useContext(TotalContext) as TotalContextProps;
   const {return_approve9ff3e, setreturn_approve9ff3e}= useContext(TotalContext) as TotalContextProps;
+  const {return_approve9ff3eProps, setreturn_approve9ff3eProps}= useContext(TotalContext) as TotalContextProps;
   const {return_savec7f8c, setreturn_savec7f8c}= useContext(TotalContext) as TotalContextProps;
+  const {return_savec7f8cProps, setreturn_savec7f8cProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -210,16 +216,51 @@ const Groupapplyspecialratedynamicactions = ({lockedData={},setLockedData,primar
         codeStates['setapplyspecialratedynamicactions8ee48'] = setapplyspecialratedynamicactions8ee48Props,
         codeStates['apply_special_rate_close'] = apply_special_rate_closef2db0,
         codeStates['setapply_special_rate_close'] = setapply_special_rate_closef2db0,
+        codeStates['apply_special_rate_closef2db0'] = apply_special_rate_closef2db0Props,
+        codeStates['setapply_special_rate_closef2db0'] = setapply_special_rate_closef2db0Props,
         codeStates['return_reject'] = return_rejectdab31,
         codeStates['setreturn_reject'] = setreturn_rejectdab31,
+        codeStates['return_rejectdab31'] = return_rejectdab31Props,
+        codeStates['setreturn_rejectdab31'] = setreturn_rejectdab31Props,
         codeStates['return_approve'] = return_approve9ff3e,
         codeStates['setreturn_approve'] = setreturn_approve9ff3e,
+        codeStates['return_approve9ff3e'] = return_approve9ff3eProps,
+        codeStates['setreturn_approve9ff3e'] = setreturn_approve9ff3eProps,
         codeStates['return_save'] = return_savec7f8c,
         codeStates['setreturn_save'] = setreturn_savec7f8c,
+        codeStates['return_savec7f8c'] = return_savec7f8cProps,
+        codeStates['setreturn_savec7f8c'] = setreturn_savec7f8cProps,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(applyspecialratedynamicactions8ee48Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setapplyspecialratedynamicactions8ee48Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setapply_special_rate_closef2db0((pre:any)=>({...pre,isDisabled:null}));
+       setreturn_rejectdab31((pre:any)=>({...pre,isDisabled:null}));
+       setreturn_approve9ff3e((pre:any)=>({...pre,isDisabled:null}));
+       setreturn_savec7f8c((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = applyspecialratedynamicactions8ee48Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = applyspecialratedynamicactions8ee48Props?.isDisabled === true;
+      setapply_special_rate_closef2db0((pre:any)=>({...pre,isDisabled:disabled}));
+      setreturn_rejectdab31((pre:any)=>({...pre,isDisabled:disabled}));
+      setreturn_approve9ff3e((pre:any)=>({...pre,isDisabled:disabled}));
+      setreturn_savec7f8c((pre:any)=>({...pre,isDisabled:disabled}));
+},[applyspecialratedynamicactions8ee48Props?.isDisabled, applyspecialratedynamicactions8ee48Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -267,12 +308,20 @@ const Groupapplyspecialratedynamicactions = ({lockedData={},setLockedData,primar
         codeStates['setapplyspecialratedynamicactions8ee48'] = setapplyspecialratedynamicactions8ee48Props,
         codeStates['apply_special_rate_close'] = apply_special_rate_closef2db0,
         codeStates['setapply_special_rate_close'] = setapply_special_rate_closef2db0,
+        codeStates['apply_special_rate_closef2db0'] = apply_special_rate_closef2db0Props,
+        codeStates['setapply_special_rate_closef2db0'] = setapply_special_rate_closef2db0Props,
         codeStates['return_reject'] = return_rejectdab31,
         codeStates['setreturn_reject'] = setreturn_rejectdab31,
+        codeStates['return_rejectdab31'] = return_rejectdab31Props,
+        codeStates['setreturn_rejectdab31'] = setreturn_rejectdab31Props,
         codeStates['return_approve'] = return_approve9ff3e,
         codeStates['setreturn_approve'] = setreturn_approve9ff3e,
+        codeStates['return_approve9ff3e'] = return_approve9ff3eProps,
+        codeStates['setreturn_approve9ff3e'] = setreturn_approve9ff3eProps,
         codeStates['return_save'] = return_savec7f8c,
         codeStates['setreturn_save'] = setreturn_savec7f8c,
+        codeStates['return_savec7f8c'] = return_savec7f8cProps,
+        codeStates['setreturn_savec7f8c'] = setreturn_savec7f8cProps,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

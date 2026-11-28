@@ -277,11 +277,15 @@ const Buttonapply_special_rate_process_close = ({ lockedData, setLockedData, tab
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (apply_special_rate_process_close57120?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!apply_special_rate_process_close57120?.trigger) return;
+      if(apply_special_rate_process_close57120?.trigger){
       setapply_special_rate_process_close57120((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[apply_special_rate_process_close57120?.trigger])
 

@@ -40,6 +40,8 @@ const Grouptran_data_group = ({lockedData={},setLockedData,primaryTableData={},t
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -104,9 +106,13 @@ const Grouptran_data_group = ({lockedData={},setLockedData,primaryTableData={},t
   const {tran_data_group84f25, settran_data_group84f25}= useContext(TotalContext) as TotalContextProps;
   const {tran_data_group84f25Props, settran_data_group84f25Props}= useContext(TotalContext) as TotalContextProps;
   const {divider_topf46a0, setdivider_topf46a0}= useContext(TotalContext) as TotalContextProps;
+  const {divider_topf46a0Props, setdivider_topf46a0Props}= useContext(TotalContext) as TotalContextProps;
   const {xmlviewer9fe8d, setxmlviewer9fe8d}= useContext(TotalContext) as TotalContextProps;
+  const {xmlviewer9fe8dProps, setxmlviewer9fe8dProps}= useContext(TotalContext) as TotalContextProps;
   const {divider_bottom6920d, setdivider_bottom6920d}= useContext(TotalContext) as TotalContextProps;
+  const {divider_bottom6920dProps, setdivider_bottom6920dProps}= useContext(TotalContext) as TotalContextProps;
   const {cancel_btn5e840, setcancel_btn5e840}= useContext(TotalContext) as TotalContextProps;
+  const {cancel_btn5e840Props, setcancel_btn5e840Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -200,16 +206,51 @@ const Grouptran_data_group = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['settran_data_group84f25'] = settran_data_group84f25Props,
         codeStates['divider_top'] = divider_topf46a0,
         codeStates['setdivider_top'] = setdivider_topf46a0,
+        codeStates['divider_topf46a0'] = divider_topf46a0Props,
+        codeStates['setdivider_topf46a0'] = setdivider_topf46a0Props,
         codeStates['xmlviewer'] = xmlviewer9fe8d,
         codeStates['setxmlviewer'] = setxmlviewer9fe8d,
+        codeStates['xmlviewer9fe8d'] = xmlviewer9fe8dProps,
+        codeStates['setxmlviewer9fe8d'] = setxmlviewer9fe8dProps,
         codeStates['divider_bottom'] = divider_bottom6920d,
         codeStates['setdivider_bottom'] = setdivider_bottom6920d,
+        codeStates['divider_bottom6920d'] = divider_bottom6920dProps,
+        codeStates['setdivider_bottom6920d'] = setdivider_bottom6920dProps,
         codeStates['cancel_btn'] = cancel_btn5e840,
         codeStates['setcancel_btn'] = setcancel_btn5e840,
+        codeStates['cancel_btn5e840'] = cancel_btn5e840Props,
+        codeStates['setcancel_btn5e840'] = setcancel_btn5e840Props,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(tran_data_group84f25Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    settran_data_group84f25Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setdivider_topf46a0((pre:any)=>({...pre,isDisabled:null}));
+       setxmlviewer9fe8d((pre:any)=>({...pre,isDisabled:null}));
+       setdivider_bottom6920d((pre:any)=>({...pre,isDisabled:null}));
+       setcancel_btn5e840((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = tran_data_group84f25Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = tran_data_group84f25Props?.isDisabled === true;
+      setdivider_topf46a0((pre:any)=>({...pre,isDisabled:disabled}));
+      setxmlviewer9fe8d((pre:any)=>({...pre,isDisabled:disabled}));
+      setdivider_bottom6920d((pre:any)=>({...pre,isDisabled:disabled}));
+      setcancel_btn5e840((pre:any)=>({...pre,isDisabled:disabled}));
+},[tran_data_group84f25Props?.isDisabled, tran_data_group84f25Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -249,12 +290,20 @@ const Grouptran_data_group = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['settran_data_group84f25'] = settran_data_group84f25Props,
         codeStates['divider_top'] = divider_topf46a0,
         codeStates['setdivider_top'] = setdivider_topf46a0,
+        codeStates['divider_topf46a0'] = divider_topf46a0Props,
+        codeStates['setdivider_topf46a0'] = setdivider_topf46a0Props,
         codeStates['xmlviewer'] = xmlviewer9fe8d,
         codeStates['setxmlviewer'] = setxmlviewer9fe8d,
+        codeStates['xmlviewer9fe8d'] = xmlviewer9fe8dProps,
+        codeStates['setxmlviewer9fe8d'] = setxmlviewer9fe8dProps,
         codeStates['divider_bottom'] = divider_bottom6920d,
         codeStates['setdivider_bottom'] = setdivider_bottom6920d,
+        codeStates['divider_bottom6920d'] = divider_bottom6920dProps,
+        codeStates['setdivider_bottom6920d'] = setdivider_bottom6920dProps,
         codeStates['cancel_btn'] = cancel_btn5e840,
         codeStates['setcancel_btn'] = setcancel_btn5e840,
+        codeStates['cancel_btn5e840'] = cancel_btn5e840Props,
+        codeStates['setcancel_btn5e840'] = setcancel_btn5e840Props,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

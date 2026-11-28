@@ -37,6 +37,8 @@ const Groupdynamicactionsubgroup = ({lockedData={},setLockedData,primaryTableDat
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -158,6 +160,7 @@ const Groupdynamicactionsubgroup = ({lockedData={},setLockedData,primaryTableDat
   const {dynamicactionsubgroupa58e6, setdynamicactionsubgroupa58e6}= useContext(TotalContext) as TotalContextProps;
   const {dynamicactionsubgroupa58e6Props, setdynamicactionsubgroupa58e6Props}= useContext(TotalContext) as TotalContextProps;
   const {op_financial_submit_btna4ae6, setop_financial_submit_btna4ae6}= useContext(TotalContext) as TotalContextProps;
+  const {op_financial_submit_btna4ae6Props, setop_financial_submit_btna4ae6Props}= useContext(TotalContext) as TotalContextProps;
   const {ip_financial_tab_header60896, setip_financial_tab_header60896}= useContext(TotalContext) as TotalContextProps;
   const {ip_financial_tab_header60896Props, setip_financial_tab_header60896Props}= useContext(TotalContext) as TotalContextProps;
   const {ip_simulator_sub_groupa1dc8, setip_simulator_sub_groupa1dc8}= useContext(TotalContext) as TotalContextProps;
@@ -273,6 +276,8 @@ const Groupdynamicactionsubgroup = ({lockedData={},setLockedData,primaryTableDat
         codeStates['setdynamicactionsubgroupa58e6'] = setdynamicactionsubgroupa58e6Props,
         codeStates['op_financial_submit_btn'] = op_financial_submit_btna4ae6,
         codeStates['setop_financial_submit_btn'] = setop_financial_submit_btna4ae6,
+        codeStates['op_financial_submit_btna4ae6'] = op_financial_submit_btna4ae6Props,
+        codeStates['setop_financial_submit_btna4ae6'] = setop_financial_submit_btna4ae6Props,
         codeStates['ip_financial_tab_header'] = ip_financial_tab_header60896,
         codeStates['setip_financial_tab_header'] = setip_financial_tab_header60896,
         codeStates['ip_financial_tab_header60896'] = ip_financial_tab_header60896Props,
@@ -342,6 +347,27 @@ const Groupdynamicactionsubgroup = ({lockedData={},setLockedData,primaryTableDat
     } 
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(dynamicactionsubgroupa58e6Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setdynamicactionsubgroupa58e6Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setop_financial_submit_btna4ae6((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = dynamicactionsubgroupa58e6Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = dynamicactionsubgroupa58e6Props?.isDisabled === true;
+      setop_financial_submit_btna4ae6((pre:any)=>({...pre,isDisabled:disabled}));
+},[dynamicactionsubgroupa58e6Props?.isDisabled, dynamicactionsubgroupa58e6Props?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "b1b1956f09734bbbaf11c308362a58e6");
@@ -404,6 +430,8 @@ const Groupdynamicactionsubgroup = ({lockedData={},setLockedData,primaryTableDat
         codeStates['setdynamicactionsubgroupa58e6'] = setdynamicactionsubgroupa58e6Props,
         codeStates['op_financial_submit_btn'] = op_financial_submit_btna4ae6,
         codeStates['setop_financial_submit_btn'] = setop_financial_submit_btna4ae6,
+        codeStates['op_financial_submit_btna4ae6'] = op_financial_submit_btna4ae6Props,
+        codeStates['setop_financial_submit_btna4ae6'] = setop_financial_submit_btna4ae6Props,
         codeStates['ip_financial_tab_header'] = ip_financial_tab_header60896,
         codeStates['setip_financial_tab_header'] = setip_financial_tab_header60896,
         codeStates['ip_financial_tab_header60896'] = ip_financial_tab_header60896Props,

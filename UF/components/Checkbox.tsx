@@ -152,7 +152,7 @@ export const Checkbox: React.FC<CheckboxProps> = ({
       </div>
       {content && (
         <span
-          className={`${direction === "RTL" ? "mr-2" : "ml-2"} ${getLabelThemeClasses()} overflow-hidden text-ellipsis whitespace-nowrap flex-shrink`}
+          className={`${direction === "RTL" ? "mr-2" : "ml-2"} ${getLabelThemeClasses()} overflow-hidden text-ellipsis whitespace-nowrap flex-shrink ${className}`}
         >
           {content}
         </span>

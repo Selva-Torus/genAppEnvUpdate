@@ -40,6 +40,8 @@ const Groupcancelrequestcamt055subgroup = ({lockedData={},setLockedData,primaryT
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -114,9 +116,13 @@ const Groupcancelrequestcamt055subgroup = ({lockedData={},setLockedData,primaryT
   const {cancelrequestcamt055subgroup5ac44, setcancelrequestcamt055subgroup5ac44}= useContext(TotalContext) as TotalContextProps;
   const {cancelrequestcamt055subgroup5ac44Props, setcancelrequestcamt055subgroup5ac44Props}= useContext(TotalContext) as TotalContextProps;
   const {tran_date5d7c0, settran_date5d7c0}= useContext(TotalContext) as TotalContextProps;
+  const {tran_date5d7c0Props, settran_date5d7c0Props}= useContext(TotalContext) as TotalContextProps;
   const {message_code5df7d, setmessage_code5df7d}= useContext(TotalContext) as TotalContextProps;
+  const {message_code5df7dProps, setmessage_code5df7dProps}= useContext(TotalContext) as TotalContextProps;
   const {cancel_reason1d34e, setcancel_reason1d34e}= useContext(TotalContext) as TotalContextProps;
+  const {cancel_reason1d34eProps, setcancel_reason1d34eProps}= useContext(TotalContext) as TotalContextProps;
   const {reason_description5420a, setreason_description5420a}= useContext(TotalContext) as TotalContextProps;
+  const {reason_description5420aProps, setreason_description5420aProps}= useContext(TotalContext) as TotalContextProps;
   const {cancelrequestcamt055dynamicactions2a75a, setcancelrequestcamt055dynamicactions2a75a}= useContext(TotalContext) as TotalContextProps;
   const {cancelrequestcamt055dynamicactions2a75aProps, setcancelrequestcamt055dynamicactions2a75aProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
@@ -216,12 +222,20 @@ const Groupcancelrequestcamt055subgroup = ({lockedData={},setLockedData,primaryT
         codeStates['setcancelrequestcamt055subgroup5ac44'] = setcancelrequestcamt055subgroup5ac44Props,
         codeStates['tran_date'] = tran_date5d7c0,
         codeStates['settran_date'] = settran_date5d7c0,
+        codeStates['tran_date5d7c0'] = tran_date5d7c0Props,
+        codeStates['settran_date5d7c0'] = settran_date5d7c0Props,
         codeStates['message_code'] = message_code5df7d,
         codeStates['setmessage_code'] = setmessage_code5df7d,
+        codeStates['message_code5df7d'] = message_code5df7dProps,
+        codeStates['setmessage_code5df7d'] = setmessage_code5df7dProps,
         codeStates['cancel_reason'] = cancel_reason1d34e,
         codeStates['setcancel_reason'] = setcancel_reason1d34e,
+        codeStates['cancel_reason1d34e'] = cancel_reason1d34eProps,
+        codeStates['setcancel_reason1d34e'] = setcancel_reason1d34eProps,
         codeStates['reason_description'] = reason_description5420a,
         codeStates['setreason_description'] = setreason_description5420a,
+        codeStates['reason_description5420a'] = reason_description5420aProps,
+        codeStates['setreason_description5420a'] = setreason_description5420aProps,
         codeStates['cancelrequestcamt055dynamicactions'] = cancelrequestcamt055dynamicactions2a75a,
         codeStates['setcancelrequestcamt055dynamicactions'] = setcancelrequestcamt055dynamicactions2a75a,
         codeStates['cancelrequestcamt055dynamicactions2a75a'] = cancelrequestcamt055dynamicactions2a75aProps,
@@ -230,6 +244,33 @@ const Groupcancelrequestcamt055subgroup = ({lockedData={},setLockedData,primaryT
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(cancelrequestcamt055subgroup5ac44Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setcancelrequestcamt055subgroup5ac44Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       settran_date5d7c0((pre:any)=>({...pre,isDisabled:null}));
+       setmessage_code5df7d((pre:any)=>({...pre,isDisabled:null}));
+       setcancel_reason1d34e((pre:any)=>({...pre,isDisabled:null}));
+       setreason_description5420a((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = cancelrequestcamt055subgroup5ac44Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = cancelrequestcamt055subgroup5ac44Props?.isDisabled === true;
+      settran_date5d7c0((pre:any)=>({...pre,isDisabled:disabled}));
+      setmessage_code5df7d((pre:any)=>({...pre,isDisabled:disabled}));
+      setcancel_reason1d34e((pre:any)=>({...pre,isDisabled:disabled}));
+      setreason_description5420a((pre:any)=>({...pre,isDisabled:disabled}));
+},[cancelrequestcamt055subgroup5ac44Props?.isDisabled, cancelrequestcamt055subgroup5ac44Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -273,12 +314,20 @@ const Groupcancelrequestcamt055subgroup = ({lockedData={},setLockedData,primaryT
         codeStates['setcancelrequestcamt055subgroup5ac44'] = setcancelrequestcamt055subgroup5ac44Props,
         codeStates['tran_date'] = tran_date5d7c0,
         codeStates['settran_date'] = settran_date5d7c0,
+        codeStates['tran_date5d7c0'] = tran_date5d7c0Props,
+        codeStates['settran_date5d7c0'] = settran_date5d7c0Props,
         codeStates['message_code'] = message_code5df7d,
         codeStates['setmessage_code'] = setmessage_code5df7d,
+        codeStates['message_code5df7d'] = message_code5df7dProps,
+        codeStates['setmessage_code5df7d'] = setmessage_code5df7dProps,
         codeStates['cancel_reason'] = cancel_reason1d34e,
         codeStates['setcancel_reason'] = setcancel_reason1d34e,
+        codeStates['cancel_reason1d34e'] = cancel_reason1d34eProps,
+        codeStates['setcancel_reason1d34e'] = setcancel_reason1d34eProps,
         codeStates['reason_description'] = reason_description5420a,
         codeStates['setreason_description'] = setreason_description5420a,
+        codeStates['reason_description5420a'] = reason_description5420aProps,
+        codeStates['setreason_description5420a'] = setreason_description5420aProps,
         codeStates['cancelrequestcamt055dynamicactions'] = cancelrequestcamt055dynamicactions2a75a,
         codeStates['setcancelrequestcamt055dynamicactions'] = setcancelrequestcamt055dynamicactions2a75a,
         codeStates['cancelrequestcamt055dynamicactions2a75a'] = cancelrequestcamt055dynamicactions2a75aProps,

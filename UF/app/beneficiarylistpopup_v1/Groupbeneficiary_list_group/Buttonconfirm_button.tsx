@@ -252,11 +252,15 @@ const Buttonconfirm_button = ({ lockedData, setLockedData, tableData, setTableDa
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (confirm_button246d5?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!confirm_button246d5?.trigger) return;
+      if(confirm_button246d5?.trigger){
       setconfirm_button246d5((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[confirm_button246d5?.trigger])
 

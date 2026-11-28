@@ -39,6 +39,8 @@ const Grouptotal_value_group = ({lockedData={},setLockedData,primaryTableData={}
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -139,8 +141,11 @@ const Grouptotal_value_group = ({lockedData={},setLockedData,primaryTableData={}
   const {total_value_group9d783, settotal_value_group9d783}= useContext(TotalContext) as TotalContextProps;
   const {total_value_group9d783Props, settotal_value_group9d783Props}= useContext(TotalContext) as TotalContextProps;
   const {total_value_icon16d5d, settotal_value_icon16d5d}= useContext(TotalContext) as TotalContextProps;
+  const {total_value_icon16d5dProps, settotal_value_icon16d5dProps}= useContext(TotalContext) as TotalContextProps;
   const {total_value_labeld1dce, settotal_value_labeld1dce}= useContext(TotalContext) as TotalContextProps;
+  const {total_value_labeld1dceProps, settotal_value_labeld1dceProps}= useContext(TotalContext) as TotalContextProps;
   const {total_amount94c0b, settotal_amount94c0b}= useContext(TotalContext) as TotalContextProps;
+  const {total_amount94c0bProps, settotal_amount94c0bProps}= useContext(TotalContext) as TotalContextProps;
   const {online_offline_processing_group7ad24, setonline_offline_processing_group7ad24}= useContext(TotalContext) as TotalContextProps;
   const {online_offline_processing_group7ad24Props, setonline_offline_processing_group7ad24Props}= useContext(TotalContext) as TotalContextProps;
   const {line_chart_group61ee8, setline_chart_group61ee8}= useContext(TotalContext) as TotalContextProps;
@@ -254,10 +259,16 @@ const Grouptotal_value_group = ({lockedData={},setLockedData,primaryTableData={}
         codeStates['settotal_value_group9d783'] = settotal_value_group9d783Props,
         codeStates['total_value_icon'] = total_value_icon16d5d,
         codeStates['settotal_value_icon'] = settotal_value_icon16d5d,
+        codeStates['total_value_icon16d5d'] = total_value_icon16d5dProps,
+        codeStates['settotal_value_icon16d5d'] = settotal_value_icon16d5dProps,
         codeStates['total_value_label'] = total_value_labeld1dce,
         codeStates['settotal_value_label'] = settotal_value_labeld1dce,
+        codeStates['total_value_labeld1dce'] = total_value_labeld1dceProps,
+        codeStates['settotal_value_labeld1dce'] = settotal_value_labeld1dceProps,
         codeStates['total_amount'] = total_amount94c0b,
         codeStates['settotal_amount'] = settotal_amount94c0b,
+        codeStates['total_amount94c0b'] = total_amount94c0bProps,
+        codeStates['settotal_amount94c0b'] = settotal_amount94c0bProps,
         codeStates['online_offline_processing_group'] = online_offline_processing_group7ad24,
         codeStates['setonline_offline_processing_group'] = setonline_offline_processing_group7ad24,
         codeStates['online_offline_processing_group7ad24'] = online_offline_processing_group7ad24Props,
@@ -282,6 +293,31 @@ const Grouptotal_value_group = ({lockedData={},setLockedData,primaryTableData={}
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(total_value_group9d783Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    settotal_value_group9d783Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       settotal_value_icon16d5d((pre:any)=>({...pre,isDisabled:null}));
+       settotal_value_labeld1dce((pre:any)=>({...pre,isDisabled:null}));
+       settotal_amount94c0b((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = total_value_group9d783Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = total_value_group9d783Props?.isDisabled === true;
+      settotal_value_icon16d5d((pre:any)=>({...pre,isDisabled:disabled}));
+      settotal_value_labeld1dce((pre:any)=>({...pre,isDisabled:disabled}));
+      settotal_amount94c0b((pre:any)=>({...pre,isDisabled:disabled}));
+},[total_value_group9d783Props?.isDisabled, total_value_group9d783Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -341,10 +377,16 @@ const Grouptotal_value_group = ({lockedData={},setLockedData,primaryTableData={}
         codeStates['settotal_value_group9d783'] = settotal_value_group9d783Props,
         codeStates['total_value_icon'] = total_value_icon16d5d,
         codeStates['settotal_value_icon'] = settotal_value_icon16d5d,
+        codeStates['total_value_icon16d5d'] = total_value_icon16d5dProps,
+        codeStates['settotal_value_icon16d5d'] = settotal_value_icon16d5dProps,
         codeStates['total_value_label'] = total_value_labeld1dce,
         codeStates['settotal_value_label'] = settotal_value_labeld1dce,
+        codeStates['total_value_labeld1dce'] = total_value_labeld1dceProps,
+        codeStates['settotal_value_labeld1dce'] = settotal_value_labeld1dceProps,
         codeStates['total_amount'] = total_amount94c0b,
         codeStates['settotal_amount'] = settotal_amount94c0b,
+        codeStates['total_amount94c0b'] = total_amount94c0bProps,
+        codeStates['settotal_amount94c0b'] = settotal_amount94c0bProps,
         codeStates['online_offline_processing_group'] = online_offline_processing_group7ad24,
         codeStates['setonline_offline_processing_group'] = setonline_offline_processing_group7ad24,
         codeStates['online_offline_processing_group7ad24'] = online_offline_processing_group7ad24Props,

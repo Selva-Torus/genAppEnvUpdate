@@ -284,11 +284,15 @@ const Buttonapply_special_rate_process_reject = ({ lockedData, setLockedData, ta
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (apply_special_rate_process_reject934bd?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!apply_special_rate_process_reject934bd?.trigger) return;
+      if(apply_special_rate_process_reject934bd?.trigger){
       setapply_special_rate_process_reject934bd((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[apply_special_rate_process_reject934bd?.trigger])
 
@@ -1114,6 +1118,7 @@ const Buttonapply_special_rate_process_reject = ({ lockedData, setLockedData, ta
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

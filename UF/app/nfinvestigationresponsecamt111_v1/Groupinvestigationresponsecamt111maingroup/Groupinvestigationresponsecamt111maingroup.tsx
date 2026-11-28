@@ -39,6 +39,8 @@ const Groupinvestigationresponsecamt111maingroup = ({lockedData={},setLockedData
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -107,6 +109,7 @@ const Groupinvestigationresponsecamt111maingroup = ({lockedData={},setLockedData
   const {investigationresponsecamt111dynamicactionsceeed, setinvestigationresponsecamt111dynamicactionsceeed}= useContext(TotalContext) as TotalContextProps;
   const {investigationresponsecamt111dynamicactionsceeedProps, setinvestigationresponsecamt111dynamicactionsceeedProps}= useContext(TotalContext) as TotalContextProps;
   const {customwidgetab151, setcustomwidgetab151}= useContext(TotalContext) as TotalContextProps;
+  const {customwidgetab151Props, setcustomwidgetab151Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -198,10 +201,37 @@ const Groupinvestigationresponsecamt111maingroup = ({lockedData={},setLockedData
         codeStates['setinvestigationresponsecamt111dynamicactionsceeed'] = setinvestigationresponsecamt111dynamicactionsceeedProps,
         codeStates['customwidget'] = customwidgetab151,
         codeStates['setcustomwidget'] = setcustomwidgetab151,
+        codeStates['customwidgetab151'] = customwidgetab151Props,
+        codeStates['setcustomwidgetab151'] = setcustomwidgetab151Props,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(investigationresponsecamt111maingroup058ecProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setinvestigationresponsecamt111maingroup058ecProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setinvestigationresponsecamt111subgroupafab5((pre:any)=>({...pre,isDisabled:null}));
+       setinvestigationresponsecamt111dynamicactionsceeed((pre:any)=>({...pre,isDisabled:null}));
+       setcustomwidgetab151((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = investigationresponsecamt111maingroup058ecProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = investigationresponsecamt111maingroup058ecProps?.isDisabled === true;
+      setinvestigationresponsecamt111subgroupafab5((pre:any)=>({...pre,isDisabled:disabled}));
+      setinvestigationresponsecamt111dynamicactionsceeed((pre:any)=>({...pre,isDisabled:disabled}));
+      setcustomwidgetab151((pre:any)=>({...pre,isDisabled:disabled}));
+},[investigationresponsecamt111maingroup058ecProps?.isDisabled, investigationresponsecamt111maingroup058ecProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -249,6 +279,8 @@ const Groupinvestigationresponsecamt111maingroup = ({lockedData={},setLockedData
         codeStates['setinvestigationresponsecamt111dynamicactionsceeed'] = setinvestigationresponsecamt111dynamicactionsceeedProps,
         codeStates['customwidget'] = customwidgetab151,
         codeStates['setcustomwidget'] = setcustomwidgetab151,
+        codeStates['customwidgetab151'] = customwidgetab151Props,
+        codeStates['setcustomwidgetab151'] = setcustomwidgetab151Props,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

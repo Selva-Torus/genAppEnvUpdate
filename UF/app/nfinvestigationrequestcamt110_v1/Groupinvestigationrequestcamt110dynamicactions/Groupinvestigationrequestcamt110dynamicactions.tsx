@@ -40,6 +40,8 @@ const Groupinvestigationrequestcamt110dynamicactions = ({lockedData={},setLocked
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -114,9 +116,13 @@ const Groupinvestigationrequestcamt110dynamicactions = ({lockedData={},setLocked
   const {investigationrequestcamt110dynamicactionsbfdc2, setinvestigationrequestcamt110dynamicactionsbfdc2}= useContext(TotalContext) as TotalContextProps;
   const {investigationrequestcamt110dynamicactionsbfdc2Props, setinvestigationrequestcamt110dynamicactionsbfdc2Props}= useContext(TotalContext) as TotalContextProps;
   const {invesreqcamt110_closee3b00, setinvesreqcamt110_closee3b00}= useContext(TotalContext) as TotalContextProps;
+  const {invesreqcamt110_closee3b00Props, setinvesreqcamt110_closee3b00Props}= useContext(TotalContext) as TotalContextProps;
   const {invesreqcamt110_reject5b353, setinvesreqcamt110_reject5b353}= useContext(TotalContext) as TotalContextProps;
+  const {invesreqcamt110_reject5b353Props, setinvesreqcamt110_reject5b353Props}= useContext(TotalContext) as TotalContextProps;
   const {invesreqcamt110_approve727ff, setinvesreqcamt110_approve727ff}= useContext(TotalContext) as TotalContextProps;
+  const {invesreqcamt110_approve727ffProps, setinvesreqcamt110_approve727ffProps}= useContext(TotalContext) as TotalContextProps;
   const {invesreqcamt110_save86b45, setinvesreqcamt110_save86b45}= useContext(TotalContext) as TotalContextProps;
+  const {invesreqcamt110_save86b45Props, setinvesreqcamt110_save86b45Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -214,16 +220,51 @@ const Groupinvestigationrequestcamt110dynamicactions = ({lockedData={},setLocked
         codeStates['setinvestigationrequestcamt110dynamicactionsbfdc2'] = setinvestigationrequestcamt110dynamicactionsbfdc2Props,
         codeStates['invesreqcamt110_close'] = invesreqcamt110_closee3b00,
         codeStates['setinvesreqcamt110_close'] = setinvesreqcamt110_closee3b00,
+        codeStates['invesreqcamt110_closee3b00'] = invesreqcamt110_closee3b00Props,
+        codeStates['setinvesreqcamt110_closee3b00'] = setinvesreqcamt110_closee3b00Props,
         codeStates['invesreqcamt110_reject'] = invesreqcamt110_reject5b353,
         codeStates['setinvesreqcamt110_reject'] = setinvesreqcamt110_reject5b353,
+        codeStates['invesreqcamt110_reject5b353'] = invesreqcamt110_reject5b353Props,
+        codeStates['setinvesreqcamt110_reject5b353'] = setinvesreqcamt110_reject5b353Props,
         codeStates['invesreqcamt110_approve'] = invesreqcamt110_approve727ff,
         codeStates['setinvesreqcamt110_approve'] = setinvesreqcamt110_approve727ff,
+        codeStates['invesreqcamt110_approve727ff'] = invesreqcamt110_approve727ffProps,
+        codeStates['setinvesreqcamt110_approve727ff'] = setinvesreqcamt110_approve727ffProps,
         codeStates['invesreqcamt110_save'] = invesreqcamt110_save86b45,
         codeStates['setinvesreqcamt110_save'] = setinvesreqcamt110_save86b45,
+        codeStates['invesreqcamt110_save86b45'] = invesreqcamt110_save86b45Props,
+        codeStates['setinvesreqcamt110_save86b45'] = setinvesreqcamt110_save86b45Props,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(investigationrequestcamt110dynamicactionsbfdc2Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setinvestigationrequestcamt110dynamicactionsbfdc2Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setinvesreqcamt110_closee3b00((pre:any)=>({...pre,isDisabled:null}));
+       setinvesreqcamt110_reject5b353((pre:any)=>({...pre,isDisabled:null}));
+       setinvesreqcamt110_approve727ff((pre:any)=>({...pre,isDisabled:null}));
+       setinvesreqcamt110_save86b45((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = investigationrequestcamt110dynamicactionsbfdc2Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = investigationrequestcamt110dynamicactionsbfdc2Props?.isDisabled === true;
+      setinvesreqcamt110_closee3b00((pre:any)=>({...pre,isDisabled:disabled}));
+      setinvesreqcamt110_reject5b353((pre:any)=>({...pre,isDisabled:disabled}));
+      setinvesreqcamt110_approve727ff((pre:any)=>({...pre,isDisabled:disabled}));
+      setinvesreqcamt110_save86b45((pre:any)=>({...pre,isDisabled:disabled}));
+},[investigationrequestcamt110dynamicactionsbfdc2Props?.isDisabled, investigationrequestcamt110dynamicactionsbfdc2Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -271,12 +312,20 @@ const Groupinvestigationrequestcamt110dynamicactions = ({lockedData={},setLocked
         codeStates['setinvestigationrequestcamt110dynamicactionsbfdc2'] = setinvestigationrequestcamt110dynamicactionsbfdc2Props,
         codeStates['invesreqcamt110_close'] = invesreqcamt110_closee3b00,
         codeStates['setinvesreqcamt110_close'] = setinvesreqcamt110_closee3b00,
+        codeStates['invesreqcamt110_closee3b00'] = invesreqcamt110_closee3b00Props,
+        codeStates['setinvesreqcamt110_closee3b00'] = setinvesreqcamt110_closee3b00Props,
         codeStates['invesreqcamt110_reject'] = invesreqcamt110_reject5b353,
         codeStates['setinvesreqcamt110_reject'] = setinvesreqcamt110_reject5b353,
+        codeStates['invesreqcamt110_reject5b353'] = invesreqcamt110_reject5b353Props,
+        codeStates['setinvesreqcamt110_reject5b353'] = setinvesreqcamt110_reject5b353Props,
         codeStates['invesreqcamt110_approve'] = invesreqcamt110_approve727ff,
         codeStates['setinvesreqcamt110_approve'] = setinvesreqcamt110_approve727ff,
+        codeStates['invesreqcamt110_approve727ff'] = invesreqcamt110_approve727ffProps,
+        codeStates['setinvesreqcamt110_approve727ff'] = setinvesreqcamt110_approve727ffProps,
         codeStates['invesreqcamt110_save'] = invesreqcamt110_save86b45,
         codeStates['setinvesreqcamt110_save'] = setinvesreqcamt110_save86b45,
+        codeStates['invesreqcamt110_save86b45'] = invesreqcamt110_save86b45Props,
+        codeStates['setinvesreqcamt110_save86b45'] = setinvesreqcamt110_save86b45Props,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

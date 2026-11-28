@@ -37,6 +37,8 @@ const Groupcancel_request_camt055_table = ({lockedData={},setLockedData,primaryT
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -159,17 +161,29 @@ const Groupcancel_request_camt055_table = ({lockedData={},setLockedData,primaryT
   const {cancel_request_camt055_table9e976, setcancel_request_camt055_table9e976}= useContext(TotalContext) as TotalContextProps;
   const {cancel_request_camt055_table9e976Props, setcancel_request_camt055_table9e976Props}= useContext(TotalContext) as TotalContextProps;
   const {channel_name_can_req_camt055f27d8, setchannel_name_can_req_camt055f27d8}= useContext(TotalContext) as TotalContextProps;
+  const {channel_name_can_req_camt055f27d8Props, setchannel_name_can_req_camt055f27d8Props}= useContext(TotalContext) as TotalContextProps;
   const {uuid_can_req_camt0558430a, setuuid_can_req_camt0558430a}= useContext(TotalContext) as TotalContextProps;
+  const {uuid_can_req_camt0558430aProps, setuuid_can_req_camt0558430aProps}= useContext(TotalContext) as TotalContextProps;
   const {dr_account_can_req_camt055050c7, setdr_account_can_req_camt055050c7}= useContext(TotalContext) as TotalContextProps;
+  const {dr_account_can_req_camt055050c7Props, setdr_account_can_req_camt055050c7Props}= useContext(TotalContext) as TotalContextProps;
   const {dr_name_can_req_camt055679dd, setdr_name_can_req_camt055679dd}= useContext(TotalContext) as TotalContextProps;
+  const {dr_name_can_req_camt055679ddProps, setdr_name_can_req_camt055679ddProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_account_can_req_camt0555b65e, setcr_account_can_req_camt0555b65e}= useContext(TotalContext) as TotalContextProps;
+  const {cr_account_can_req_camt0555b65eProps, setcr_account_can_req_camt0555b65eProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_name_can_req_camt055bcc5f, setcr_name_can_req_camt055bcc5f}= useContext(TotalContext) as TotalContextProps;
+  const {cr_name_can_req_camt055bcc5fProps, setcr_name_can_req_camt055bcc5fProps}= useContext(TotalContext) as TotalContextProps;
   const {cr_currency_can_req_camt0556e4f6, setcr_currency_can_req_camt0556e4f6}= useContext(TotalContext) as TotalContextProps;
+  const {cr_currency_can_req_camt0556e4f6Props, setcr_currency_can_req_camt0556e4f6Props}= useContext(TotalContext) as TotalContextProps;
   const {cr_amount_can_req_camt0550e8b4, setcr_amount_can_req_camt0550e8b4}= useContext(TotalContext) as TotalContextProps;
+  const {cr_amount_can_req_camt0550e8b4Props, setcr_amount_can_req_camt0550e8b4Props}= useContext(TotalContext) as TotalContextProps;
   const {cancel_request_camt055_mk_initiate_btn2902f, setcancel_request_camt055_mk_initiate_btn2902f}= useContext(TotalContext) as TotalContextProps;
+  const {cancel_request_camt055_mk_initiate_btn2902fProps, setcancel_request_camt055_mk_initiate_btn2902fProps}= useContext(TotalContext) as TotalContextProps;
   const {cancel_request_camt055_chk_verify_btn42585, setcancel_request_camt055_chk_verify_btn42585}= useContext(TotalContext) as TotalContextProps;
+  const {cancel_request_camt055_chk_verify_btn42585Props, setcancel_request_camt055_chk_verify_btn42585Props}= useContext(TotalContext) as TotalContextProps;
   const {message_code_can_req_camt055532c4, setmessage_code_can_req_camt055532c4}= useContext(TotalContext) as TotalContextProps;
+  const {message_code_can_req_camt055532c4Props, setmessage_code_can_req_camt055532c4Props}= useContext(TotalContext) as TotalContextProps;
   const {tran_date_can_req_camt055ea19b, settran_date_can_req_camt055ea19b}= useContext(TotalContext) as TotalContextProps;
+  const {tran_date_can_req_camt055ea19bProps, settran_date_can_req_camt055ea19bProps}= useContext(TotalContext) as TotalContextProps;
   const {cancel_request_camt055_journey_groupd18a2, setcancel_request_camt055_journey_groupd18a2}= useContext(TotalContext) as TotalContextProps;
   const {cancel_request_camt055_journey_groupd18a2Props, setcancel_request_camt055_journey_groupd18a2Props}= useContext(TotalContext) as TotalContextProps;
   const {inves_req_camt110_tab81869, setinves_req_camt110_tab81869}= useContext(TotalContext) as TotalContextProps;
@@ -351,6 +365,49 @@ const Groupcancel_request_camt055_table = ({lockedData={},setLockedData,primaryT
   //////////////
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(cancel_request_camt055_table9e976Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setcancel_request_camt055_table9e976Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setchannel_name_can_req_camt055f27d8((pre:any)=>({...pre,isDisabled:null}));
+       setuuid_can_req_camt0558430a((pre:any)=>({...pre,isDisabled:null}));
+       setdr_account_can_req_camt055050c7((pre:any)=>({...pre,isDisabled:null}));
+       setdr_name_can_req_camt055679dd((pre:any)=>({...pre,isDisabled:null}));
+       setcr_account_can_req_camt0555b65e((pre:any)=>({...pre,isDisabled:null}));
+       setcr_name_can_req_camt055bcc5f((pre:any)=>({...pre,isDisabled:null}));
+       setcr_currency_can_req_camt0556e4f6((pre:any)=>({...pre,isDisabled:null}));
+       setcr_amount_can_req_camt0550e8b4((pre:any)=>({...pre,isDisabled:null}));
+       setcancel_request_camt055_mk_initiate_btn2902f((pre:any)=>({...pre,isDisabled:null}));
+       setcancel_request_camt055_chk_verify_btn42585((pre:any)=>({...pre,isDisabled:null}));
+       setmessage_code_can_req_camt055532c4((pre:any)=>({...pre,isDisabled:null}));
+       settran_date_can_req_camt055ea19b((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = cancel_request_camt055_table9e976Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = cancel_request_camt055_table9e976Props?.isDisabled === true;
+      setchannel_name_can_req_camt055f27d8((pre:any)=>({...pre,isDisabled:disabled}));
+      setuuid_can_req_camt0558430a((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_account_can_req_camt055050c7((pre:any)=>({...pre,isDisabled:disabled}));
+      setdr_name_can_req_camt055679dd((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_account_can_req_camt0555b65e((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_name_can_req_camt055bcc5f((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_currency_can_req_camt0556e4f6((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_amount_can_req_camt0550e8b4((pre:any)=>({...pre,isDisabled:disabled}));
+      setcancel_request_camt055_mk_initiate_btn2902f((pre:any)=>({...pre,isDisabled:disabled}));
+      setcancel_request_camt055_chk_verify_btn42585((pre:any)=>({...pre,isDisabled:disabled}));
+      setmessage_code_can_req_camt055532c4((pre:any)=>({...pre,isDisabled:disabled}));
+      settran_date_can_req_camt055ea19b((pre:any)=>({...pre,isDisabled:disabled}));
+},[cancel_request_camt055_table9e976Props?.isDisabled, cancel_request_camt055_table9e976Props?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "153e79bf7820e18f32009096e809e976");
@@ -413,28 +470,52 @@ const Groupcancel_request_camt055_table = ({lockedData={},setLockedData,primaryT
         codeStates['setcancel_request_camt055_table9e976'] = setcancel_request_camt055_table9e976Props,
         codeStates['channel_name_can_req_camt055'] = channel_name_can_req_camt055f27d8,
         codeStates['setchannel_name_can_req_camt055'] = setchannel_name_can_req_camt055f27d8,
+        codeStates['channel_name_can_req_camt055f27d8'] = channel_name_can_req_camt055f27d8Props,
+        codeStates['setchannel_name_can_req_camt055f27d8'] = setchannel_name_can_req_camt055f27d8Props,
         codeStates['uuid_can_req_camt055'] = uuid_can_req_camt0558430a,
         codeStates['setuuid_can_req_camt055'] = setuuid_can_req_camt0558430a,
+        codeStates['uuid_can_req_camt0558430a'] = uuid_can_req_camt0558430aProps,
+        codeStates['setuuid_can_req_camt0558430a'] = setuuid_can_req_camt0558430aProps,
         codeStates['dr_account_can_req_camt055'] = dr_account_can_req_camt055050c7,
         codeStates['setdr_account_can_req_camt055'] = setdr_account_can_req_camt055050c7,
+        codeStates['dr_account_can_req_camt055050c7'] = dr_account_can_req_camt055050c7Props,
+        codeStates['setdr_account_can_req_camt055050c7'] = setdr_account_can_req_camt055050c7Props,
         codeStates['dr_name_can_req_camt055'] = dr_name_can_req_camt055679dd,
         codeStates['setdr_name_can_req_camt055'] = setdr_name_can_req_camt055679dd,
+        codeStates['dr_name_can_req_camt055679dd'] = dr_name_can_req_camt055679ddProps,
+        codeStates['setdr_name_can_req_camt055679dd'] = setdr_name_can_req_camt055679ddProps,
         codeStates['cr_account_can_req_camt055'] = cr_account_can_req_camt0555b65e,
         codeStates['setcr_account_can_req_camt055'] = setcr_account_can_req_camt0555b65e,
+        codeStates['cr_account_can_req_camt0555b65e'] = cr_account_can_req_camt0555b65eProps,
+        codeStates['setcr_account_can_req_camt0555b65e'] = setcr_account_can_req_camt0555b65eProps,
         codeStates['cr_name_can_req_camt055'] = cr_name_can_req_camt055bcc5f,
         codeStates['setcr_name_can_req_camt055'] = setcr_name_can_req_camt055bcc5f,
+        codeStates['cr_name_can_req_camt055bcc5f'] = cr_name_can_req_camt055bcc5fProps,
+        codeStates['setcr_name_can_req_camt055bcc5f'] = setcr_name_can_req_camt055bcc5fProps,
         codeStates['cr_currency_can_req_camt055'] = cr_currency_can_req_camt0556e4f6,
         codeStates['setcr_currency_can_req_camt055'] = setcr_currency_can_req_camt0556e4f6,
+        codeStates['cr_currency_can_req_camt0556e4f6'] = cr_currency_can_req_camt0556e4f6Props,
+        codeStates['setcr_currency_can_req_camt0556e4f6'] = setcr_currency_can_req_camt0556e4f6Props,
         codeStates['cr_amount_can_req_camt055'] = cr_amount_can_req_camt0550e8b4,
         codeStates['setcr_amount_can_req_camt055'] = setcr_amount_can_req_camt0550e8b4,
+        codeStates['cr_amount_can_req_camt0550e8b4'] = cr_amount_can_req_camt0550e8b4Props,
+        codeStates['setcr_amount_can_req_camt0550e8b4'] = setcr_amount_can_req_camt0550e8b4Props,
         codeStates['cancel_request_camt055_mk_initiate_btn'] = cancel_request_camt055_mk_initiate_btn2902f,
         codeStates['setcancel_request_camt055_mk_initiate_btn'] = setcancel_request_camt055_mk_initiate_btn2902f,
+        codeStates['cancel_request_camt055_mk_initiate_btn2902f'] = cancel_request_camt055_mk_initiate_btn2902fProps,
+        codeStates['setcancel_request_camt055_mk_initiate_btn2902f'] = setcancel_request_camt055_mk_initiate_btn2902fProps,
         codeStates['cancel_request_camt055_chk_verify_btn'] = cancel_request_camt055_chk_verify_btn42585,
         codeStates['setcancel_request_camt055_chk_verify_btn'] = setcancel_request_camt055_chk_verify_btn42585,
+        codeStates['cancel_request_camt055_chk_verify_btn42585'] = cancel_request_camt055_chk_verify_btn42585Props,
+        codeStates['setcancel_request_camt055_chk_verify_btn42585'] = setcancel_request_camt055_chk_verify_btn42585Props,
         codeStates['message_code_can_req_camt055'] = message_code_can_req_camt055532c4,
         codeStates['setmessage_code_can_req_camt055'] = setmessage_code_can_req_camt055532c4,
+        codeStates['message_code_can_req_camt055532c4'] = message_code_can_req_camt055532c4Props,
+        codeStates['setmessage_code_can_req_camt055532c4'] = setmessage_code_can_req_camt055532c4Props,
         codeStates['tran_date_can_req_camt055'] = tran_date_can_req_camt055ea19b,
         codeStates['settran_date_can_req_camt055'] = settran_date_can_req_camt055ea19b,
+        codeStates['tran_date_can_req_camt055ea19b'] = tran_date_can_req_camt055ea19bProps,
+        codeStates['settran_date_can_req_camt055ea19b'] = settran_date_can_req_camt055ea19bProps,
         codeStates['cancel_request_camt055_journey_group'] = cancel_request_camt055_journey_groupd18a2,
         codeStates['setcancel_request_camt055_journey_group'] = setcancel_request_camt055_journey_groupd18a2,
         codeStates['cancel_request_camt055_journey_groupd18a2'] = cancel_request_camt055_journey_groupd18a2Props,

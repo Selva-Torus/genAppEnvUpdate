@@ -44,6 +44,8 @@ const Grouppayment_info_group = ({lockedData={},setLockedData,primaryTableData={
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -122,6 +124,7 @@ const Grouppayment_info_group = ({lockedData={},setLockedData,primaryTableData={
   const {payment_info_group1bac9, setpayment_info_group1bac9}= useContext(TotalContext) as TotalContextProps;
   const {payment_info_group1bac9Props, setpayment_info_group1bac9Props}= useContext(TotalContext) as TotalContextProps;
   const {payment_info_text_label47b13, setpayment_info_text_label47b13}= useContext(TotalContext) as TotalContextProps;
+  const {payment_info_text_label47b13Props, setpayment_info_text_label47b13Props}= useContext(TotalContext) as TotalContextProps;
   const {midynamicactions3b39d, setmidynamicactions3b39d}= useContext(TotalContext) as TotalContextProps;
   const {midynamicactions3b39dProps, setmidynamicactions3b39dProps}= useContext(TotalContext) as TotalContextProps;
   const {general_info_groupc83e6, setgeneral_info_groupc83e6}= useContext(TotalContext) as TotalContextProps;
@@ -135,6 +138,7 @@ const Grouppayment_info_group = ({lockedData={},setLockedData,primaryTableData={
   const {add_info_groupe8dc6, setadd_info_groupe8dc6}= useContext(TotalContext) as TotalContextProps;
   const {add_info_groupe8dc6Props, setadd_info_groupe8dc6Props}= useContext(TotalContext) as TotalContextProps;
   const {customwidget02697, setcustomwidget02697}= useContext(TotalContext) as TotalContextProps;
+  const {customwidget02697Props, setcustomwidget02697Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -268,6 +272,8 @@ const Grouppayment_info_group = ({lockedData={},setLockedData,primaryTableData={
         codeStates['setpayment_info_group1bac9'] = setpayment_info_group1bac9Props,
         codeStates['payment_info_text_label'] = payment_info_text_label47b13,
         codeStates['setpayment_info_text_label'] = setpayment_info_text_label47b13,
+        codeStates['payment_info_text_label47b13'] = payment_info_text_label47b13Props,
+        codeStates['setpayment_info_text_label47b13'] = setpayment_info_text_label47b13Props,
         codeStates['midynamicactions'] = midynamicactions3b39d,
         codeStates['setmidynamicactions'] = setmidynamicactions3b39d,
         codeStates['midynamicactions3b39d'] = midynamicactions3b39dProps,
@@ -294,10 +300,47 @@ const Grouppayment_info_group = ({lockedData={},setLockedData,primaryTableData={
         codeStates['setadd_info_groupe8dc6'] = setadd_info_groupe8dc6Props,
         codeStates['customwidget'] = customwidget02697,
         codeStates['setcustomwidget'] = setcustomwidget02697,
+        codeStates['customwidget02697'] = customwidget02697Props,
+        codeStates['setcustomwidget02697'] = setcustomwidget02697Props,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(payment_info_group1bac9Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setpayment_info_group1bac9Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setpayment_info_text_label47b13((pre:any)=>({...pre,isDisabled:null}));
+       setmidynamicactions3b39d((pre:any)=>({...pre,isDisabled:null}));
+       setgeneral_info_groupc83e6((pre:any)=>({...pre,isDisabled:null}));
+       setdbtr_info_group4e8ea((pre:any)=>({...pre,isDisabled:null}));
+       setcr_info_groupb01e8((pre:any)=>({...pre,isDisabled:null}));
+       setchrg_info_group76ab0((pre:any)=>({...pre,isDisabled:null}));
+       setadd_info_groupe8dc6((pre:any)=>({...pre,isDisabled:null}));
+       setcustomwidget02697((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = payment_info_group1bac9Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = payment_info_group1bac9Props?.isDisabled === true;
+      setpayment_info_text_label47b13((pre:any)=>({...pre,isDisabled:disabled}));
+      setmidynamicactions3b39d((pre:any)=>({...pre,isDisabled:disabled}));
+      setgeneral_info_groupc83e6((pre:any)=>({...pre,isDisabled:disabled}));
+      setdbtr_info_group4e8ea((pre:any)=>({...pre,isDisabled:disabled}));
+      setcr_info_groupb01e8((pre:any)=>({...pre,isDisabled:disabled}));
+      setchrg_info_group76ab0((pre:any)=>({...pre,isDisabled:disabled}));
+      setadd_info_groupe8dc6((pre:any)=>({...pre,isDisabled:disabled}));
+      setcustomwidget02697((pre:any)=>({...pre,isDisabled:disabled}));
+},[payment_info_group1bac9Props?.isDisabled, payment_info_group1bac9Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -337,6 +380,8 @@ const Grouppayment_info_group = ({lockedData={},setLockedData,primaryTableData={
         codeStates['setpayment_info_group1bac9'] = setpayment_info_group1bac9Props,
         codeStates['payment_info_text_label'] = payment_info_text_label47b13,
         codeStates['setpayment_info_text_label'] = setpayment_info_text_label47b13,
+        codeStates['payment_info_text_label47b13'] = payment_info_text_label47b13Props,
+        codeStates['setpayment_info_text_label47b13'] = setpayment_info_text_label47b13Props,
         codeStates['midynamicactions'] = midynamicactions3b39d,
         codeStates['setmidynamicactions'] = setmidynamicactions3b39d,
         codeStates['midynamicactions3b39d'] = midynamicactions3b39dProps,
@@ -363,6 +408,8 @@ const Grouppayment_info_group = ({lockedData={},setLockedData,primaryTableData={
         codeStates['setadd_info_groupe8dc6'] = setadd_info_groupe8dc6Props,
         codeStates['customwidget'] = customwidget02697,
         codeStates['setcustomwidget'] = setcustomwidget02697,
+        codeStates['customwidget02697'] = customwidget02697Props,
+        codeStates['setcustomwidget02697'] = setcustomwidget02697Props,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

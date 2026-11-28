@@ -42,6 +42,8 @@ const Groupop_camt110_simulator_sub_group = ({lockedData={},setLockedData,primar
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -185,11 +187,17 @@ const Groupop_camt110_simulator_sub_group = ({lockedData={},setLockedData,primar
   const {op_camt110_simulator_sub_group6f9ed, setop_camt110_simulator_sub_group6f9ed}= useContext(TotalContext) as TotalContextProps;
   const {op_camt110_simulator_sub_group6f9edProps, setop_camt110_simulator_sub_group6f9edProps}= useContext(TotalContext) as TotalContextProps;
   const {op_110_productcodec2128, setop_110_productcodec2128}= useContext(TotalContext) as TotalContextProps;
+  const {op_110_productcodec2128Props, setop_110_productcodec2128Props}= useContext(TotalContext) as TotalContextProps;
   const {op_110_message_type8876c, setop_110_message_type8876c}= useContext(TotalContext) as TotalContextProps;
+  const {op_110_message_type8876cProps, setop_110_message_type8876cProps}= useContext(TotalContext) as TotalContextProps;
   const {op_110_date89cec, setop_110_date89cec}= useContext(TotalContext) as TotalContextProps;
+  const {op_110_date89cecProps, setop_110_date89cecProps}= useContext(TotalContext) as TotalContextProps;
   const {op_110_uuid82718, setop_110_uuid82718}= useContext(TotalContext) as TotalContextProps;
+  const {op_110_uuid82718Props, setop_110_uuid82718Props}= useContext(TotalContext) as TotalContextProps;
   const {op_110_request_type2c432, setop_110_request_type2c432}= useContext(TotalContext) as TotalContextProps;
+  const {op_110_request_type2c432Props, setop_110_request_type2c432Props}= useContext(TotalContext) as TotalContextProps;
   const {op_110_request_reason6d6fa, setop_110_request_reason6d6fa}= useContext(TotalContext) as TotalContextProps;
+  const {op_110_request_reason6d6faProps, setop_110_request_reason6d6faProps}= useContext(TotalContext) as TotalContextProps;
   const {op_110_dynamicactionmaingroup4acc0, setop_110_dynamicactionmaingroup4acc0}= useContext(TotalContext) as TotalContextProps;
   const {op_110_dynamicactionmaingroup4acc0Props, setop_110_dynamicactionmaingroup4acc0Props}= useContext(TotalContext) as TotalContextProps;
   const {op_110_dynamicactionsubgroup56a89, setop_110_dynamicactionsubgroup56a89}= useContext(TotalContext) as TotalContextProps;
@@ -371,16 +379,28 @@ const Groupop_camt110_simulator_sub_group = ({lockedData={},setLockedData,primar
         codeStates['setop_camt110_simulator_sub_group6f9ed'] = setop_camt110_simulator_sub_group6f9edProps,
         codeStates['op_110_productcode'] = op_110_productcodec2128,
         codeStates['setop_110_productcode'] = setop_110_productcodec2128,
+        codeStates['op_110_productcodec2128'] = op_110_productcodec2128Props,
+        codeStates['setop_110_productcodec2128'] = setop_110_productcodec2128Props,
         codeStates['op_110_message_type'] = op_110_message_type8876c,
         codeStates['setop_110_message_type'] = setop_110_message_type8876c,
+        codeStates['op_110_message_type8876c'] = op_110_message_type8876cProps,
+        codeStates['setop_110_message_type8876c'] = setop_110_message_type8876cProps,
         codeStates['op_110_date'] = op_110_date89cec,
         codeStates['setop_110_date'] = setop_110_date89cec,
+        codeStates['op_110_date89cec'] = op_110_date89cecProps,
+        codeStates['setop_110_date89cec'] = setop_110_date89cecProps,
         codeStates['op_110_uuid'] = op_110_uuid82718,
         codeStates['setop_110_uuid'] = setop_110_uuid82718,
+        codeStates['op_110_uuid82718'] = op_110_uuid82718Props,
+        codeStates['setop_110_uuid82718'] = setop_110_uuid82718Props,
         codeStates['op_110_request_type'] = op_110_request_type2c432,
         codeStates['setop_110_request_type'] = setop_110_request_type2c432,
+        codeStates['op_110_request_type2c432'] = op_110_request_type2c432Props,
+        codeStates['setop_110_request_type2c432'] = setop_110_request_type2c432Props,
         codeStates['op_110_request_reason'] = op_110_request_reason6d6fa,
         codeStates['setop_110_request_reason'] = setop_110_request_reason6d6fa,
+        codeStates['op_110_request_reason6d6fa'] = op_110_request_reason6d6faProps,
+        codeStates['setop_110_request_reason6d6fa'] = setop_110_request_reason6d6faProps,
         codeStates['op_110_dynamicactionmaingroup'] = op_110_dynamicactionmaingroup4acc0,
         codeStates['setop_110_dynamicactionmaingroup'] = setop_110_dynamicactionmaingroup4acc0,
         codeStates['op_110_dynamicactionmaingroup4acc0'] = op_110_dynamicactionmaingroup4acc0Props,
@@ -425,6 +445,37 @@ const Groupop_camt110_simulator_sub_group = ({lockedData={},setLockedData,primar
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(op_camt110_simulator_sub_group6f9edProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setop_camt110_simulator_sub_group6f9edProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setop_110_productcodec2128((pre:any)=>({...pre,isDisabled:null}));
+       setop_110_message_type8876c((pre:any)=>({...pre,isDisabled:null}));
+       setop_110_date89cec((pre:any)=>({...pre,isDisabled:null}));
+       setop_110_uuid82718((pre:any)=>({...pre,isDisabled:null}));
+       setop_110_request_type2c432((pre:any)=>({...pre,isDisabled:null}));
+       setop_110_request_reason6d6fa((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = op_camt110_simulator_sub_group6f9edProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = op_camt110_simulator_sub_group6f9edProps?.isDisabled === true;
+      setop_110_productcodec2128((pre:any)=>({...pre,isDisabled:disabled}));
+      setop_110_message_type8876c((pre:any)=>({...pre,isDisabled:disabled}));
+      setop_110_date89cec((pre:any)=>({...pre,isDisabled:disabled}));
+      setop_110_uuid82718((pre:any)=>({...pre,isDisabled:disabled}));
+      setop_110_request_type2c432((pre:any)=>({...pre,isDisabled:disabled}));
+      setop_110_request_reason6d6fa((pre:any)=>({...pre,isDisabled:disabled}));
+},[op_camt110_simulator_sub_group6f9edProps?.isDisabled, op_camt110_simulator_sub_group6f9edProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -512,16 +563,28 @@ const Groupop_camt110_simulator_sub_group = ({lockedData={},setLockedData,primar
         codeStates['setop_camt110_simulator_sub_group6f9ed'] = setop_camt110_simulator_sub_group6f9edProps,
         codeStates['op_110_productcode'] = op_110_productcodec2128,
         codeStates['setop_110_productcode'] = setop_110_productcodec2128,
+        codeStates['op_110_productcodec2128'] = op_110_productcodec2128Props,
+        codeStates['setop_110_productcodec2128'] = setop_110_productcodec2128Props,
         codeStates['op_110_message_type'] = op_110_message_type8876c,
         codeStates['setop_110_message_type'] = setop_110_message_type8876c,
+        codeStates['op_110_message_type8876c'] = op_110_message_type8876cProps,
+        codeStates['setop_110_message_type8876c'] = setop_110_message_type8876cProps,
         codeStates['op_110_date'] = op_110_date89cec,
         codeStates['setop_110_date'] = setop_110_date89cec,
+        codeStates['op_110_date89cec'] = op_110_date89cecProps,
+        codeStates['setop_110_date89cec'] = setop_110_date89cecProps,
         codeStates['op_110_uuid'] = op_110_uuid82718,
         codeStates['setop_110_uuid'] = setop_110_uuid82718,
+        codeStates['op_110_uuid82718'] = op_110_uuid82718Props,
+        codeStates['setop_110_uuid82718'] = setop_110_uuid82718Props,
         codeStates['op_110_request_type'] = op_110_request_type2c432,
         codeStates['setop_110_request_type'] = setop_110_request_type2c432,
+        codeStates['op_110_request_type2c432'] = op_110_request_type2c432Props,
+        codeStates['setop_110_request_type2c432'] = setop_110_request_type2c432Props,
         codeStates['op_110_request_reason'] = op_110_request_reason6d6fa,
         codeStates['setop_110_request_reason'] = setop_110_request_reason6d6fa,
+        codeStates['op_110_request_reason6d6fa'] = op_110_request_reason6d6faProps,
+        codeStates['setop_110_request_reason6d6fa'] = setop_110_request_reason6d6faProps,
         codeStates['op_110_dynamicactionmaingroup'] = op_110_dynamicactionmaingroup4acc0,
         codeStates['setop_110_dynamicactionmaingroup'] = setop_110_dynamicactionmaingroup4acc0,
         codeStates['op_110_dynamicactionmaingroup4acc0'] = op_110_dynamicactionmaingroup4acc0Props,

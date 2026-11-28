@@ -40,6 +40,8 @@ const Groupreturndynamicactions = ({lockedData={},setLockedData,primaryTableData
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -114,9 +116,13 @@ const Groupreturndynamicactions = ({lockedData={},setLockedData,primaryTableData
   const {returndynamicactionsc7672, setreturndynamicactionsc7672}= useContext(TotalContext) as TotalContextProps;
   const {returndynamicactionsc7672Props, setreturndynamicactionsc7672Props}= useContext(TotalContext) as TotalContextProps;
   const {tech_return_approve71c38, settech_return_approve71c38}= useContext(TotalContext) as TotalContextProps;
+  const {tech_return_approve71c38Props, settech_return_approve71c38Props}= useContext(TotalContext) as TotalContextProps;
   const {tech_return_closefec09, settech_return_closefec09}= useContext(TotalContext) as TotalContextProps;
+  const {tech_return_closefec09Props, settech_return_closefec09Props}= useContext(TotalContext) as TotalContextProps;
   const {tech_return_reject676d0, settech_return_reject676d0}= useContext(TotalContext) as TotalContextProps;
+  const {tech_return_reject676d0Props, settech_return_reject676d0Props}= useContext(TotalContext) as TotalContextProps;
   const {tech_return_savea3f06, settech_return_savea3f06}= useContext(TotalContext) as TotalContextProps;
+  const {tech_return_savea3f06Props, settech_return_savea3f06Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -214,16 +220,51 @@ const Groupreturndynamicactions = ({lockedData={},setLockedData,primaryTableData
         codeStates['setreturndynamicactionsc7672'] = setreturndynamicactionsc7672Props,
         codeStates['tech_return_approve'] = tech_return_approve71c38,
         codeStates['settech_return_approve'] = settech_return_approve71c38,
+        codeStates['tech_return_approve71c38'] = tech_return_approve71c38Props,
+        codeStates['settech_return_approve71c38'] = settech_return_approve71c38Props,
         codeStates['tech_return_close'] = tech_return_closefec09,
         codeStates['settech_return_close'] = settech_return_closefec09,
+        codeStates['tech_return_closefec09'] = tech_return_closefec09Props,
+        codeStates['settech_return_closefec09'] = settech_return_closefec09Props,
         codeStates['tech_return_reject'] = tech_return_reject676d0,
         codeStates['settech_return_reject'] = settech_return_reject676d0,
+        codeStates['tech_return_reject676d0'] = tech_return_reject676d0Props,
+        codeStates['settech_return_reject676d0'] = settech_return_reject676d0Props,
         codeStates['tech_return_save'] = tech_return_savea3f06,
         codeStates['settech_return_save'] = settech_return_savea3f06,
+        codeStates['tech_return_savea3f06'] = tech_return_savea3f06Props,
+        codeStates['settech_return_savea3f06'] = settech_return_savea3f06Props,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(returndynamicactionsc7672Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setreturndynamicactionsc7672Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       settech_return_approve71c38((pre:any)=>({...pre,isDisabled:null}));
+       settech_return_closefec09((pre:any)=>({...pre,isDisabled:null}));
+       settech_return_reject676d0((pre:any)=>({...pre,isDisabled:null}));
+       settech_return_savea3f06((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = returndynamicactionsc7672Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = returndynamicactionsc7672Props?.isDisabled === true;
+      settech_return_approve71c38((pre:any)=>({...pre,isDisabled:disabled}));
+      settech_return_closefec09((pre:any)=>({...pre,isDisabled:disabled}));
+      settech_return_reject676d0((pre:any)=>({...pre,isDisabled:disabled}));
+      settech_return_savea3f06((pre:any)=>({...pre,isDisabled:disabled}));
+},[returndynamicactionsc7672Props?.isDisabled, returndynamicactionsc7672Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -271,12 +312,20 @@ const Groupreturndynamicactions = ({lockedData={},setLockedData,primaryTableData
         codeStates['setreturndynamicactionsc7672'] = setreturndynamicactionsc7672Props,
         codeStates['tech_return_approve'] = tech_return_approve71c38,
         codeStates['settech_return_approve'] = settech_return_approve71c38,
+        codeStates['tech_return_approve71c38'] = tech_return_approve71c38Props,
+        codeStates['settech_return_approve71c38'] = settech_return_approve71c38Props,
         codeStates['tech_return_close'] = tech_return_closefec09,
         codeStates['settech_return_close'] = settech_return_closefec09,
+        codeStates['tech_return_closefec09'] = tech_return_closefec09Props,
+        codeStates['settech_return_closefec09'] = settech_return_closefec09Props,
         codeStates['tech_return_reject'] = tech_return_reject676d0,
         codeStates['settech_return_reject'] = settech_return_reject676d0,
+        codeStates['tech_return_reject676d0'] = tech_return_reject676d0Props,
+        codeStates['settech_return_reject676d0'] = settech_return_reject676d0Props,
         codeStates['tech_return_save'] = tech_return_savea3f06,
         codeStates['settech_return_save'] = settech_return_savea3f06,
+        codeStates['tech_return_savea3f06'] = tech_return_savea3f06Props,
+        codeStates['settech_return_savea3f06'] = settech_return_savea3f06Props,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

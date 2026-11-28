@@ -203,6 +203,18 @@ const Buttonopr_pending_chk_op_appl_spl_rate_verfiy = ({ mainData,lockedData,set
   const {revised_debit_amount6130b, setrevised_debit_amount6130b}= useContext(TotalContext) as TotalContextProps;
   //////////////
 
+  const pendingAutoSearch = useRef(false);
+
+  // keep update group state in ref to access latest state value
+  const operational_pending_table0a253Ref = useRef(operational_pending_table0a253);
+  useEffect(() => {
+    operational_pending_table0a253Ref.current = operational_pending_table0a253;
+    if(pendingAutoSearch.current){
+      pendingAutoSearch.current = false;
+      handleClick();
+    }
+  }, [operational_pending_table0a253]);
+
 
   const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
   let customCode:any;
@@ -415,15 +427,39 @@ const Buttonopr_pending_chk_op_appl_spl_rate_verfiy = ({ mainData,lockedData,set
 
   useEffect(()=>{
     handleMapper();
-    eventBus.on("triggerButton", (id:any) => {
+    const handler = (id:any) => {
       if (id === "opr_pending_chk_op_appl_spl_rate_verfiy592a5") {
         handleClick();
       }
-    });
+    };
+    eventBus.on("triggerButton", handler);
+    eventBus.emit("buttonReady", "opr_pending_chk_op_appl_spl_rate_verfiy592a5");
+    return () => {
+      eventBus.off("triggerButton", handler);
+    };
   },[currentToken,memoryVariables])
+
+
+  useEffect(()=>{
+    if (!opr_pending_chk_op_appl_spl_rate_verfiy592a5?.trigger) return;
+      if(opr_pending_chk_op_appl_spl_rate_verfiy592a5?.trigger){
+      setopr_pending_chk_op_appl_spl_rate_verfiy592a5((prev:any) => ({...prev, trigger: false}));
+      (async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
+    }
+  },[opr_pending_chk_op_appl_spl_rate_verfiy592a5?.trigger])
 
   useEffect(()=>{
     setShowProfileAsModalOpen2(false)
+    if(opr_pending_chk_op_appl_spl_rate_verfiy592a5?.refresh){
+    (async()=>{
+      await handleMapper();
+      pendingAutoSearch.current = true;
+    })();
+    }
   },[opr_pending_chk_op_appl_spl_rate_verfiy592a5?.refresh])
 
 

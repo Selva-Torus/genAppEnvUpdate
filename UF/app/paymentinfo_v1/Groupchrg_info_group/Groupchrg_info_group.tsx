@@ -41,6 +41,8 @@ const Groupchrg_info_group = ({lockedData={},setLockedData,primaryTableData={},t
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -141,10 +143,15 @@ const Groupchrg_info_group = ({lockedData={},setLockedData,primaryTableData={},t
   const {chrg_info_group76ab0, setchrg_info_group76ab0}= useContext(TotalContext) as TotalContextProps;
   const {chrg_info_group76ab0Props, setchrg_info_group76ab0Props}= useContext(TotalContext) as TotalContextProps;
   const {chrg_info_text_labelf2fb3, setchrg_info_text_labelf2fb3}= useContext(TotalContext) as TotalContextProps;
+  const {chrg_info_text_labelf2fb3Props, setchrg_info_text_labelf2fb3Props}= useContext(TotalContext) as TotalContextProps;
   const {charge_type63052, setcharge_type63052}= useContext(TotalContext) as TotalContextProps;
+  const {charge_type63052Props, setcharge_type63052Props}= useContext(TotalContext) as TotalContextProps;
   const {charge_amount44ea6, setcharge_amount44ea6}= useContext(TotalContext) as TotalContextProps;
+  const {charge_amount44ea6Props, setcharge_amount44ea6Props}= useContext(TotalContext) as TotalContextProps;
   const {correspondent_chargeff14a, setcorrespondent_chargeff14a}= useContext(TotalContext) as TotalContextProps;
+  const {correspondent_chargeff14aProps, setcorrespondent_chargeff14aProps}= useContext(TotalContext) as TotalContextProps;
   const {bank_chargeb33d7, setbank_chargeb33d7}= useContext(TotalContext) as TotalContextProps;
+  const {bank_chargeb33d7Props, setbank_chargeb33d7Props}= useContext(TotalContext) as TotalContextProps;
   const {add_info_groupe8dc6, setadd_info_groupe8dc6}= useContext(TotalContext) as TotalContextProps;
   const {add_info_groupe8dc6Props, setadd_info_groupe8dc6Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
@@ -270,14 +277,24 @@ const Groupchrg_info_group = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['setchrg_info_group76ab0'] = setchrg_info_group76ab0Props,
         codeStates['chrg_info_text_label'] = chrg_info_text_labelf2fb3,
         codeStates['setchrg_info_text_label'] = setchrg_info_text_labelf2fb3,
+        codeStates['chrg_info_text_labelf2fb3'] = chrg_info_text_labelf2fb3Props,
+        codeStates['setchrg_info_text_labelf2fb3'] = setchrg_info_text_labelf2fb3Props,
         codeStates['charge_type'] = charge_type63052,
         codeStates['setcharge_type'] = setcharge_type63052,
+        codeStates['charge_type63052'] = charge_type63052Props,
+        codeStates['setcharge_type63052'] = setcharge_type63052Props,
         codeStates['charge_amount'] = charge_amount44ea6,
         codeStates['setcharge_amount'] = setcharge_amount44ea6,
+        codeStates['charge_amount44ea6'] = charge_amount44ea6Props,
+        codeStates['setcharge_amount44ea6'] = setcharge_amount44ea6Props,
         codeStates['correspondent_charge'] = correspondent_chargeff14a,
         codeStates['setcorrespondent_charge'] = setcorrespondent_chargeff14a,
+        codeStates['correspondent_chargeff14a'] = correspondent_chargeff14aProps,
+        codeStates['setcorrespondent_chargeff14a'] = setcorrespondent_chargeff14aProps,
         codeStates['bank_charge'] = bank_chargeb33d7,
         codeStates['setbank_charge'] = setbank_chargeb33d7,
+        codeStates['bank_chargeb33d7'] = bank_chargeb33d7Props,
+        codeStates['setbank_chargeb33d7'] = setbank_chargeb33d7Props,
         codeStates['add_info_group'] = add_info_groupe8dc6,
         codeStates['setadd_info_group'] = setadd_info_groupe8dc6,
         codeStates['add_info_groupe8dc6'] = add_info_groupe8dc6Props,
@@ -286,6 +303,35 @@ const Groupchrg_info_group = ({lockedData={},setLockedData,primaryTableData={},t
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(chrg_info_group76ab0Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setchrg_info_group76ab0Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setchrg_info_text_labelf2fb3((pre:any)=>({...pre,isDisabled:null}));
+       setcharge_type63052((pre:any)=>({...pre,isDisabled:null}));
+       setcharge_amount44ea6((pre:any)=>({...pre,isDisabled:null}));
+       setcorrespondent_chargeff14a((pre:any)=>({...pre,isDisabled:null}));
+       setbank_chargeb33d7((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = chrg_info_group76ab0Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = chrg_info_group76ab0Props?.isDisabled === true;
+      setchrg_info_text_labelf2fb3((pre:any)=>({...pre,isDisabled:disabled}));
+      setcharge_type63052((pre:any)=>({...pre,isDisabled:disabled}));
+      setcharge_amount44ea6((pre:any)=>({...pre,isDisabled:disabled}));
+      setcorrespondent_chargeff14a((pre:any)=>({...pre,isDisabled:disabled}));
+      setbank_chargeb33d7((pre:any)=>({...pre,isDisabled:disabled}));
+},[chrg_info_group76ab0Props?.isDisabled, chrg_info_group76ab0Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -345,14 +391,24 @@ const Groupchrg_info_group = ({lockedData={},setLockedData,primaryTableData={},t
         codeStates['setchrg_info_group76ab0'] = setchrg_info_group76ab0Props,
         codeStates['chrg_info_text_label'] = chrg_info_text_labelf2fb3,
         codeStates['setchrg_info_text_label'] = setchrg_info_text_labelf2fb3,
+        codeStates['chrg_info_text_labelf2fb3'] = chrg_info_text_labelf2fb3Props,
+        codeStates['setchrg_info_text_labelf2fb3'] = setchrg_info_text_labelf2fb3Props,
         codeStates['charge_type'] = charge_type63052,
         codeStates['setcharge_type'] = setcharge_type63052,
+        codeStates['charge_type63052'] = charge_type63052Props,
+        codeStates['setcharge_type63052'] = setcharge_type63052Props,
         codeStates['charge_amount'] = charge_amount44ea6,
         codeStates['setcharge_amount'] = setcharge_amount44ea6,
+        codeStates['charge_amount44ea6'] = charge_amount44ea6Props,
+        codeStates['setcharge_amount44ea6'] = setcharge_amount44ea6Props,
         codeStates['correspondent_charge'] = correspondent_chargeff14a,
         codeStates['setcorrespondent_charge'] = setcorrespondent_chargeff14a,
+        codeStates['correspondent_chargeff14a'] = correspondent_chargeff14aProps,
+        codeStates['setcorrespondent_chargeff14a'] = setcorrespondent_chargeff14aProps,
         codeStates['bank_charge'] = bank_chargeb33d7,
         codeStates['setbank_charge'] = setbank_chargeb33d7,
+        codeStates['bank_chargeb33d7'] = bank_chargeb33d7Props,
+        codeStates['setbank_chargeb33d7'] = setbank_chargeb33d7Props,
         codeStates['add_info_group'] = add_info_groupe8dc6,
         codeStates['setadd_info_group'] = setadd_info_groupe8dc6,
         codeStates['add_info_groupe8dc6'] = add_info_groupe8dc6Props,

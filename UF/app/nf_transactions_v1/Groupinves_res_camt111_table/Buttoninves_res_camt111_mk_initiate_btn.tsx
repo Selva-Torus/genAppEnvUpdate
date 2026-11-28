@@ -163,6 +163,18 @@ const Buttoninves_res_camt111_mk_initiate_btn = ({ mainData,lockedData,setLocked
   const {reason_descriptiond33de, setreason_descriptiond33de}= useContext(TotalContext) as TotalContextProps;
   //////////////
 
+  const pendingAutoSearch = useRef(false);
+
+  // keep update group state in ref to access latest state value
+  const inves_res_camt111_table0f401Ref = useRef(inves_res_camt111_table0f401);
+  useEffect(() => {
+    inves_res_camt111_table0f401Ref.current = inves_res_camt111_table0f401;
+    if(pendingAutoSearch.current){
+      pendingAutoSearch.current = false;
+      handleClick();
+    }
+  }, [inves_res_camt111_table0f401]);
+
 
   const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
   let customCode:any;
@@ -295,15 +307,39 @@ const Buttoninves_res_camt111_mk_initiate_btn = ({ mainData,lockedData,setLocked
 
   useEffect(()=>{
     handleMapper();
-    eventBus.on("triggerButton", (id:any) => {
+    const handler = (id:any) => {
       if (id === "inves_res_camt111_mk_initiate_btn47e33") {
         handleClick();
       }
-    });
+    };
+    eventBus.on("triggerButton", handler);
+    eventBus.emit("buttonReady", "inves_res_camt111_mk_initiate_btn47e33");
+    return () => {
+      eventBus.off("triggerButton", handler);
+    };
   },[currentToken,memoryVariables])
+
+
+  useEffect(()=>{
+    if (!inves_res_camt111_mk_initiate_btn47e33?.trigger) return;
+      if(inves_res_camt111_mk_initiate_btn47e33?.trigger){
+      setinves_res_camt111_mk_initiate_btn47e33((prev:any) => ({...prev, trigger: false}));
+      (async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
+    }
+  },[inves_res_camt111_mk_initiate_btn47e33?.trigger])
 
   useEffect(()=>{
     setShowProfileAsModalOpen2(false)
+    if(inves_res_camt111_mk_initiate_btn47e33?.refresh){
+    (async()=>{
+      await handleMapper();
+      pendingAutoSearch.current = true;
+    })();
+    }
   },[inves_res_camt111_mk_initiate_btn47e33?.refresh])
 
 

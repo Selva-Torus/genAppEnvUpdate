@@ -284,11 +284,15 @@ const Buttoncancelrequestcamt055_save = ({ lockedData, setLockedData, tableData,
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (cancelrequestcamt055_save46cc8?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!cancelrequestcamt055_save46cc8?.trigger) return;
+      if(cancelrequestcamt055_save46cc8?.trigger){
       setcancelrequestcamt055_save46cc8((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[cancelrequestcamt055_save46cc8?.trigger])
 
@@ -1114,6 +1118,7 @@ const Buttoncancelrequestcamt055_save = ({ lockedData, setLockedData, tableData,
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

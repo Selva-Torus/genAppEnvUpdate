@@ -307,11 +307,15 @@ const Buttoncancel = ({ lockedData, setLockedData, tableData, setTableData, prim
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (cancel242e6?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!cancel242e6?.trigger) return;
+      if(cancel242e6?.trigger){
       setcancel242e6((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[cancel242e6?.trigger])
 

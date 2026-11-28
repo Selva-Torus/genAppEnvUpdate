@@ -41,12 +41,36 @@ const EMPTY_MIGRATION = '-- This is an empty migration.';
 // concatenate the arguments unescaped.
 const PRISMA_CLI = require.resolve('prisma/build/index.js');
 
+/**
+ * Prisma treats the `schema` query parameter of the datasource URL as the default
+ * schema and leaves it out of the DDL: with `DATABASE_URL=...?schema=ct005_vpp`
+ * (as deployed) every `"ct005_vpp"."table"` comes out as a bare `"table"`, while a
+ * URL without it (a local run that never loads .env) keeps the prefix. The diff is
+ * datamodel-to-datamodel and never connects, so drop the parameter for the Prisma
+ * process and the output is schema qualified wherever it runs.
+ */
+function withoutSchemaParam(url: string | undefined): string | undefined {
+  const q = url?.lastIndexOf('?') ?? -1;
+  if (!url || q < 0) return url;
+  const base = url.slice(0, q);
+  const kept = url
+    .slice(q + 1)
+    .split('&')
+    .filter((p) => p && !/^schema=/i.test(p));
+  return kept.length ? `${base}?${kept.join('&')}` : base;
+}
+
+const PRISMA_ENV: NodeJS.ProcessEnv = {
+  ...process.env,
+  DATABASE_URL: withoutSchemaParam(process.env.DATABASE_URL),
+};
+
 function migrateDiff(from: string[], to: string[]): string {
   // `migrate diff` is read-only; a non-zero exit throws.
   return execFileSync(
     process.execPath,
     [PRISMA_CLI, 'migrate', 'diff', ...from, ...to, '--script'],
-    { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 },
+    { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024, env: PRISMA_ENV },
   );
 }
 

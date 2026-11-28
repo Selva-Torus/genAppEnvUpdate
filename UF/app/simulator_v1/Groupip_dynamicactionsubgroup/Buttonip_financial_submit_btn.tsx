@@ -388,11 +388,15 @@ const Buttonip_financial_submit_btn = ({ lockedData, setLockedData, tableData, s
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (ip_financial_submit_btne9bd8?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!ip_financial_submit_btne9bd8?.trigger) return;
+      if(ip_financial_submit_btne9bd8?.trigger){
       setip_financial_submit_btne9bd8((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[ip_financial_submit_btne9bd8?.trigger])
 

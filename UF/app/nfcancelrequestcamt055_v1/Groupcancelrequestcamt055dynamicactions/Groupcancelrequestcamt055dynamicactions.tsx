@@ -40,6 +40,8 @@ const Groupcancelrequestcamt055dynamicactions = ({lockedData={},setLockedData,pr
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -113,9 +115,13 @@ const Groupcancelrequestcamt055dynamicactions = ({lockedData={},setLockedData,pr
   const {cancelrequestcamt055dynamicactions2a75a, setcancelrequestcamt055dynamicactions2a75a}= useContext(TotalContext) as TotalContextProps;
   const {cancelrequestcamt055dynamicactions2a75aProps, setcancelrequestcamt055dynamicactions2a75aProps}= useContext(TotalContext) as TotalContextProps;
   const {cancelrequestcamt055_closed99be, setcancelrequestcamt055_closed99be}= useContext(TotalContext) as TotalContextProps;
+  const {cancelrequestcamt055_closed99beProps, setcancelrequestcamt055_closed99beProps}= useContext(TotalContext) as TotalContextProps;
   const {cancelrequestcamt055_reject88d84, setcancelrequestcamt055_reject88d84}= useContext(TotalContext) as TotalContextProps;
+  const {cancelrequestcamt055_reject88d84Props, setcancelrequestcamt055_reject88d84Props}= useContext(TotalContext) as TotalContextProps;
   const {cancelrequestcamt055_approve510fd, setcancelrequestcamt055_approve510fd}= useContext(TotalContext) as TotalContextProps;
+  const {cancelrequestcamt055_approve510fdProps, setcancelrequestcamt055_approve510fdProps}= useContext(TotalContext) as TotalContextProps;
   const {cancelrequestcamt055_save46cc8, setcancelrequestcamt055_save46cc8}= useContext(TotalContext) as TotalContextProps;
+  const {cancelrequestcamt055_save46cc8Props, setcancelrequestcamt055_save46cc8Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -213,16 +219,51 @@ const Groupcancelrequestcamt055dynamicactions = ({lockedData={},setLockedData,pr
         codeStates['setcancelrequestcamt055dynamicactions2a75a'] = setcancelrequestcamt055dynamicactions2a75aProps,
         codeStates['cancelrequestcamt055_close'] = cancelrequestcamt055_closed99be,
         codeStates['setcancelrequestcamt055_close'] = setcancelrequestcamt055_closed99be,
+        codeStates['cancelrequestcamt055_closed99be'] = cancelrequestcamt055_closed99beProps,
+        codeStates['setcancelrequestcamt055_closed99be'] = setcancelrequestcamt055_closed99beProps,
         codeStates['cancelrequestcamt055_reject'] = cancelrequestcamt055_reject88d84,
         codeStates['setcancelrequestcamt055_reject'] = setcancelrequestcamt055_reject88d84,
+        codeStates['cancelrequestcamt055_reject88d84'] = cancelrequestcamt055_reject88d84Props,
+        codeStates['setcancelrequestcamt055_reject88d84'] = setcancelrequestcamt055_reject88d84Props,
         codeStates['cancelrequestcamt055_approve'] = cancelrequestcamt055_approve510fd,
         codeStates['setcancelrequestcamt055_approve'] = setcancelrequestcamt055_approve510fd,
+        codeStates['cancelrequestcamt055_approve510fd'] = cancelrequestcamt055_approve510fdProps,
+        codeStates['setcancelrequestcamt055_approve510fd'] = setcancelrequestcamt055_approve510fdProps,
         codeStates['cancelrequestcamt055_save'] = cancelrequestcamt055_save46cc8,
         codeStates['setcancelrequestcamt055_save'] = setcancelrequestcamt055_save46cc8,
+        codeStates['cancelrequestcamt055_save46cc8'] = cancelrequestcamt055_save46cc8Props,
+        codeStates['setcancelrequestcamt055_save46cc8'] = setcancelrequestcamt055_save46cc8Props,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(cancelrequestcamt055dynamicactions2a75aProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setcancelrequestcamt055dynamicactions2a75aProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setcancelrequestcamt055_closed99be((pre:any)=>({...pre,isDisabled:null}));
+       setcancelrequestcamt055_reject88d84((pre:any)=>({...pre,isDisabled:null}));
+       setcancelrequestcamt055_approve510fd((pre:any)=>({...pre,isDisabled:null}));
+       setcancelrequestcamt055_save46cc8((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = cancelrequestcamt055dynamicactions2a75aProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = cancelrequestcamt055dynamicactions2a75aProps?.isDisabled === true;
+      setcancelrequestcamt055_closed99be((pre:any)=>({...pre,isDisabled:disabled}));
+      setcancelrequestcamt055_reject88d84((pre:any)=>({...pre,isDisabled:disabled}));
+      setcancelrequestcamt055_approve510fd((pre:any)=>({...pre,isDisabled:disabled}));
+      setcancelrequestcamt055_save46cc8((pre:any)=>({...pre,isDisabled:disabled}));
+},[cancelrequestcamt055dynamicactions2a75aProps?.isDisabled, cancelrequestcamt055dynamicactions2a75aProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -270,12 +311,20 @@ const Groupcancelrequestcamt055dynamicactions = ({lockedData={},setLockedData,pr
         codeStates['setcancelrequestcamt055dynamicactions2a75a'] = setcancelrequestcamt055dynamicactions2a75aProps,
         codeStates['cancelrequestcamt055_close'] = cancelrequestcamt055_closed99be,
         codeStates['setcancelrequestcamt055_close'] = setcancelrequestcamt055_closed99be,
+        codeStates['cancelrequestcamt055_closed99be'] = cancelrequestcamt055_closed99beProps,
+        codeStates['setcancelrequestcamt055_closed99be'] = setcancelrequestcamt055_closed99beProps,
         codeStates['cancelrequestcamt055_reject'] = cancelrequestcamt055_reject88d84,
         codeStates['setcancelrequestcamt055_reject'] = setcancelrequestcamt055_reject88d84,
+        codeStates['cancelrequestcamt055_reject88d84'] = cancelrequestcamt055_reject88d84Props,
+        codeStates['setcancelrequestcamt055_reject88d84'] = setcancelrequestcamt055_reject88d84Props,
         codeStates['cancelrequestcamt055_approve'] = cancelrequestcamt055_approve510fd,
         codeStates['setcancelrequestcamt055_approve'] = setcancelrequestcamt055_approve510fd,
+        codeStates['cancelrequestcamt055_approve510fd'] = cancelrequestcamt055_approve510fdProps,
+        codeStates['setcancelrequestcamt055_approve510fd'] = setcancelrequestcamt055_approve510fdProps,
         codeStates['cancelrequestcamt055_save'] = cancelrequestcamt055_save46cc8,
         codeStates['setcancelrequestcamt055_save'] = setcancelrequestcamt055_save46cc8,
+        codeStates['cancelrequestcamt055_save46cc8'] = cancelrequestcamt055_save46cc8Props,
+        codeStates['setcancelrequestcamt055_save46cc8'] = setcancelrequestcamt055_save46cc8Props,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

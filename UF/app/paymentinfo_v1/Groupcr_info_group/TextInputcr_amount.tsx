@@ -774,10 +774,7 @@ const TextInputcr_amount = ({lockedData,setLockedData,checkToAdd,setCheckToAdd,r
   ],
   "dfdKey": "CK:CT005:FNGK:AF:FNK:DF-DFD:CATK:GSS:AFGK:SMX:AFK:manualInitiationUIMappingQuery:AFVK:v1:",
   "schemaData": {
-    "type": "number",
-    "format": "double",
-    "x-pg-type": "double precision",
-    "x-expression": "cr_amount"
+    "type": "number"
   },
   "dataType": "number"
 }

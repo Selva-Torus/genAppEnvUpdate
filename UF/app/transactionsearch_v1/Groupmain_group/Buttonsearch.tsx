@@ -115,6 +115,14 @@ const Buttonsearch = ({ lockedData, setLockedData, tableData, setTableData, prim
  /////////////
    //another screen
 
+  const {dfd_transaction_v1Props, setdfd_transaction_v1Props}= useContext(TotalContext) as TotalContextProps;
+  const {dfd_transaction_v1Props, setdfd_transaction_v1Props}= useContext(TotalContext) as TotalContextProps;
+  const {dfd_transaction_v1Props, setdfd_transaction_v1Props}= useContext(TotalContext) as TotalContextProps;
+  const {dfd_transaction_v1Props, setdfd_transaction_v1Props}= useContext(TotalContext) as TotalContextProps;
+  const {dfd_transaction_v1Props, setdfd_transaction_v1Props}= useContext(TotalContext) as TotalContextProps;
+  const {dfd_transaction_v1Props, setdfd_transaction_v1Props}= useContext(TotalContext) as TotalContextProps;
+  const {dfd_transaction_v1Props, setdfd_transaction_v1Props}= useContext(TotalContext) as TotalContextProps;
+  const {dfd_transaction_v1Props, setdfd_transaction_v1Props}= useContext(TotalContext) as TotalContextProps;
   const {main_group9066f, setmain_group9066f}= useContext(TotalContext) as TotalContextProps;
   const {main_group9066fProps, setmain_group9066fProps}= useContext(TotalContext) as TotalContextProps;
   const {top_divider52f90, settop_divider52f90}= useContext(TotalContext) as TotalContextProps;
@@ -297,9 +305,10 @@ const Buttonsearch = ({ lockedData, setLockedData, tableData, setTableData, prim
     useEffect(()=>{
     if (!search0e695?.trigger) return;
       if(search0e695?.trigger){
-      setsearch0e695((prev:any) => ({...prev, trigger: !prev?.trigger}));
+      setsearch0e695((prev:any) => ({...prev, trigger: false}));
 (async()=>{
         await handleMapper();
+        await handleClick()
         pendingAutoSearch.current = true;
       })();
     }
@@ -409,8 +418,8 @@ async function handleSearch0() {
     upId: '',
     refreshFlag: 'Y',
     filterData: filterData,
-    count:paginationData.pageSize,
-    page:paginationData.page
+    count:paginationData.pageSize || 10,
+    page:paginationData.page || 1
   }
   if (encryptionFlagCont) {
     te_refreshBody['dpdKey'] = encryptionDpd
@@ -525,8 +534,8 @@ async function handleSearch1() {
     upId: '',
     refreshFlag: 'Y',
     filterData: filterData,
-    count:paginationData.pageSize,
-    page:paginationData.page
+    count:paginationData.pageSize || 10,
+    page:paginationData.page || 1
   }
   if (encryptionFlagCont) {
     te_refreshBody['dpdKey'] = encryptionDpd
@@ -642,8 +651,8 @@ async function handleSearch2() {
     upId: '',
     refreshFlag: 'Y',
     filterData: filterData,
-    count:paginationData.pageSize,
-    page:paginationData.page
+    count:paginationData.pageSize || 10,
+    page:paginationData.page || 1
   }
   if (encryptionFlagCont) {
     te_refreshBody['dpdKey'] = encryptionDpd
@@ -759,8 +768,8 @@ async function handleSearch3() {
     upId: '',
     refreshFlag: 'Y',
     filterData: filterData,
-    count:paginationData.pageSize,
-    page:paginationData.page
+    count:paginationData.pageSize || 10,
+    page:paginationData.page || 1
   }
   if (encryptionFlagCont) {
     te_refreshBody['dpdKey'] = encryptionDpd
@@ -876,8 +885,8 @@ async function handleSearch4() {
     upId: '',
     refreshFlag: 'Y',
     filterData: filterData,
-    count:paginationData.pageSize,
-    page:paginationData.page
+    count:paginationData.pageSize || 10,
+    page:paginationData.page || 1
   }
   if (encryptionFlagCont) {
     te_refreshBody['dpdKey'] = encryptionDpd
@@ -993,8 +1002,8 @@ async function handleSearch5() {
     upId: '',
     refreshFlag: 'Y',
     filterData: filterData,
-    count:paginationData.pageSize,
-    page:paginationData.page
+    count:paginationData.pageSize || 10,
+    page:paginationData.page || 1
   }
   if (encryptionFlagCont) {
     te_refreshBody['dpdKey'] = encryptionDpd
@@ -1110,8 +1119,8 @@ async function handleSearch6() {
     upId: '',
     refreshFlag: 'Y',
     filterData: filterData,
-    count:paginationData.pageSize,
-    page:paginationData.page
+    count:paginationData.pageSize || 10,
+    page:paginationData.page || 1
   }
   if (encryptionFlagCont) {
     te_refreshBody['dpdKey'] = encryptionDpd
@@ -1228,8 +1237,8 @@ async function handleSearch7() {
     upId: '',
     refreshFlag: 'Y',
     filterData: filterData,
-    count:paginationData.pageSize,
-    page:paginationData.page
+    count:paginationData.pageSize || 10,
+    page:paginationData.page || 1
   }
   if (encryptionFlagCont) {
     te_refreshBody['dpdKey'] = encryptionDpd

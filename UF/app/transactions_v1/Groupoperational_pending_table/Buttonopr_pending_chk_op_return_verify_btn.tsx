@@ -209,6 +209,18 @@ const Buttonopr_pending_chk_op_return_verify_btn = ({ mainData,lockedData,setLoc
   const {applyspecialratedynamicactions8ee48Props, setapplyspecialratedynamicactions8ee48Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
 
+  const pendingAutoSearch = useRef(false);
+
+  // keep update group state in ref to access latest state value
+  const operational_pending_table0a253Ref = useRef(operational_pending_table0a253);
+  useEffect(() => {
+    operational_pending_table0a253Ref.current = operational_pending_table0a253;
+    if(pendingAutoSearch.current){
+      pendingAutoSearch.current = false;
+      handleClick();
+    }
+  }, [operational_pending_table0a253]);
+
 
   const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
   let customCode:any;
@@ -433,15 +445,39 @@ const Buttonopr_pending_chk_op_return_verify_btn = ({ mainData,lockedData,setLoc
 
   useEffect(()=>{
     handleMapper();
-    eventBus.on("triggerButton", (id:any) => {
+    const handler = (id:any) => {
       if (id === "opr_pending_chk_op_return_verify_btne3f5b") {
         handleClick();
       }
-    });
+    };
+    eventBus.on("triggerButton", handler);
+    eventBus.emit("buttonReady", "opr_pending_chk_op_return_verify_btne3f5b");
+    return () => {
+      eventBus.off("triggerButton", handler);
+    };
   },[currentToken,memoryVariables])
+
+
+  useEffect(()=>{
+    if (!opr_pending_chk_op_return_verify_btne3f5b?.trigger) return;
+      if(opr_pending_chk_op_return_verify_btne3f5b?.trigger){
+      setopr_pending_chk_op_return_verify_btne3f5b((prev:any) => ({...prev, trigger: false}));
+      (async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
+    }
+  },[opr_pending_chk_op_return_verify_btne3f5b?.trigger])
 
   useEffect(()=>{
     setShowProfileAsModalOpen2(false)
+    if(opr_pending_chk_op_return_verify_btne3f5b?.refresh){
+    (async()=>{
+      await handleMapper();
+      pendingAutoSearch.current = true;
+    })();
+    }
   },[opr_pending_chk_op_return_verify_btne3f5b?.refresh])
 
 

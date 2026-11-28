@@ -388,11 +388,15 @@ const Buttonop_111_submit_btn = ({ lockedData, setLockedData, tableData, setTabl
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (op_111_submit_btn3f88e?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!op_111_submit_btn3f88e?.trigger) return;
+      if(op_111_submit_btn3f88e?.trigger){
       setop_111_submit_btn3f88e((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[op_111_submit_btn3f88e?.trigger])
 

@@ -42,6 +42,8 @@ const Groupop_simulator_sub_group = ({lockedData={},setLockedData,primaryTableDa
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -167,11 +169,17 @@ const Groupop_simulator_sub_group = ({lockedData={},setLockedData,primaryTableDa
   const {op_simulator_sub_group467ba, setop_simulator_sub_group467ba}= useContext(TotalContext) as TotalContextProps;
   const {op_simulator_sub_group467baProps, setop_simulator_sub_group467baProps}= useContext(TotalContext) as TotalContextProps;
   const {productcode5d3b1, setproductcode5d3b1}= useContext(TotalContext) as TotalContextProps;
+  const {productcode5d3b1Props, setproductcode5d3b1Props}= useContext(TotalContext) as TotalContextProps;
   const {message_type404e3, setmessage_type404e3}= useContext(TotalContext) as TotalContextProps;
+  const {message_type404e3Props, setmessage_type404e3Props}= useContext(TotalContext) as TotalContextProps;
   const {datece158, setdatece158}= useContext(TotalContext) as TotalContextProps;
+  const {datece158Props, setdatece158Props}= useContext(TotalContext) as TotalContextProps;
   const {uuid076a4, setuuid076a4}= useContext(TotalContext) as TotalContextProps;
+  const {uuid076a4Props, setuuid076a4Props}= useContext(TotalContext) as TotalContextProps;
   const {statusa3cf5, setstatusa3cf5}= useContext(TotalContext) as TotalContextProps;
+  const {statusa3cf5Props, setstatusa3cf5Props}= useContext(TotalContext) as TotalContextProps;
   const {reject_reasonc1c38, setreject_reasonc1c38}= useContext(TotalContext) as TotalContextProps;
+  const {reject_reasonc1c38Props, setreject_reasonc1c38Props}= useContext(TotalContext) as TotalContextProps;
   const {customwidgetmaingroupcf43a, setcustomwidgetmaingroupcf43a}= useContext(TotalContext) as TotalContextProps;
   const {customwidgetmaingroupcf43aProps, setcustomwidgetmaingroupcf43aProps}= useContext(TotalContext) as TotalContextProps;
   const {dynamicactionmaingroupd3a78, setdynamicactionmaingroupd3a78}= useContext(TotalContext) as TotalContextProps;
@@ -335,16 +343,28 @@ const Groupop_simulator_sub_group = ({lockedData={},setLockedData,primaryTableDa
         codeStates['setop_simulator_sub_group467ba'] = setop_simulator_sub_group467baProps,
         codeStates['productcode'] = productcode5d3b1,
         codeStates['setproductcode'] = setproductcode5d3b1,
+        codeStates['productcode5d3b1'] = productcode5d3b1Props,
+        codeStates['setproductcode5d3b1'] = setproductcode5d3b1Props,
         codeStates['message_type'] = message_type404e3,
         codeStates['setmessage_type'] = setmessage_type404e3,
+        codeStates['message_type404e3'] = message_type404e3Props,
+        codeStates['setmessage_type404e3'] = setmessage_type404e3Props,
         codeStates['date'] = datece158,
         codeStates['setdate'] = setdatece158,
+        codeStates['datece158'] = datece158Props,
+        codeStates['setdatece158'] = setdatece158Props,
         codeStates['uuid'] = uuid076a4,
         codeStates['setuuid'] = setuuid076a4,
+        codeStates['uuid076a4'] = uuid076a4Props,
+        codeStates['setuuid076a4'] = setuuid076a4Props,
         codeStates['status'] = statusa3cf5,
         codeStates['setstatus'] = setstatusa3cf5,
+        codeStates['statusa3cf5'] = statusa3cf5Props,
+        codeStates['setstatusa3cf5'] = setstatusa3cf5Props,
         codeStates['reject_reason'] = reject_reasonc1c38,
         codeStates['setreject_reason'] = setreject_reasonc1c38,
+        codeStates['reject_reasonc1c38'] = reject_reasonc1c38Props,
+        codeStates['setreject_reasonc1c38'] = setreject_reasonc1c38Props,
         codeStates['customwidgetmaingroup'] = customwidgetmaingroupcf43a,
         codeStates['setcustomwidgetmaingroup'] = setcustomwidgetmaingroupcf43a,
         codeStates['customwidgetmaingroupcf43a'] = customwidgetmaingroupcf43aProps,
@@ -426,6 +446,37 @@ const Groupop_simulator_sub_group = ({lockedData={},setLockedData,primaryTableDa
     } 
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(op_simulator_sub_group467baProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setop_simulator_sub_group467baProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setproductcode5d3b1((pre:any)=>({...pre,isDisabled:null}));
+       setmessage_type404e3((pre:any)=>({...pre,isDisabled:null}));
+       setdatece158((pre:any)=>({...pre,isDisabled:null}));
+       setuuid076a4((pre:any)=>({...pre,isDisabled:null}));
+       setstatusa3cf5((pre:any)=>({...pre,isDisabled:null}));
+       setreject_reasonc1c38((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = op_simulator_sub_group467baProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = op_simulator_sub_group467baProps?.isDisabled === true;
+      setproductcode5d3b1((pre:any)=>({...pre,isDisabled:disabled}));
+      setmessage_type404e3((pre:any)=>({...pre,isDisabled:disabled}));
+      setdatece158((pre:any)=>({...pre,isDisabled:disabled}));
+      setuuid076a4((pre:any)=>({...pre,isDisabled:disabled}));
+      setstatusa3cf5((pre:any)=>({...pre,isDisabled:disabled}));
+      setreject_reasonc1c38((pre:any)=>({...pre,isDisabled:disabled}));
+},[op_simulator_sub_group467baProps?.isDisabled, op_simulator_sub_group467baProps?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "c12ececf58b4449194d69cc71a3467ba");
@@ -476,16 +527,28 @@ const Groupop_simulator_sub_group = ({lockedData={},setLockedData,primaryTableDa
         codeStates['setop_simulator_sub_group467ba'] = setop_simulator_sub_group467baProps,
         codeStates['productcode'] = productcode5d3b1,
         codeStates['setproductcode'] = setproductcode5d3b1,
+        codeStates['productcode5d3b1'] = productcode5d3b1Props,
+        codeStates['setproductcode5d3b1'] = setproductcode5d3b1Props,
         codeStates['message_type'] = message_type404e3,
         codeStates['setmessage_type'] = setmessage_type404e3,
+        codeStates['message_type404e3'] = message_type404e3Props,
+        codeStates['setmessage_type404e3'] = setmessage_type404e3Props,
         codeStates['date'] = datece158,
         codeStates['setdate'] = setdatece158,
+        codeStates['datece158'] = datece158Props,
+        codeStates['setdatece158'] = setdatece158Props,
         codeStates['uuid'] = uuid076a4,
         codeStates['setuuid'] = setuuid076a4,
+        codeStates['uuid076a4'] = uuid076a4Props,
+        codeStates['setuuid076a4'] = setuuid076a4Props,
         codeStates['status'] = statusa3cf5,
         codeStates['setstatus'] = setstatusa3cf5,
+        codeStates['statusa3cf5'] = statusa3cf5Props,
+        codeStates['setstatusa3cf5'] = setstatusa3cf5Props,
         codeStates['reject_reason'] = reject_reasonc1c38,
         codeStates['setreject_reason'] = setreject_reasonc1c38,
+        codeStates['reject_reasonc1c38'] = reject_reasonc1c38Props,
+        codeStates['setreject_reasonc1c38'] = setreject_reasonc1c38Props,
         codeStates['customwidgetmaingroup'] = customwidgetmaingroupcf43a,
         codeStates['setcustomwidgetmaingroup'] = setcustomwidgetmaingroupcf43a,
         codeStates['customwidgetmaingroupcf43a'] = customwidgetmaingroupcf43aProps,

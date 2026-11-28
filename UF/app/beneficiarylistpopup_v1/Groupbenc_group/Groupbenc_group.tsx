@@ -39,6 +39,8 @@ const Groupbenc_group = ({lockedData={},setLockedData,primaryTableData={},tableD
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -109,8 +111,11 @@ const Groupbenc_group = ({lockedData={},setLockedData,primaryTableData={},tableD
   const {benc_groupa95a7, setbenc_groupa95a7}= useContext(TotalContext) as TotalContextProps;
   const {benc_groupa95a7Props, setbenc_groupa95a7Props}= useContext(TotalContext) as TotalContextProps;
   const {account_holder_namedb849, setaccount_holder_namedb849}= useContext(TotalContext) as TotalContextProps;
+  const {account_holder_namedb849Props, setaccount_holder_namedb849Props}= useContext(TotalContext) as TotalContextProps;
   const {iconcd6e8, seticoncd6e8}= useContext(TotalContext) as TotalContextProps;
+  const {iconcd6e8Props, seticoncd6e8Props}= useContext(TotalContext) as TotalContextProps;
   const {account_numberf1543, setaccount_numberf1543}= useContext(TotalContext) as TotalContextProps;
+  const {account_numberf1543Props, setaccount_numberf1543Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -202,10 +207,16 @@ const Groupbenc_group = ({lockedData={},setLockedData,primaryTableData={},tableD
         codeStates['setbenc_groupa95a7'] = setbenc_groupa95a7Props,
         codeStates['account_holder_name'] = account_holder_namedb849,
         codeStates['setaccount_holder_name'] = setaccount_holder_namedb849,
+        codeStates['account_holder_namedb849'] = account_holder_namedb849Props,
+        codeStates['setaccount_holder_namedb849'] = setaccount_holder_namedb849Props,
         codeStates['icon'] = iconcd6e8,
         codeStates['seticon'] = seticoncd6e8,
+        codeStates['iconcd6e8'] = iconcd6e8Props,
+        codeStates['seticoncd6e8'] = seticoncd6e8Props,
         codeStates['account_number'] = account_numberf1543,
         codeStates['setaccount_number'] = setaccount_numberf1543,
+        codeStates['account_numberf1543'] = account_numberf1543Props,
+        codeStates['setaccount_numberf1543'] = setaccount_numberf1543Props,
 
     codeExecution(code,codeStates);
     } 
@@ -233,6 +244,31 @@ const Groupbenc_group = ({lockedData={},setLockedData,primaryTableData={},tableD
       setdfd_beneficiarylistquery_v1Props(api_paginationData?.data?.records || []);
     }
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(benc_groupa95a7Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setbenc_groupa95a7Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setaccount_holder_namedb849((pre:any)=>({...pre,isDisabled:null}));
+       seticoncd6e8((pre:any)=>({...pre,isDisabled:null}));
+       setaccount_numberf1543((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = benc_groupa95a7Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = benc_groupa95a7Props?.isDisabled === true;
+      setaccount_holder_namedb849((pre:any)=>({...pre,isDisabled:disabled}));
+      seticoncd6e8((pre:any)=>({...pre,isDisabled:disabled}));
+      setaccount_numberf1543((pre:any)=>({...pre,isDisabled:disabled}));
+},[benc_groupa95a7Props?.isDisabled, benc_groupa95a7Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -285,10 +321,16 @@ const Groupbenc_group = ({lockedData={},setLockedData,primaryTableData={},tableD
         codeStates['setbenc_groupa95a7'] = setbenc_groupa95a7Props,
         codeStates['account_holder_name'] = account_holder_namedb849,
         codeStates['setaccount_holder_name'] = setaccount_holder_namedb849,
+        codeStates['account_holder_namedb849'] = account_holder_namedb849Props,
+        codeStates['setaccount_holder_namedb849'] = setaccount_holder_namedb849Props,
         codeStates['icon'] = iconcd6e8,
         codeStates['seticon'] = seticoncd6e8,
+        codeStates['iconcd6e8'] = iconcd6e8Props,
+        codeStates['seticoncd6e8'] = seticoncd6e8Props,
         codeStates['account_number'] = account_numberf1543,
         codeStates['setaccount_number'] = setaccount_numberf1543,
+        codeStates['account_numberf1543'] = account_numberf1543Props,
+        codeStates['setaccount_numberf1543'] = setaccount_numberf1543Props,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

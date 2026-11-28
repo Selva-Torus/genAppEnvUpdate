@@ -37,6 +37,8 @@ const Groupenquiry_journey_group = ({lockedData={},setLockedData,primaryTableDat
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -193,6 +195,7 @@ const Groupenquiry_journey_group = ({lockedData={},setLockedData,primaryTableDat
   const {enquiry_journey_group047c9, setenquiry_journey_group047c9}= useContext(TotalContext) as TotalContextProps;
   const {enquiry_journey_group047c9Props, setenquiry_journey_group047c9Props}= useContext(TotalContext) as TotalContextProps;
   const {enquiry_journey9d5ba, setenquiry_journey9d5ba}= useContext(TotalContext) as TotalContextProps;
+  const {enquiry_journey9d5baProps, setenquiry_journey9d5baProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -356,10 +359,33 @@ const Groupenquiry_journey_group = ({lockedData={},setLockedData,primaryTableDat
         codeStates['setenquiry_journey_group047c9'] = setenquiry_journey_group047c9Props,
         codeStates['enquiry_journey'] = enquiry_journey9d5ba,
         codeStates['setenquiry_journey'] = setenquiry_journey9d5ba,
+        codeStates['enquiry_journey9d5ba'] = enquiry_journey9d5baProps,
+        codeStates['setenquiry_journey9d5ba'] = setenquiry_journey9d5baProps,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(enquiry_journey_group047c9Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setenquiry_journey_group047c9Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setenquiry_journey9d5ba((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = enquiry_journey_group047c9Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = enquiry_journey_group047c9Props?.isDisabled === true;
+      setenquiry_journey9d5ba((pre:any)=>({...pre,isDisabled:disabled}));
+},[enquiry_journey_group047c9Props?.isDisabled, enquiry_journey_group047c9Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -499,6 +525,8 @@ const Groupenquiry_journey_group = ({lockedData={},setLockedData,primaryTableDat
         codeStates['setenquiry_journey_group047c9'] = setenquiry_journey_group047c9Props,
         codeStates['enquiry_journey'] = enquiry_journey9d5ba,
         codeStates['setenquiry_journey'] = setenquiry_journey9d5ba,
+        codeStates['enquiry_journey9d5ba'] = enquiry_journey9d5baProps,
+        codeStates['setenquiry_journey9d5ba'] = setenquiry_journey9d5baProps,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

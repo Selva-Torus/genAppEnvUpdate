@@ -290,11 +290,15 @@ const Buttonclear = ({ lockedData, setLockedData, tableData, setTableData, prima
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (cleareddfa?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!cleareddfa?.trigger) return;
+      if(cleareddfa?.trigger){
       setcleareddfa((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[cleareddfa?.trigger])
 
@@ -382,6 +386,7 @@ const Buttonclear = ({ lockedData, setLockedData, tableData, setTableData, prima
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true
@@ -407,6 +412,7 @@ const Buttonclear = ({ lockedData, setLockedData, tableData, setTableData, prima
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true
@@ -432,6 +438,7 @@ const Buttonclear = ({ lockedData, setLockedData, tableData, setTableData, prima
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true
@@ -457,6 +464,7 @@ const Buttonclear = ({ lockedData, setLockedData, tableData, setTableData, prima
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true
@@ -482,6 +490,7 @@ const Buttonclear = ({ lockedData, setLockedData, tableData, setTableData, prima
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true
@@ -507,6 +516,7 @@ const Buttonclear = ({ lockedData, setLockedData, tableData, setTableData, prima
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

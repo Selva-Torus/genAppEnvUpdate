@@ -353,11 +353,15 @@ const Buttonadvance_search = ({ lockedData, setLockedData, tableData, setTableDa
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (advance_searcheb531?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!advance_searcheb531?.trigger) return;
+      if(advance_searcheb531?.trigger){
       setadvance_searcheb531((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[advance_searcheb531?.trigger])
 

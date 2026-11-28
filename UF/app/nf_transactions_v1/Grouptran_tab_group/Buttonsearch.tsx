@@ -284,11 +284,15 @@ const Buttonsearch = ({ lockedData, setLockedData, tableData, setTableData, prim
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (searchfab91?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!searchfab91?.trigger) return;
+      if(searchfab91?.trigger){
       setsearchfab91((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[searchfab91?.trigger])
 

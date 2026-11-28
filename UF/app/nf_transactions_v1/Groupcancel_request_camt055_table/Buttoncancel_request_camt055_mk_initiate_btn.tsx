@@ -162,6 +162,18 @@ const Buttoncancel_request_camt055_mk_initiate_btn = ({ mainData,lockedData,setL
   const {cancelrequestcamt055dynamicactions2a75aProps, setcancelrequestcamt055dynamicactions2a75aProps}= useContext(TotalContext) as TotalContextProps;
   //////////////
 
+  const pendingAutoSearch = useRef(false);
+
+  // keep update group state in ref to access latest state value
+  const cancel_request_camt055_table9e976Ref = useRef(cancel_request_camt055_table9e976);
+  useEffect(() => {
+    cancel_request_camt055_table9e976Ref.current = cancel_request_camt055_table9e976;
+    if(pendingAutoSearch.current){
+      pendingAutoSearch.current = false;
+      handleClick();
+    }
+  }, [cancel_request_camt055_table9e976]);
+
 
   const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
   let customCode:any;
@@ -292,15 +304,39 @@ const Buttoncancel_request_camt055_mk_initiate_btn = ({ mainData,lockedData,setL
 
   useEffect(()=>{
     handleMapper();
-    eventBus.on("triggerButton", (id:any) => {
+    const handler = (id:any) => {
       if (id === "cancel_request_camt055_mk_initiate_btn2902f") {
         handleClick();
       }
-    });
+    };
+    eventBus.on("triggerButton", handler);
+    eventBus.emit("buttonReady", "cancel_request_camt055_mk_initiate_btn2902f");
+    return () => {
+      eventBus.off("triggerButton", handler);
+    };
   },[currentToken,memoryVariables])
+
+
+  useEffect(()=>{
+    if (!cancel_request_camt055_mk_initiate_btn2902f?.trigger) return;
+      if(cancel_request_camt055_mk_initiate_btn2902f?.trigger){
+      setcancel_request_camt055_mk_initiate_btn2902f((prev:any) => ({...prev, trigger: false}));
+      (async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
+    }
+  },[cancel_request_camt055_mk_initiate_btn2902f?.trigger])
 
   useEffect(()=>{
     setShowProfileAsModalOpen2(false)
+    if(cancel_request_camt055_mk_initiate_btn2902f?.refresh){
+    (async()=>{
+      await handleMapper();
+      pendingAutoSearch.current = true;
+    })();
+    }
   },[cancel_request_camt055_mk_initiate_btn2902f?.refresh])
 
 

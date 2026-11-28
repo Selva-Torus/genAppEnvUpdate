@@ -39,6 +39,8 @@ const Groupcancelrequestcamt055maingroup = ({lockedData={},setLockedData,primary
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -106,6 +108,7 @@ const Groupcancelrequestcamt055maingroup = ({lockedData={},setLockedData,primary
   const {cancelrequestcamt055dynamicactions2a75a, setcancelrequestcamt055dynamicactions2a75a}= useContext(TotalContext) as TotalContextProps;
   const {cancelrequestcamt055dynamicactions2a75aProps, setcancelrequestcamt055dynamicactions2a75aProps}= useContext(TotalContext) as TotalContextProps;
   const {customwidgetb9148, setcustomwidgetb9148}= useContext(TotalContext) as TotalContextProps;
+  const {customwidgetb9148Props, setcustomwidgetb9148Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -197,10 +200,37 @@ const Groupcancelrequestcamt055maingroup = ({lockedData={},setLockedData,primary
         codeStates['setcancelrequestcamt055dynamicactions2a75a'] = setcancelrequestcamt055dynamicactions2a75aProps,
         codeStates['customwidget'] = customwidgetb9148,
         codeStates['setcustomwidget'] = setcustomwidgetb9148,
+        codeStates['customwidgetb9148'] = customwidgetb9148Props,
+        codeStates['setcustomwidgetb9148'] = setcustomwidgetb9148Props,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(cancelrequestcamt055maingroupbf232Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setcancelrequestcamt055maingroupbf232Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setcancelrequestcamt055subgroup5ac44((pre:any)=>({...pre,isDisabled:null}));
+       setcancelrequestcamt055dynamicactions2a75a((pre:any)=>({...pre,isDisabled:null}));
+       setcustomwidgetb9148((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = cancelrequestcamt055maingroupbf232Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = cancelrequestcamt055maingroupbf232Props?.isDisabled === true;
+      setcancelrequestcamt055subgroup5ac44((pre:any)=>({...pre,isDisabled:disabled}));
+      setcancelrequestcamt055dynamicactions2a75a((pre:any)=>({...pre,isDisabled:disabled}));
+      setcustomwidgetb9148((pre:any)=>({...pre,isDisabled:disabled}));
+},[cancelrequestcamt055maingroupbf232Props?.isDisabled, cancelrequestcamt055maingroupbf232Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -248,6 +278,8 @@ const Groupcancelrequestcamt055maingroup = ({lockedData={},setLockedData,primary
         codeStates['setcancelrequestcamt055dynamicactions2a75a'] = setcancelrequestcamt055dynamicactions2a75aProps,
         codeStates['customwidget'] = customwidgetb9148,
         codeStates['setcustomwidget'] = setcustomwidgetb9148,
+        codeStates['customwidgetb9148'] = customwidgetb9148Props,
+        codeStates['setcustomwidgetb9148'] = setcustomwidgetb9148Props,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

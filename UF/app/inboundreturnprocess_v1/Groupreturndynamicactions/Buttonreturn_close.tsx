@@ -277,11 +277,15 @@ const Buttonreturn_close = ({ lockedData, setLockedData, tableData, setTableData
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (return_close1890d?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!return_close1890d?.trigger) return;
+      if(return_close1890d?.trigger){
       setreturn_close1890d((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[return_close1890d?.trigger])
 

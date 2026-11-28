@@ -38,6 +38,8 @@ const Groupcancel_equest_camt055_tab = ({lockedData={},setLockedData,primaryTabl
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -272,6 +274,29 @@ const Groupcancel_equest_camt055_tab = ({lockedData={},setLockedData,primaryTabl
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(cancel_equest_camt055_tabf8dc6Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setcancel_equest_camt055_tabf8dc6Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+        setcancel_request_camt055_table9e976Props((pre:any)=>({...pre,isDisabled:null}));
+       setcancel_request_camt055_journey_groupd18a2((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = cancel_equest_camt055_tabf8dc6Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = cancel_equest_camt055_tabf8dc6Props?.isDisabled === true;
+      setcancel_request_camt055_table9e976Props((pre:any)=>({...pre,isDisabled:disabled}));
+      setcancel_request_camt055_journey_groupd18a2((pre:any)=>({...pre,isDisabled:disabled}));
+},[cancel_equest_camt055_tabf8dc6Props?.isDisabled, cancel_equest_camt055_tabf8dc6Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();

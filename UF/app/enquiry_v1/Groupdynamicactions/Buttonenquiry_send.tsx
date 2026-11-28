@@ -275,11 +275,15 @@ const Buttonenquiry_send = ({ lockedData, setLockedData, tableData, setTableData
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (enquiry_sendfcaa9?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!enquiry_sendfcaa9?.trigger) return;
+      if(enquiry_sendfcaa9?.trigger){
       setenquiry_sendfcaa9((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[enquiry_sendfcaa9?.trigger])
 
@@ -1164,6 +1168,7 @@ const Buttonenquiry_send = ({ lockedData, setLockedData, tableData, setTableData
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

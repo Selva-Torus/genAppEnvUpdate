@@ -37,6 +37,8 @@ const Groupcustomwidgetmaingroup = ({lockedData={},setLockedData,primaryTableDat
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -154,6 +156,7 @@ const Groupcustomwidgetmaingroup = ({lockedData={},setLockedData,primaryTableDat
   const {customwidgetmaingroupcf43a, setcustomwidgetmaingroupcf43a}= useContext(TotalContext) as TotalContextProps;
   const {customwidgetmaingroupcf43aProps, setcustomwidgetmaingroupcf43aProps}= useContext(TotalContext) as TotalContextProps;
   const {customwidgetd1c52, setcustomwidgetd1c52}= useContext(TotalContext) as TotalContextProps;
+  const {customwidgetd1c52Props, setcustomwidgetd1c52Props}= useContext(TotalContext) as TotalContextProps;
   const {dynamicactionmaingroupd3a78, setdynamicactionmaingroupd3a78}= useContext(TotalContext) as TotalContextProps;
   const {dynamicactionmaingroupd3a78Props, setdynamicactionmaingroupd3a78Props}= useContext(TotalContext) as TotalContextProps;
   const {dynamicactionsubgroupa58e6, setdynamicactionsubgroupa58e6}= useContext(TotalContext) as TotalContextProps;
@@ -269,6 +272,8 @@ const Groupcustomwidgetmaingroup = ({lockedData={},setLockedData,primaryTableDat
         codeStates['setcustomwidgetmaingroupcf43a'] = setcustomwidgetmaingroupcf43aProps,
         codeStates['customwidget'] = customwidgetd1c52,
         codeStates['setcustomwidget'] = setcustomwidgetd1c52,
+        codeStates['customwidgetd1c52'] = customwidgetd1c52Props,
+        codeStates['setcustomwidgetd1c52'] = setcustomwidgetd1c52Props,
         codeStates['dynamicactionmaingroup'] = dynamicactionmaingroupd3a78,
         codeStates['setdynamicactionmaingroup'] = setdynamicactionmaingroupd3a78,
         codeStates['dynamicactionmaingroupd3a78'] = dynamicactionmaingroupd3a78Props,
@@ -346,6 +351,27 @@ const Groupcustomwidgetmaingroup = ({lockedData={},setLockedData,primaryTableDat
     } 
   }
 
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(customwidgetmaingroupcf43aProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setcustomwidgetmaingroupcf43aProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setcustomwidgetd1c52((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = customwidgetmaingroupcf43aProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = customwidgetmaingroupcf43aProps?.isDisabled === true;
+      setcustomwidgetd1c52((pre:any)=>({...pre,isDisabled:disabled}));
+},[customwidgetmaingroupcf43aProps?.isDisabled, customwidgetmaingroupcf43aProps?.enableDisableTrigger])
+
+
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
   let orchestrationData:any = getGroupOrchestrationData(currentGroupData, "0f1c5776e18f4c798e54626cb03cf43a");
@@ -400,6 +426,8 @@ const Groupcustomwidgetmaingroup = ({lockedData={},setLockedData,primaryTableDat
         codeStates['setcustomwidgetmaingroupcf43a'] = setcustomwidgetmaingroupcf43aProps,
         codeStates['customwidget'] = customwidgetd1c52,
         codeStates['setcustomwidget'] = setcustomwidgetd1c52,
+        codeStates['customwidgetd1c52'] = customwidgetd1c52Props,
+        codeStates['setcustomwidgetd1c52'] = setcustomwidgetd1c52Props,
         codeStates['dynamicactionmaingroup'] = dynamicactionmaingroupd3a78,
         codeStates['setdynamicactionmaingroup'] = setdynamicactionmaingroupd3a78,
         codeStates['dynamicactionmaingroupd3a78'] = dynamicactionmaingroupd3a78Props,

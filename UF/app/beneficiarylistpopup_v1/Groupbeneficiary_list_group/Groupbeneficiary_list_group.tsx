@@ -44,6 +44,8 @@ const Groupbeneficiary_list_group = ({lockedData={},setLockedData,primaryTableDa
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -118,16 +120,23 @@ const Groupbeneficiary_list_group = ({lockedData={},setLockedData,primaryTableDa
   const {beneficiary_list_group9d9c4, setbeneficiary_list_group9d9c4}= useContext(TotalContext) as TotalContextProps;
   const {beneficiary_list_group9d9c4Props, setbeneficiary_list_group9d9c4Props}= useContext(TotalContext) as TotalContextProps;
   const {benificiary_textb53b9, setbenificiary_textb53b9}= useContext(TotalContext) as TotalContextProps;
+  const {benificiary_textb53b9Props, setbenificiary_textb53b9Props}= useContext(TotalContext) as TotalContextProps;
   const {search_textinput7144f, setsearch_textinput7144f}= useContext(TotalContext) as TotalContextProps;
+  const {search_textinput7144fProps, setsearch_textinput7144fProps}= useContext(TotalContext) as TotalContextProps;
   const {search_btne5c0a, setsearch_btne5c0a}= useContext(TotalContext) as TotalContextProps;
+  const {search_btne5c0aProps, setsearch_btne5c0aProps}= useContext(TotalContext) as TotalContextProps;
   const {ben_divideraec54, setben_divideraec54}= useContext(TotalContext) as TotalContextProps;
+  const {ben_divideraec54Props, setben_divideraec54Props}= useContext(TotalContext) as TotalContextProps;
   const {ben_list_groupb24ac, setben_list_groupb24ac}= useContext(TotalContext) as TotalContextProps;
   const {ben_list_groupb24acProps, setben_list_groupb24acProps}= useContext(TotalContext) as TotalContextProps;
   const {benc_groupa95a7, setbenc_groupa95a7}= useContext(TotalContext) as TotalContextProps;
   const {benc_groupa95a7Props, setbenc_groupa95a7Props}= useContext(TotalContext) as TotalContextProps;
   const {confirm_dividere3b17, setconfirm_dividere3b17}= useContext(TotalContext) as TotalContextProps;
+  const {confirm_dividere3b17Props, setconfirm_dividere3b17Props}= useContext(TotalContext) as TotalContextProps;
   const {clear_button188cc, setclear_button188cc}= useContext(TotalContext) as TotalContextProps;
+  const {clear_button188ccProps, setclear_button188ccProps}= useContext(TotalContext) as TotalContextProps;
   const {confirm_button246d5, setconfirm_button246d5}= useContext(TotalContext) as TotalContextProps;
+  const {confirm_button246d5Props, setconfirm_button246d5Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
   const [ruleData,setRuleData]=useState<any>([])
   const [open, setOpen] = React.useState(false);
@@ -261,12 +270,20 @@ const Groupbeneficiary_list_group = ({lockedData={},setLockedData,primaryTableDa
         codeStates['setbeneficiary_list_group9d9c4'] = setbeneficiary_list_group9d9c4Props,
         codeStates['benificiary_text'] = benificiary_textb53b9,
         codeStates['setbenificiary_text'] = setbenificiary_textb53b9,
+        codeStates['benificiary_textb53b9'] = benificiary_textb53b9Props,
+        codeStates['setbenificiary_textb53b9'] = setbenificiary_textb53b9Props,
         codeStates['search_textinput'] = search_textinput7144f,
         codeStates['setsearch_textinput'] = setsearch_textinput7144f,
+        codeStates['search_textinput7144f'] = search_textinput7144fProps,
+        codeStates['setsearch_textinput7144f'] = setsearch_textinput7144fProps,
         codeStates['search_btn'] = search_btne5c0a,
         codeStates['setsearch_btn'] = setsearch_btne5c0a,
+        codeStates['search_btne5c0a'] = search_btne5c0aProps,
+        codeStates['setsearch_btne5c0a'] = setsearch_btne5c0aProps,
         codeStates['ben_divider'] = ben_divideraec54,
         codeStates['setben_divider'] = setben_divideraec54,
+        codeStates['ben_divideraec54'] = ben_divideraec54Props,
+        codeStates['setben_divideraec54'] = setben_divideraec54Props,
         codeStates['ben_list_group'] = ben_list_groupb24ac,
         codeStates['setben_list_group'] = setben_list_groupb24ac,
         codeStates['ben_list_groupb24ac'] = ben_list_groupb24acProps,
@@ -277,14 +294,55 @@ const Groupbeneficiary_list_group = ({lockedData={},setLockedData,primaryTableDa
         codeStates['setbenc_groupa95a7'] = setbenc_groupa95a7Props,
         codeStates['confirm_divider'] = confirm_dividere3b17,
         codeStates['setconfirm_divider'] = setconfirm_dividere3b17,
+        codeStates['confirm_dividere3b17'] = confirm_dividere3b17Props,
+        codeStates['setconfirm_dividere3b17'] = setconfirm_dividere3b17Props,
         codeStates['clear_button'] = clear_button188cc,
         codeStates['setclear_button'] = setclear_button188cc,
+        codeStates['clear_button188cc'] = clear_button188ccProps,
+        codeStates['setclear_button188cc'] = setclear_button188ccProps,
         codeStates['confirm_button'] = confirm_button246d5,
         codeStates['setconfirm_button'] = setconfirm_button246d5,
+        codeStates['confirm_button246d5'] = confirm_button246d5Props,
+        codeStates['setconfirm_button246d5'] = setconfirm_button246d5Props,
 
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(beneficiary_list_group9d9c4Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setbeneficiary_list_group9d9c4Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setbenificiary_textb53b9((pre:any)=>({...pre,isDisabled:null}));
+       setsearch_textinput7144f((pre:any)=>({...pre,isDisabled:null}));
+       setsearch_btne5c0a((pre:any)=>({...pre,isDisabled:null}));
+       setben_divideraec54((pre:any)=>({...pre,isDisabled:null}));
+       setben_list_groupb24ac((pre:any)=>({...pre,isDisabled:null}));
+       setconfirm_dividere3b17((pre:any)=>({...pre,isDisabled:null}));
+       setclear_button188cc((pre:any)=>({...pre,isDisabled:null}));
+       setconfirm_button246d5((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = beneficiary_list_group9d9c4Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = beneficiary_list_group9d9c4Props?.isDisabled === true;
+      setbenificiary_textb53b9((pre:any)=>({...pre,isDisabled:disabled}));
+      setsearch_textinput7144f((pre:any)=>({...pre,isDisabled:disabled}));
+      setsearch_btne5c0a((pre:any)=>({...pre,isDisabled:disabled}));
+      setben_divideraec54((pre:any)=>({...pre,isDisabled:disabled}));
+      setben_list_groupb24ac((pre:any)=>({...pre,isDisabled:disabled}));
+      setconfirm_dividere3b17((pre:any)=>({...pre,isDisabled:disabled}));
+      setclear_button188cc((pre:any)=>({...pre,isDisabled:disabled}));
+      setconfirm_button246d5((pre:any)=>({...pre,isDisabled:disabled}));
+},[beneficiary_list_group9d9c4Props?.isDisabled, beneficiary_list_group9d9c4Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -324,12 +382,20 @@ const Groupbeneficiary_list_group = ({lockedData={},setLockedData,primaryTableDa
         codeStates['setbeneficiary_list_group9d9c4'] = setbeneficiary_list_group9d9c4Props,
         codeStates['benificiary_text'] = benificiary_textb53b9,
         codeStates['setbenificiary_text'] = setbenificiary_textb53b9,
+        codeStates['benificiary_textb53b9'] = benificiary_textb53b9Props,
+        codeStates['setbenificiary_textb53b9'] = setbenificiary_textb53b9Props,
         codeStates['search_textinput'] = search_textinput7144f,
         codeStates['setsearch_textinput'] = setsearch_textinput7144f,
+        codeStates['search_textinput7144f'] = search_textinput7144fProps,
+        codeStates['setsearch_textinput7144f'] = setsearch_textinput7144fProps,
         codeStates['search_btn'] = search_btne5c0a,
         codeStates['setsearch_btn'] = setsearch_btne5c0a,
+        codeStates['search_btne5c0a'] = search_btne5c0aProps,
+        codeStates['setsearch_btne5c0a'] = setsearch_btne5c0aProps,
         codeStates['ben_divider'] = ben_divideraec54,
         codeStates['setben_divider'] = setben_divideraec54,
+        codeStates['ben_divideraec54'] = ben_divideraec54Props,
+        codeStates['setben_divideraec54'] = setben_divideraec54Props,
         codeStates['ben_list_group'] = ben_list_groupb24ac,
         codeStates['setben_list_group'] = setben_list_groupb24ac,
         codeStates['ben_list_groupb24ac'] = ben_list_groupb24acProps,
@@ -340,10 +406,16 @@ const Groupbeneficiary_list_group = ({lockedData={},setLockedData,primaryTableDa
         codeStates['setbenc_groupa95a7'] = setbenc_groupa95a7Props,
         codeStates['confirm_divider'] = confirm_dividere3b17,
         codeStates['setconfirm_divider'] = setconfirm_dividere3b17,
+        codeStates['confirm_dividere3b17'] = confirm_dividere3b17Props,
+        codeStates['setconfirm_dividere3b17'] = setconfirm_dividere3b17Props,
         codeStates['clear_button'] = clear_button188cc,
         codeStates['setclear_button'] = setclear_button188cc,
+        codeStates['clear_button188cc'] = clear_button188ccProps,
+        codeStates['setclear_button188cc'] = setclear_button188ccProps,
         codeStates['confirm_button'] = confirm_button246d5,
         codeStates['setconfirm_button'] = setconfirm_button246d5,
+        codeStates['confirm_button246d5'] = confirm_button246d5Props,
+        codeStates['setconfirm_button246d5'] = setconfirm_button246d5Props,
       customCode = codeExecution(allCode,codeStates);
       return customCode;
     }

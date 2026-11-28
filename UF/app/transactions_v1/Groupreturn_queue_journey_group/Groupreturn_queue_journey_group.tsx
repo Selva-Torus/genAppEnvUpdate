@@ -37,6 +37,8 @@ const Groupreturn_queue_journey_group = ({lockedData={},setLockedData,primaryTab
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -167,6 +169,7 @@ const Groupreturn_queue_journey_group = ({lockedData={},setLockedData,primaryTab
   const {return_queue_journey_group92c55, setreturn_queue_journey_group92c55}= useContext(TotalContext) as TotalContextProps;
   const {return_queue_journey_group92c55Props, setreturn_queue_journey_group92c55Props}= useContext(TotalContext) as TotalContextProps;
   const {return_queue_journeycc9d3, setreturn_queue_journeycc9d3}= useContext(TotalContext) as TotalContextProps;
+  const {return_queue_journeycc9d3Props, setreturn_queue_journeycc9d3Props}= useContext(TotalContext) as TotalContextProps;
   const {return_queue_table267f0, setreturn_queue_table267f0}= useContext(TotalContext) as TotalContextProps;
   const {return_queue_table267f0Props, setreturn_queue_table267f0Props}= useContext(TotalContext) as TotalContextProps;
   const {operational_pending_tab67331, setoperational_pending_tab67331}= useContext(TotalContext) as TotalContextProps;
@@ -304,6 +307,8 @@ const Groupreturn_queue_journey_group = ({lockedData={},setLockedData,primaryTab
         codeStates['setreturn_queue_journey_group92c55'] = setreturn_queue_journey_group92c55Props,
         codeStates['return_queue_journey'] = return_queue_journeycc9d3,
         codeStates['setreturn_queue_journey'] = setreturn_queue_journeycc9d3,
+        codeStates['return_queue_journeycc9d3'] = return_queue_journeycc9d3Props,
+        codeStates['setreturn_queue_journeycc9d3'] = setreturn_queue_journeycc9d3Props,
         codeStates['return_queue_table'] = return_queue_table267f0,
         codeStates['setreturn_queue_table'] = setreturn_queue_table267f0,
         codeStates['return_queue_table267f0'] = return_queue_table267f0Props,
@@ -360,6 +365,27 @@ const Groupreturn_queue_journey_group = ({lockedData={},setLockedData,primaryTab
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(return_queue_journey_group92c55Props?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setreturn_queue_journey_group92c55Props((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setreturn_queue_journeycc9d3((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = return_queue_journey_group92c55Props?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = return_queue_journey_group92c55Props?.isDisabled === true;
+      setreturn_queue_journeycc9d3((pre:any)=>({...pre,isDisabled:disabled}));
+},[return_queue_journey_group92c55Props?.isDisabled, return_queue_journey_group92c55Props?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();
@@ -447,6 +473,8 @@ const Groupreturn_queue_journey_group = ({lockedData={},setLockedData,primaryTab
         codeStates['setreturn_queue_journey_group92c55'] = setreturn_queue_journey_group92c55Props,
         codeStates['return_queue_journey'] = return_queue_journeycc9d3,
         codeStates['setreturn_queue_journey'] = setreturn_queue_journeycc9d3,
+        codeStates['return_queue_journeycc9d3'] = return_queue_journeycc9d3Props,
+        codeStates['setreturn_queue_journeycc9d3'] = setreturn_queue_journeycc9d3Props,
         codeStates['return_queue_table'] = return_queue_table267f0,
         codeStates['setreturn_queue_table'] = setreturn_queue_table267f0,
         codeStates['return_queue_table267f0'] = return_queue_table267f0Props,

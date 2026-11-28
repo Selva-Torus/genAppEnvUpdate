@@ -314,11 +314,15 @@ const Buttonrepair_new_payment_mk_save_btn = ({ lockedData, setLockedData, table
   useEffect(() => {
     validateRef.current = validate;  
   }, [validate]);
-   useEffect(()=>{
-    if (repair_new_payment_mk_save_btnbd6df?.trigger) 
-    {
-      handleClick()
+    useEffect(()=>{
+    if (!repair_new_payment_mk_save_btnbd6df?.trigger) return;
+      if(repair_new_payment_mk_save_btnbd6df?.trigger){
       setrepair_new_payment_mk_save_btnbd6df((prev:any) => ({...prev, trigger: false}));
+(async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
     }
   },[repair_new_payment_mk_save_btnbd6df?.trigger])
 
@@ -1167,6 +1171,7 @@ const Buttonrepair_new_payment_mk_save_btn = ({ lockedData, setLockedData, table
       ...pre,
       refresh:!pre?.refresh,
       skipUnlockOnRefresh:true,
+      itsrefreshElementtriggered:true,
       selectedIds:[],
       presetValues: '',
       clearData: true

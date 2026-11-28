@@ -58,9 +58,7 @@ spec:
           - name: NEXT_PUBLIC_DFS_PATH
             value: "ct005/gss/smx/v1"
           - name: AUTH_SECRET
-            value: "wp8ycs0y1xhA1aP1JxbUgnbQAgdMam3zNGabEmhMWKdx"
-          - name: NEXT_PUBLIC_IS_SAAS_APPLICATION
-            value: "true" 
+            value: "kcDQIFbk/SUyNyrjGfmVnbFfR7/SEZJKjYyA064FoeIu"
           - name: NEXT_PUBLIC_APP_URL
             value: "https://tgatest910.toruslowcode.com"
           - name: INTERNAL_SERVICE_KEY

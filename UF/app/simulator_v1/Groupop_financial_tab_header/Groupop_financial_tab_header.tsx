@@ -39,6 +39,8 @@ const Groupop_financial_tab_header = ({lockedData={},setLockedData,primaryTableD
   const copyFormData=useHandleGroupArrayCopyFormData()
   const [groupData, setGroupData] = useState<any>(groupDataProp);
   const [controlData, setControlData] = useState<any>(controlDataProp);
+  const {validate , setValidate} = useContext(TotalContext) as TotalContextProps;
+  const {validateRefetch , setValidateRefetch} = useContext(TotalContext) as TotalContextProps;
   let code:any = ``;
   let idx = "";
   let item = "";
@@ -360,6 +362,31 @@ const Groupop_financial_tab_header = ({lockedData={},setLockedData,primaryTableD
     codeExecution(code,codeStates);
     } 
   }
+
+  // Trigger value left over from a previous visit; it must not be re-applied on mount
+  const stateEnableDisableTriggerRef = useRef(op_financial_tab_headerc391fProps?.enableDisableTrigger);
+
+  // Clear any enable/disable state left over from a previous visit (e.g. tab switch)
+  useEffect(() => {
+    setop_financial_tab_headerc391fProps((pre:any)=>({...pre, isDisabled:false, enableDisableTrigger:undefined}));
+       setop_simulator_sub_group467ba((pre:any)=>({...pre,isDisabled:null}));
+       setcustomwidgetmaingroupcf43a((pre:any)=>({...pre,isDisabled:null}));
+       setdynamicactionmaingroupd3a78((pre:any)=>({...pre,isDisabled:null}));
+  }, []);
+
+  //////////Disable/Enable controls based on Events
+  useEffect(() => {
+  // Skip when no enable or disable action has happened yet (keeps the security readOnly settings),
+  // or when the trigger is the stale one from a previous visit (e.g. tab switch)
+  const trigger = op_financial_tab_headerc391fProps?.enableDisableTrigger;
+  if (trigger == null || trigger === stateEnableDisableTriggerRef.current) return;
+
+  const disabled = op_financial_tab_headerc391fProps?.isDisabled === true;
+      setop_simulator_sub_group467ba((pre:any)=>({...pre,isDisabled:disabled}));
+      setcustomwidgetmaingroupcf43a((pre:any)=>({...pre,isDisabled:disabled}));
+      setdynamicactionmaingroupd3a78((pre:any)=>({...pre,isDisabled:disabled}));
+},[op_financial_tab_headerc391fProps?.isDisabled, op_financial_tab_headerc391fProps?.enableDisableTrigger])
+
 
   async function subscreenCheck() {
   const { groupData: currentGroupData } = await checkOrchestrationData();

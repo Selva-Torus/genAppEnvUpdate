@@ -179,6 +179,18 @@ const Buttonnon_pending_chk_approve_btn = ({ mainData,lockedData,setLockedData,p
   const {enquiry_journey_group047c9Props, setenquiry_journey_group047c9Props}= useContext(TotalContext) as TotalContextProps;
   //////////////
 
+  const pendingAutoSearch = useRef(false);
+
+  // keep update group state in ref to access latest state value
+  const notification_pending_table45836Ref = useRef(notification_pending_table45836);
+  useEffect(() => {
+    notification_pending_table45836Ref.current = notification_pending_table45836;
+    if(pendingAutoSearch.current){
+      pendingAutoSearch.current = false;
+      handleClick();
+    }
+  }, [notification_pending_table45836]);
+
 
   const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
   let customCode:any;
@@ -345,14 +357,38 @@ const Buttonnon_pending_chk_approve_btn = ({ mainData,lockedData,setLockedData,p
 
   useEffect(()=>{
     handleMapper();
-    eventBus.on("triggerButton", (id:any) => {
+    const handler = (id:any) => {
       if (id === "non_pending_chk_approve_btnb3cbf") {
         handleClick();
       }
-    });
+    };
+    eventBus.on("triggerButton", handler);
+    eventBus.emit("buttonReady", "non_pending_chk_approve_btnb3cbf");
+    return () => {
+      eventBus.off("triggerButton", handler);
+    };
   },[currentToken,memoryVariables])
 
+
   useEffect(()=>{
+    if (!non_pending_chk_approve_btnb3cbf?.trigger) return;
+      if(non_pending_chk_approve_btnb3cbf?.trigger){
+      setnon_pending_chk_approve_btnb3cbf((prev:any) => ({...prev, trigger: false}));
+      (async()=>{
+        await handleMapper();
+        await handleClick()
+        pendingAutoSearch.current = true;
+      })();
+    }
+  },[non_pending_chk_approve_btnb3cbf?.trigger])
+
+  useEffect(()=>{
+    if(non_pending_chk_approve_btnb3cbf?.refresh){
+    (async()=>{
+      await handleMapper();
+      pendingAutoSearch.current = true;
+    })();
+    }
   },[non_pending_chk_approve_btnb3cbf?.refresh])
 
 
