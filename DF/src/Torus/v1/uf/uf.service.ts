@@ -58,6 +58,7 @@ const app = process.env.APPCODE;
 const appName = process.env.APPNAME;
 const version = process.env.VERSION;
 const schemaName = new URL(process.env.PG_URL).searchParams.get('schema')
+const oprTemplate : "standard"| "wallet" = 'wallet'
 
 @Injectable()
 export class UfService implements OnModuleInit, OnModuleDestroy {
@@ -4989,290 +4990,198 @@ getConfig(): FusionAuthConfig {
     return currentDate > expiryDate;
   }
 
-   async signIntoTorus(
-    username: string,
-    password: string,
-    ufClientType: string,
-    isOauthUser: boolean = false,
-    app_tenant: string | undefined = undefined,
-    app_tenant_id: number | undefined = undefined,
-    fusionAuthLoginResponse?: any | undefined,
-  ) {
-    try {
-      const config = this.getConfig();
+async signIntoTorus(
+  username: string,
+  password: string,
+  ufClientType: string,
+  isOauthUser: boolean = false,
+  app_tenant: string | undefined = undefined,
+  app_tenant_id: number | undefined = undefined,
+  fusionAuthLoginResponse?: any | undefined,
+) {
+  try {
+    const config = this.getConfig();
 
-      let query = `
-        SELECT
-          au.org_au_id,
-          tu.user_unique_id AS "userUniqueId",
-          tu.email,
-          tu.password,
-          tu.first_name AS "firstName",
-          tu.last_name AS "lastName",
-          tu.login_id AS "loginId",
-          tu.user_code AS "userCode",
-          tu.trs_created_date::text AS "dateAdded",
-          tu.status,
-          au.is_app_admin as "isAppAdmin",
-          au.no_of_products_service AS "noOfProductsService",
-          au.access_profile AS "accessProfile",
-          au.last_active AS "lastActive"
-        FROM ${schemaName}.tam_tenant_user tu
-        JOIN ${schemaName}.tam_app_user au
-          ON au.org_tu_id = tu.org_tu_id
-        WHERE au.tenant_code = $1
+    let query = `
+      SELECT
+        au.org_au_id,
+        tu.user_unique_id AS "userUniqueId",
+        tu.email,
+        tu.password,
+        tu.first_name AS "firstName",
+        tu.last_name AS "lastName",
+        tu.login_id AS "loginId",
+        tu.user_code AS "userCode",
+        tu.trs_created_date::text AS "dateAdded",
+        tu.status,
+        au.is_app_admin as "isAppAdmin",
+        au.no_of_products_service AS "noOfProductsService",
+        au.access_profile AS "accessProfile",
+        au.last_active AS "lastActive"
+      FROM ${schemaName}.tam_tenant_user tu
+      JOIN ${schemaName}.tam_app_user au
+        ON au.org_tu_id = tu.org_tu_id
+      WHERE au.tenant_code = $1
           AND au.ag_code     = $2
           AND au.app_code    = $3 
-          AND (tu.login_id = $4 OR tu.email = $4)
-          AND au.trs_tenant_id = $1
-      `;
+        AND (tu.login_id = $4 OR tu.email = $4)
+        AND au.trs_tenant_id = $1
+    `;
 
       let values = [tenant, ag, app, username];
 
-      if (app_tenant_id) {
-        query += ` AND tu.at_id = $5`;
-        values.push(String(app_tenant_id));
-      } else {
-        query += ` AND tu.at_id IS NULL`;
-      }
+    if (app_tenant_id) {
+      query += ` AND tu.at_id = $5`;
+      values.push(String(app_tenant_id));
+    } else {
+      query += ` AND tu.at_id IS NULL`;
+    }
 
-      const tenantUser = await this.query(query, values);
+    const tenantUser = await this.query(query, values);
 
-      // getApplicationTenantId 
-      let foundAppTenant: any;
-      if(app_tenant){
-        const appTenantList = await this.getAppTenantsLinkedWithApp();
-        foundAppTenant = appTenantList.find((item: any) => (item.tenant_name == app_tenant) || item.tenant_id == app_tenant);
-        if(!foundAppTenant) throw new BadRequestException(`fusionauth configuration details for the tenant ${app_tenant} not found`);
-      }
+    // Resolve the FusionAuth tenant.
+    let foundAppTenant: any;
 
-      let tenantId = foundAppTenant?.tenant_id ? foundAppTenant?.tenant_id : tenant;
+    if (app_tenant) {
+      const appTenantList = await this.getAppTenantsLinkedWithApp();
 
-      const sessionListCacheKey = `CK:TGA:FNGK:SETUP:FNK:SF:CATK:${tenant}:AFGK:${ag}:AFK:${app}:AFVK:v1:session`;
+      foundAppTenant = appTenantList.find(
+        (item: any) =>
+          item.tenant_name == app_tenant || item.tenant_id == app_tenant,
+      );
 
-      if (tenantUser?.length > 0) {
-        let loggedInUser: any =
-          tenantUser.find((user: any) => {
-            const isUserMatch =
-              user.loginId === username || user.email === username;
-            if (!isUserMatch) return false;
-            if (isOauthUser) {
-              return true;
-            } else {
-              return user?.password
-                ? this.comparePasswords(password, user.password)
-                : false;
-            }
-          }) || null;
-        if (!loggedInUser) {
-          if (isOauthUser) return false;
-          else throw new NotFoundException('User not found');
-        }
-
-        if (!loggedInUser) {
-          throw new NotFoundException(
-            `User did not have access to the application`,
-          );
-        }
-        loggedInUser = {
-          ...loggedInUser,
-          firstName: loggedInUser?.firstName,
-          lastName: loggedInUser?.lastName,
-          profile: loggedInUser?.profile,
-        };
-        const isExpiredUser = this.isUserAccessExpired(loggedInUser);
-
-        if (isExpiredUser) {
-          throw new NotAcceptableException(
-            'User access expired, Please contact administrator',
-          );
-        }
-
-        if (isOauthUser && !loggedInUser?.accessProfile?.length) {
-          throw new UnauthorizedException(
-            `User access pending for ${loggedInUser.loginId ?? loggedInUser?.email} , you'll be notified when approved`,
-          );
-        } else if (!loggedInUser?.accessProfile?.length) {
-          throw new UnauthorizedException(
-            `User access pending for ${loggedInUser.loginId ?? loggedInUser?.email} , you'll be notified when approved`,
-          );
-        }
-
-        await this.query(
-          `update ${schemaName}.tam_app_user set last_active=$1 where org_au_id=$2 and trs_tenant_id=$3`,
-          [new Date().toISOString(), loggedInUser?.org_au_id, tenant],
+      if (!foundAppTenant) {
+        throw new BadRequestException(
+          `fusionauth configuration details for the tenant ${app_tenant} not found`,
         );
+      }
+    }
 
-        delete loggedInUser.password;
+    const tenantId = foundAppTenant?.tenant_id
+      ? foundAppTenant.tenant_id
+      : tenant;
 
-        // ---- FusionAuth is now the single source of tokens; JWT signing removed ----
-        if (
-          !fusionAuthLoginResponse ||
-          !fusionAuthLoginResponse?.refresh_token
-        ) {
-          // NOTE: previously the JWT fallback silently generated tokens here.
-          // Since JWT sync is removed, a FusionAuth login response is now REQUIRED
-          // for password-based (non-OAuth) logins too.
-          // If your password-login flow does NOT currently call FusionAuth before
-          // reaching this function, you must add that call upstream (e.g. FusionAuth
-          // /api/login or /oauth2/token) and pass its response in as
-          // `fusionAuthLoginResponse` before this function is invoked.
-          throw new UnauthorizedException(
-            'FusionAuth login response is required to issue tokens',
-          );
-        }
+    const sessionListCacheKey =
+      `CK:TGA:FNGK:SETUP:FNK:SF:CATK:${tenant}:AFGK:${ag}:AFK:${app}:AFVK:v1:session`;
 
-        let sid: string = fusionAuthLoginResponse?.refresh_token_id;
-        let tokenData = {
-          loginId: loggedInUser.loginId,
-          tenant: tenant,
-          type: 't',
-          ag,
-          app,
-          isAppAdmin: loggedInUser?.isAppAdmin ?? undefined,
-          userCode: loggedInUser?.userCode ?? undefined,
-          tenantId,
-        };
-        const fusionAuthTenantAndApplicationDetails =
-          await this.getFusionAuthCredentials(app_tenant ?? undefined);
+    // Reusable access-profile query.
+    const getAccessProfileList = async () =>
+      this.query(
+        `SELECT
+          opr_ap_id,
+          access_profile AS "accessProfile",
+          dap,
+          org_grp AS "orgGrp",
+          users_cnt AS "no.ofusers",
+          trs_created_date::text AS "createdOn",
+          role_unique_id AS "roleUniqueId",
+          assigned_keys AS "assignedKeys"
+        FROM ${schemaName}.tam_opr_access_profile
+        WHERE tenant_code = $1
+          AND ag_code = $2
+          AND app_code = $3
+          AND trs_tenant_id = $1`,
+        [tenant, ag, app],
+      );
 
-        let refreshToken: string = fusionAuthLoginResponse.refresh_token;
-        let refreshTokenId: string | undefined =
-          fusionAuthLoginResponse.refresh_token_id;
-        let token: string;
+    if (tenantUser?.length > 0) {
+      let loggedInUser: any =
+        tenantUser.find((user: any) => {
+          const isUserMatch =
+            user.loginId === username || user.email === username;
 
-        // add here patch required data to the registration object
+          if (!isUserMatch) return false;
+
+          return isOauthUser
+            ? true
+            : user?.password
+              ? this.comparePasswords(password, user.password)
+              : false;
+        }) || null;
+
+      if (!loggedInUser) {
+        if (isOauthUser) return false;
+        throw new NotFoundException('User not found');
+      }
+
+      loggedInUser = {
+        ...loggedInUser,
+        firstName: loggedInUser?.firstName,
+        lastName: loggedInUser?.lastName,
+        profile: loggedInUser?.profile,
+      };
+
+      if (this.isUserAccessExpired(loggedInUser)) {
+        throw new NotAcceptableException(
+          'User access expired, Please contact administrator',
+        );
+      }
+
+      if (!loggedInUser?.accessProfile?.length) {
+        throw new UnauthorizedException(
+          `User access pending for ${loggedInUser.loginId ?? loggedInUser?.email} , you'll be notified when approved`,
+        );
+      }
+
+      await this.query(
+        `UPDATE ${schemaName}.tam_app_user
+         SET last_active = $1
+         WHERE org_au_id = $2 AND trs_tenant_id = $3`,
+        [new Date().toISOString(), loggedInUser?.org_au_id, tenant],
+      );
+
+      delete loggedInUser.password;
+
+      // FusionAuth login response is required to issue tokens.
+      if (!fusionAuthLoginResponse?.refresh_token) {
+        throw new UnauthorizedException(
+          'FusionAuth login response is required to issue tokens',
+        );
+      }
+
+      const sid: string = fusionAuthLoginResponse?.refresh_token_id;
+      let tokenData: any = {
+        loginId: loggedInUser.loginId,
+        tenant,
+        type: 't',
+        ag,
+        app,
+        isAppAdmin: loggedInUser?.isAppAdmin ?? undefined,
+        userCode: loggedInUser?.userCode ?? undefined,
+        tenantId,
+      };
+
+      const fusionAuthTenantAndApplicationDetails =
+        await this.getFusionAuthCredentials(app_tenant ?? undefined);
+
+      const refreshToken: string = fusionAuthLoginResponse.refresh_token;
+      const refreshTokenId: string | undefined =
+        fusionAuthLoginResponse.refresh_token_id;
+
+      let token: string;
+
+      // Reusable FusionAuth registration and access-token generation.
+      const updateFusionAuthRegistration = async (data: any) => {
         await handleFusionAuthUserRegistrationForTokenLambda(
           fusionAuthTenantAndApplicationDetails.tenantUniqueId,
           fusionAuthTenantAndApplicationDetails.applicationId,
           config.fusionAuthApiKey,
           config.fusionAuthBaseUrl,
           loggedInUser.userUniqueId,
-          tokenData,
-        );
-        {
-          const value = await this.fusionAuthVerifyRefreshToken(
-            refreshToken,
-            tenantId,
-          );
-          token = value.access_token;
-        }
-
-        if (
-          loggedInUser?.accessProfile &&
-          Array.isArray(loggedInUser?.accessProfile) &&
-          loggedInUser?.accessProfile?.length >= 2
-        ) {
-          await this.addSession(
-            {
-              accessToken: token,
-              sid,
-              refreshToken,
-              refreshTokenId,
-              createdOn: new Date().toISOString(),
-            },
-            sessionListCacheKey,
-          );
-          return {
-            token,
-            authorized: true,
-            email: loggedInUser.email,
-            redirectToORPSelector: true,
-          };
-        }
-        const accessProfileList = await this.query(
-          `select 
-          opr_ap_id ,
-          access_profile as "accessProfile" ,
-          dap ,
-          org_grp as "orgGrp" ,
-          users_cnt as "no.ofusers" ,
-          trs_created_date::text as "createdOn" ,
-          role_unique_id as "roleUniqueId" ,
-          assigned_keys as "assignedKeys"
-          from 
-          ${schemaName}.tam_opr_access_profile 
-          where 
-          tenant_code=$1 and ag_code=$2 and app_code=$3 and trs_tenant_id=$1`,
-          [tenant, ag, app],
+          data,
         );
 
-        if (accessProfileList.length == 0) {
-          await this.addSession(
-            {
-              accessToken: token,
-              sid,
-              refreshToken,
-              refreshTokenId,
-              createdOn: new Date().toISOString(),
-            },
-            sessionListCacheKey,
-          );
-          return {
-            token,
-            authorized: true,
-            email: loggedInUser.email,
-            redirectToORPSelector: false,
-          };
-        }
+        const value = await this.fusionAuthVerifyRefreshToken(
+          refreshToken,
+          tenantId,
+        );
 
-        let orpAccessObj: any = {};
-        let redirectToORPSelector = true;
+        return value.access_token;
+      };
 
-        if (
-          loggedInUser?.accessProfile &&
-          Array.isArray(loggedInUser?.accessProfile) &&
-          loggedInUser?.accessProfile?.length == 1
-        ) {
-          const filteredAccessprofile = accessProfileList.filter((t: any) => {
-            return loggedInUser.accessProfile.includes(t.accessProfile);
-          });
-
-          const filteredCombination = await this.transformToCombinations(
-            filteredAccessprofile,
-          );
-
-          if (filteredCombination?.length == 1) {
-            const combination = filteredCombination[0].combinations;
-            if (combination.length == 1) {
-              for (const key in combination[0]) {
-                orpAccessObj[key] = combination[0][key];
-                orpAccessObj['selectedAccessProfile'] =
-                  loggedInUser.accessProfile[0];
-                orpAccessObj['dap'] =
-                  filteredCombination[0]['dap'] || undefined;
-                redirectToORPSelector = false;
-              }
-              tokenData = {
-                loginId: loggedInUser.loginId,
-                isAppAdmin: loggedInUser?.isAppAdmin ?? undefined,
-                tenant: tenant,
-                type: 't',
-                ag,
-                app,
-                userCode: loggedInUser?.userCode ?? undefined,
-                ...orpAccessObj,
-                tenantId,
-              };
-              // add here patch required data to the registration object
-              await handleFusionAuthUserRegistrationForTokenLambda(
-                fusionAuthTenantAndApplicationDetails.tenantUniqueId,
-                fusionAuthTenantAndApplicationDetails.applicationId,
-                config.fusionAuthApiKey,
-                config.fusionAuthBaseUrl,
-                loggedInUser.userUniqueId,
-                tokenData,
-              );
-              const value = await this.fusionAuthVerifyRefreshToken(
-                refreshToken,
-                tenantId,
-              );
-              token = value.access_token;
-            }
-          }
-        }
-
-        await this.addSession(
+      // Reusable session creation.
+      const saveSession = async () =>
+        this.addSession(
           {
             accessToken: token,
             sid,
@@ -5282,130 +5191,290 @@ getConfig(): FusionAuthConfig {
           },
           sessionListCacheKey,
         );
-        await this.redisService.setJsonData(
-          `CK:${tenant}:FNGK:AFP:FNK:${ufClientType}:CATK:${ag}:AFGK:${app}:AFK:session:AFVK:${version}:${loggedInUser?.loginId}_variables`,
-          JSON.stringify(orpAccessObj),
-          process.env.CLIENTCODE,
-        );
+
+      token = await updateFusionAuthRegistration(tokenData);
+
+      // Multiple access profiles.
+      if (
+        Array.isArray(loggedInUser?.accessProfile) &&
+        loggedInUser.accessProfile.length >= 2
+      ) {
+        let redirectToORPSelector = true;
+
+        if (oprTemplate == 'wallet') {
+          const accessProfileList = await getAccessProfileList();
+
+          const filteredAccessprofile = accessProfileList.filter((item: any) =>
+            loggedInUser.accessProfile.includes(item.accessProfile),
+          );
+
+          const filteredCombination = await this.transformToCombinations(
+            filteredAccessprofile,
+          );
+
+          if (
+            !filteredCombination.length ||
+            filteredCombination?.[0]?.combinations?.[0]?.length
+          ) {
+            throw new UnauthorizedException(
+              `User access pending for ${loggedInUser.loginId ?? loggedInUser?.email} , you'll be notified when approved`,
+            );
+          }
+
+          const orpAccessObj: any = {
+            selectedAccessProfile: filteredCombination?.[0]?.accessProfile,
+            dap: filteredCombination?.[0]?.dap,
+            ...filteredCombination?.[0]?.combinations?.[0],
+          };
+
+          redirectToORPSelector = false;
+
+          tokenData = {
+            loginId: loggedInUser.loginId,
+            isAppAdmin: loggedInUser?.isAppAdmin ?? undefined,
+            tenant,
+            type: 't',
+            ag,
+            app,
+            userCode: loggedInUser?.userCode ?? undefined,
+            ...orpAccessObj,
+            tenantId,
+          };
+
+          token = await updateFusionAuthRegistration(tokenData);
+        }
+
+        await saveSession();
+
         return {
           token,
           authorized: true,
           email: loggedInUser.email,
           redirectToORPSelector,
         };
-      } else {
-        const fusionAuthAccessTokenFromRequest =
-          fusionAuthLoginResponse?.access_token;
-        if (!fusionAuthAccessTokenFromRequest)
-          throw new UnauthorizedException('Invalid Credentials');
-        const fusionPayload = await this.jwtService.verifyToken(fusionAuthAccessTokenFromRequest);
-        if (!fusionPayload)
-          throw new UnauthorizedException('Invalid Credentials');
-        const authentication_type = fusionPayload?.authenticationType;
-        if (!authentication_type || authentication_type != 'OPENID_CONNECT')
-          throw new UnauthorizedException('Invalid Credentials');
-
-        // if authentication_type is OPENID_CONNECT , then it's google and github
-        const userInfoRes = await fetch(
-          `${config.fusionAuthBaseUrl}/oauth2/userinfo`,
-          {
-            headers: {
-              Authorization: `Bearer ${fusionAuthLoginResponse.access_token}`,
-            },
-          },
-        );
-
-        const userInfo = await userInfoRes.json();
-
-        const tam_tenant_user_data = {
-          user_unique_id: userInfo.sub,
-          email: username,
-          password: '',
-          first_name: username,
-          last_name: username,
-          login_id: username,
-          user_code: '',
-          status: '',
-          profile: '',
-          tenant_code: tenant,
-          trs_created_by: username || 'anonymous',
-          trs_modified_date: new Date().toISOString(),
-          trs_modified_by: username || 'anonymous',
-          trs_access_profile: '',
-          trs_org_grp_code: '',
-          trs_org_code: '',
-          trs_role_grp_code: '',
-          trs_role_code: '',
-          trs_ps_grp_code: '',
-          trs_ps_code: '',
-          trs_sub_org_grp_code: '',
-          trs_sub_org_code: '',
-          trs_tenant_id: tenant,
-        };
-
-        const tamTenantUserRes = await this.insertIntoTable(
-          'tam_tenant_user',
-          tam_tenant_user_data,
-        );
-        const org_tu_id = tamTenantUserRes.data[0]?.org_tu_id;
-
-        const tam_app_user_data = {
-          user_unique_id: userInfo.sub,
-          no_of_products_service: '',
-          access_profile: [],
-          is_app_admin: false,
-          last_active: '',
-          access_expires: '',
-          tenant_code: tenant,
-          ag_code: ag,
-          app_code: app,
-          org_tu_id: org_tu_id,
-          trs_created_date: new Date().toISOString(),
-          trs_created_by: username || 'anonymous',
-          trs_modified_date: new Date().toISOString(),
-          trs_modified_by: username || 'anonymous',
-          trs_status: '',
-          trs_next_status: '',
-          trs_process_id: '',
-          trs_access_profile: '',
-          trs_org_grp_code: '',
-          trs_org_code: '',
-          trs_role_grp_code: '',
-          trs_role_code: '',
-          trs_ps_grp_code: '',
-          trs_ps_code: '',
-          trs_sub_org_grp_code: '',
-          trs_sub_org_code: '',
-          trs_app_code: '',
-          trs_tenant_id: tenant,
-        };
-
-        const tamAppUserRes = await this.insertIntoTable(
-          'tam_app_user',
-          tam_app_user_data,
-        );
-
-        throw new UnauthorizedException(
-          `User access pending for ${tamTenantUserRes.data[0].login_id ?? tamTenantUserRes.data[0]?.email} , you'll be notified when approved`,
-        );
       }
-    } catch (error: any) {
-      await this.commonService.errorLog(
-        'Technical',
-        'AK',
-        'Fatal',
-        'AUTH002',
-        error,
-        'LoginScreen',
-        '',
-        {
-          artifact: 'LoginScreen',
-          users: username,
-        },
+
+      const accessProfileList = await getAccessProfileList();
+
+      if (accessProfileList.length === 0) {
+        await saveSession();
+
+        return {
+          token,
+          authorized: true,
+          email: loggedInUser.email,
+          redirectToORPSelector: false,
+        };
+      }
+
+      let orpAccessObj: any = {};
+      let redirectToORPSelector = true;
+
+      // Automatically select a single access-profile combination.
+      if (
+        Array.isArray(loggedInUser?.accessProfile) &&
+        loggedInUser.accessProfile.length === 1
+      ) {
+        const filteredAccessprofile = accessProfileList.filter((item: any) =>
+          loggedInUser.accessProfile.includes(item.accessProfile),
+        );
+
+        const filteredCombination = await this.transformToCombinations(
+          filteredAccessprofile,
+        );
+
+        if (filteredCombination?.length == 1) {
+          const combination = filteredCombination[0].combinations;
+
+          if (combination.length == 1) {
+            for (const key in combination[0]) {
+              orpAccessObj[key] = combination[0][key];
+              orpAccessObj.selectedAccessProfile =
+                loggedInUser.accessProfile[0];
+              orpAccessObj.dap =
+                filteredCombination[0].dap || undefined;
+
+              redirectToORPSelector = false;
+            }
+
+            tokenData = {
+              loginId: loggedInUser.loginId,
+              isAppAdmin: loggedInUser?.isAppAdmin ?? undefined,
+              tenant,
+              type: 't',
+              ag,
+              app,
+              userCode: loggedInUser?.userCode ?? undefined,
+              ...orpAccessObj,
+              tenantId,
+            };
+
+            token = await updateFusionAuthRegistration(tokenData);
+          }else if(oprTemplate == 'wallet'){
+           const orpAccessObj: any = {
+            selectedAccessProfile: filteredCombination?.[0]?.accessProfile,
+            dap: filteredCombination?.[0]?.dap,
+            ...filteredCombination?.[0]?.combinations?.[0],
+          };
+
+          redirectToORPSelector = false;
+
+          tokenData = {
+            loginId: loggedInUser.loginId,
+            isAppAdmin: loggedInUser?.isAppAdmin ?? undefined,
+            tenant,
+            type: 't',
+            ag,
+            app,
+            userCode: loggedInUser?.userCode ?? undefined,
+            ...orpAccessObj,
+            tenantId,
+          };
+
+          token = await updateFusionAuthRegistration(tokenData);
+        }
+        }
+      }
+
+      await saveSession();
+
+      await this.redisService.setJsonData(
+        `CK:${tenant}:FNGK:AFP:FNK:${ufClientType}:CATK:${ag}:AFGK:${app}:AFK:session:AFVK:${version}:${loggedInUser?.loginId}_variables`,
+        JSON.stringify(orpAccessObj),
+        process.env.CLIENTCODE,
       );
-      await this.throwCustomException(error);
+
+      return {
+        token,
+        authorized: true,
+        email: loggedInUser.email,
+        redirectToORPSelector,
+      };
     }
+
+    // User does not exist locally: validate the FusionAuth OAuth login.
+    const fusionAuthAccessTokenFromRequest =
+      fusionAuthLoginResponse?.access_token;
+
+    if (!fusionAuthAccessTokenFromRequest) {
+      throw new UnauthorizedException('Invalid Credentials');
+    }
+
+    const fusionPayload = await this.jwtService.verifyToken(
+      fusionAuthAccessTokenFromRequest,
+    );
+
+    if (!fusionPayload) {
+      throw new UnauthorizedException('Invalid Credentials');
+    }
+
+    const authentication_type = fusionPayload?.authenticationType;
+
+    if (!authentication_type || authentication_type != 'OPENID_CONNECT') {
+      throw new UnauthorizedException('Invalid Credentials');
+    }
+
+    const userInfoRes = await fetch(
+      `${config.fusionAuthBaseUrl}/oauth2/userinfo`,
+      {
+        headers: {
+          Authorization: `Bearer ${fusionAuthLoginResponse.access_token}`,
+        },
+      },
+    );
+
+    const userInfo = await userInfoRes.json();
+
+    const now = new Date().toISOString();
+
+    const tam_tenant_user_data = {
+      user_unique_id: userInfo.sub,
+      email: username,
+      password: '',
+      first_name: username,
+      last_name: username,
+      login_id: username,
+      user_code: '',
+      status: '',
+      profile: '',
+      tenant_code: tenant,
+      trs_created_by: username || 'anonymous',
+      trs_modified_date: now,
+      trs_modified_by: username || 'anonymous',
+      trs_access_profile: '',
+      trs_org_grp_code: '',
+      trs_org_code: '',
+      trs_role_grp_code: '',
+      trs_role_code: '',
+      trs_ps_grp_code: '',
+      trs_ps_code: '',
+      trs_sub_org_grp_code: '',
+      trs_sub_org_code: '',
+      trs_tenant_id: tenant,
+    };
+
+    const tamTenantUserRes = await this.insertIntoTable(
+      'tam_tenant_user',
+      tam_tenant_user_data,
+    );
+
+    const org_tu_id = tamTenantUserRes.data[0]?.org_tu_id;
+
+    const tam_app_user_data = {
+      user_unique_id: userInfo.sub,
+      no_of_products_service: '',
+      access_profile: [],
+      is_app_admin: false,
+      last_active: '',
+      access_expires: '',
+      tenant_code: tenant,
+      ag_code: ag,
+      app_code: app,
+      org_tu_id,
+      trs_created_date: now,
+      trs_created_by: username || 'anonymous',
+      trs_modified_date: now,
+      trs_modified_by: username || 'anonymous',
+      trs_status: '',
+      trs_next_status: '',
+      trs_process_id: '',
+      trs_access_profile: '',
+      trs_org_grp_code: '',
+      trs_org_code: '',
+      trs_role_grp_code: '',
+      trs_role_code: '',
+      trs_ps_grp_code: '',
+      trs_ps_code: '',
+      trs_sub_org_grp_code: '',
+      trs_sub_org_code: '',
+      trs_app_code: '',
+      trs_tenant_id: tenant,
+    };
+
+    await this.insertIntoTable('tam_app_user', tam_app_user_data);
+
+    throw new UnauthorizedException(
+      `User access pending for ${tamTenantUserRes.data[0].login_id ?? tamTenantUserRes.data[0]?.email} , you'll be notified when approved`,
+    );
+  } catch (error: any) {
+    await this.commonService.errorLog(
+      'Technical',
+      'AK',
+      'Fatal',
+      'AUTH002',
+      error,
+      'LoginScreen',
+      '',
+      {
+        artifact: 'LoginScreen',
+        users: username,
+      },
+    );
+
+    await this.throwCustomException(error);
   }
+}
+
 
   async getApplicationTenantFusionauthDetails (app_tenant : string | undefined = undefined) {
       const config = this.getConfig();
