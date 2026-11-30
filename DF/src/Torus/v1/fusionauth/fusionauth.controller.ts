@@ -15,7 +15,11 @@ export class FusionAuthController {
 
   @Post('otp/verify')
   verifyOtp(@Body() dto: VerifyOtpDto) {
-    return this.fusionAuthService.verifyOtp(dto.phone_number, dto.otp);
+    return this.fusionAuthService.verifyOtp(
+      dto.phone_number,
+      dto.otp,
+      dto.access_profile,
+    );
   }
 
   @Post('user/update')

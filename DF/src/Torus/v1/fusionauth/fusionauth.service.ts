@@ -140,7 +140,7 @@ export class FusionAuthService {
     return { message: 'OTP sent' }; // never return start.data.code
   }
 
-  async verifyOtp(phoneNumber: string, otp: string) {
+  async verifyOtp(phoneNumber: string, otp: string, access_profile?: string[]) {
     const fusionAuthDetails = await this.ufService.getFusionAuthCredentials(
       undefined,
       true,
@@ -157,18 +157,26 @@ export class FusionAuthService {
       { code, oneTimeCode: otp },
     );
     if (!res.ok) throw new UnauthorizedException('Invalid or expired OTP');
-    await this.redisService.del(`fa_pwless:${phoneNumber}`);
+    await this.redisService.del(
+      `${tenant}_${ag}_${app}_fa_pwless:${phoneNumber}`,
+    );
 
     const { token, refreshToken, user } = res.data;
-    const createUserResult = await this.createUserInAuthTables(
+    await this.createUserInAuthTables(
       user,
       token,
       refreshToken,
+      access_profile,
     ); // create user in auth tables if not exists
     return { token, refreshToken, user };
   }
 
-  async createUserInAuthTables(user: any, token: string, refreshToken: string) {
+  async createUserInAuthTables(
+    user: any,
+    token: string,
+    refreshToken: string,
+    access_profile?: string[],
+  ) {
     try {
       const schemaName = new URL(process.env.PG_URL).searchParams.get('schema');
       const userExistQuery = `select org_tu_id from ${schemaName}.tam_tenant_user where user_unique_id = $1 and tenant_code = $2`;
@@ -199,7 +207,7 @@ export class FusionAuthService {
       } else {
         org_tu_id = userExistResult?.[0]?.org_tu_id;
       }
-      const userExistInAppTableQuery = `select org_tu_id from ${schemaName}.tam_app_user where org_tu_id = $1 and tenant_code = $2 and ag_code =$3 and app_code = $4`;
+      const userExistInAppTableQuery = `select org_au_id from ${schemaName}.tam_app_user where org_tu_id = $1 and tenant_code = $2 and ag_code =$3 and app_code = $4`;
       const userExistInAppTableResult = await this.ufService.query(
         userExistInAppTableQuery,
         [org_tu_id, tenant, ag, app],
@@ -211,38 +219,33 @@ export class FusionAuthService {
       const decoded = await this.jwtService.verifyToken(token);
       const sessionListCacheKey = `CK:TGA:FNGK:SETUP:FNK:SF:CATK:${tenant}:AFGK:${ag}:AFK:${app}:AFVK:v1:session`;
 
+      const ap = access_profile?.length ? access_profile : [];
+      const app_user_data = {
+        user_unique_id: user.id,
+        no_of_products_service: '',
+        access_profile: ap,
+        is_app_admin: false,
+        last_active: '',
+        access_expires: '',
+        tenant_code: tenant,
+        ag_code: ag,
+        app_code: app,
+        org_tu_id: org_tu_id,
+        trs_created_by: user.username,
+        trs_tenant_id: tenant,
+      };
       if (!userExistInAppTableResult.length) {
-        const app_user_data = {
-          user_unique_id: user.id,
-          no_of_products_service: '',
-          access_profile: [],
-          is_app_admin: false,
-          last_active: '',
-          access_expires: '',
-          tenant_code: tenant,
-          ag_code: ag,
-          app_code: app,
-          org_tu_id: org_tu_id,
-          trs_created_by: user.username,
-          trs_tenant_id: tenant,
-        };
         createAppUserResult = await this.ufService.insertIntoTable(
           'tam_app_user',
           app_user_data,
         );
-
-        await this.ufService.addSession(
-          {
-            accessToken: token,
-            sid: decoded.sid,
-            refreshToken,
-            refreshTokenId: decoded.sid,
-            createdOn: new Date().toISOString(),
-          },
-          sessionListCacheKey,
+      } else {
+        app_user_data['org_au_id'] = userExistInAppTableResult?.[0]?.org_au_id;
+        createAppUserResult = await this.ufService.updateTable(
+          'tam_app_user',
+          app_user_data,
+          'org_au_id',
         );
-
-        return createAppUserResult;
       }
 
       await this.ufService.addSession(
@@ -301,12 +304,14 @@ export class FusionAuthService {
       );
 
       return 'User updated successfully';
-    } catch (error) {
+    } catch (error: any) {
       if (error instanceof HttpException) {
         throw error;
       }
+      console.error('createOrUpdateUser Error:', error);
+
       throw new InternalServerErrorException(
-        'Could not complete registration process',
+        error.message || 'Failed to update user details',
       );
     }
   }
@@ -346,12 +351,14 @@ export class FusionAuthService {
       );
 
       return 'User updated successfully';
-    } catch (error) {
+    } catch (error: any) {
       if (error instanceof HttpException) {
         throw error;
       }
+      console.error('saveTPIN Error:', error);
+
       throw new InternalServerErrorException(
-        'Could not complete registration process',
+        error.message || 'Failed to save TPIN',
       );
     }
   }
@@ -382,16 +389,18 @@ export class FusionAuthService {
 
       if (storedPin) {
         const result = this.ufService.comparePasswords(pin, storedPin);
-        return result;
+        return { result };
       } else {
         throw new UnauthorizedException('Pin not found');
       }
-    } catch (error) {
+    } catch (error: any) {
       if (error instanceof HttpException) {
         throw error;
       }
+      console.error('verifyTPIN Error:', error);
+
       throw new InternalServerErrorException(
-        'Could not complete registration process',
+        error.message || 'Failed to verify TPIN',
       );
     }
   }
