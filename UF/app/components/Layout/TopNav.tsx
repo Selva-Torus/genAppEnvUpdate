@@ -71,7 +71,8 @@ const TopNav = ({
   logo,
   appLogo,
   userDetails,
-  navBarItemsOrder: navBarItemsOrderProp
+  navBarItemsOrder: navBarItemsOrderProp,
+  productNavigationData,
 }: {
   navData: MenuStructure
   listMenuItems?: boolean
@@ -83,6 +84,7 @@ const TopNav = ({
   appLogo?: string
   userDetails: any
   navBarItemsOrder?: NavBarOrderItem[]
+  productNavigationData: any
 }) => {
   const router = useRouter()
   const { token } = useGlobal()
@@ -101,12 +103,12 @@ const TopNav = ({
   const popoverButtonElement = useRef(null)
   const brandTextColor = useMemo(() => {
     return isLightColor(brandColor)
-  } , [brandColor])
-  const menuBgColor =""
-  const menuTextColor =""
-  const menuSelectionBgColor =""
-  const menuSelectionTextColor =""  
-  const oprTemplate ="wallet"
+  }, [brandColor])
+  const menuBgColor = ""
+  const menuTextColor = ""
+  const menuSelectionBgColor = ""
+  const menuSelectionTextColor = ""
+  const oprTemplate = "wallet"
   // Always work with the 24 grid version of the saved order
   const navBarItemsOrder = useMemo(
     () => normalizeNavBarItems(navBarItemsOrderProp),
@@ -190,7 +192,7 @@ const TopNav = ({
 
     // Re-check once fonts are loaded, as text width changes after that
     if (typeof document !== 'undefined' && (document as any).fonts?.ready) {
-      ;(document as any).fonts.ready.then(checkOverflow)
+      ; (document as any).fonts.ready.then(checkOverflow)
     }
 
     return () => {
@@ -593,9 +595,9 @@ const TopNav = ({
                         src={getCdnImage(menu.icon)}
                         style={{
                           filter:
-                           getMenuIconColor(selected) === "#fff"
-                                    ? "brightness(0) invert(1)"
-                                    : "brightness(0)",
+                            getMenuIconColor(selected) === "#fff"
+                              ? "brightness(0) invert(1)"
+                              : "brightness(0)",
                         }}
                       />
                     ) : (
@@ -731,12 +733,13 @@ const TopNav = ({
     >
       {oprTemplate == "wallet" ?
         <OPRTemplate
-            fullView
-          /> :
-          <OPRTopNavSelector
-            selectedAccessProfile={selectedAccessProfile}
-            fullView
-          /> 
+          fullView
+          productNavigationData={productNavigationData}
+        /> :
+        <OPRTopNavSelector
+          selectedAccessProfile={selectedAccessProfile}
+          fullView
+        />
       }
     </div>
   )
@@ -921,7 +924,7 @@ const TopNav = ({
         )}
         {
           pathname === '/select-context' || pathname == '/app-hub' ?
-          profileSection : <></>
+            profileSection : <></>
         }
       </div>
     )
@@ -950,7 +953,7 @@ const TopNav = ({
       )}
       {
         pathname === '/select-context' || pathname == '/app-hub' ?
-        profileSection : <></>
+          profileSection : <></>
       }
     </div>
   )

@@ -1,6 +1,6 @@
-import type { PopupPlacement } from '@/components/Popup'
-import React, { useContext, useEffect, useMemo } from 'react'
+import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { useRouter } from 'next/navigation'
 import { setCookie } from '../cookieMgment'
 import { AxiosService } from '../axiosService'
 import clsx from 'clsx'
@@ -38,6 +38,8 @@ interface Product {
     psLogo: string
     psId: string
     roleGrp: RoleGroup[]
+    webScreen?: string
+    mobileScreen?: string
 }
 
 interface ProductGroup {
@@ -182,15 +184,77 @@ const RenderProd = ({
     prodGrpData,
     selectedProd,
     onSelectProd,
-    closeModal
+    closeModal,
+    anchorRef,
+    placement = 'bottom'
 }: {
     prodGrpData: ProductGroup[]
     selectedProd: any
     onSelectProd: (prod: any, prodItem: Product) => void
     closeModal: () => void
+    anchorRef: React.RefObject<HTMLElement | null>
+    placement?: string
 }) => {
     const { borderColor, isDark, bgColor } = useTheme()
     const [searchTerm, setSearchTerm] = React.useState('')
+    const panelRef = useRef<HTMLDivElement>(null)
+    const [panelStyle, setPanelStyle] = React.useState<React.CSSProperties>({
+        position: 'fixed',
+        visibility: 'hidden'
+    })
+
+    useLayoutEffect(() => {
+        const GAP = 8
+        const MARGIN = 8
+
+        const recalc = () => {
+            const anchor = anchorRef.current
+            if (!anchor) return
+            const rect = anchor.getBoundingClientRect()
+            const width = Math.min(400, window.innerWidth - MARGIN * 2)
+
+            let left: number
+            if (String(placement).endsWith('-end')) {
+                left = rect.right - width
+            } else if (String(placement).endsWith('-start')) {
+                left = rect.left
+            } else {
+                left = rect.left + rect.width / 2 - width / 2
+            }
+            left = Math.max(MARGIN, Math.min(left, window.innerWidth - width - MARGIN))
+
+            const top = rect.bottom + GAP
+            const maxHeight = Math.max(200, window.innerHeight - top - MARGIN)
+
+            setPanelStyle({
+                position: 'fixed',
+                top,
+                left,
+                width,
+                maxHeight,
+                zIndex: 9999
+            })
+        }
+
+        recalc()
+        window.addEventListener('resize', recalc)
+        window.addEventListener('scroll', recalc, true)
+        return () => {
+            window.removeEventListener('resize', recalc)
+            window.removeEventListener('scroll', recalc, true)
+        }
+    }, [anchorRef, placement])
+
+    useEffect(() => {
+        const onMouseDown = (e: MouseEvent) => {
+            const target = e.target as Node
+            if (panelRef.current?.contains(target)) return
+            if (anchorRef.current?.contains(target)) return
+            closeModal()
+        }
+        document.addEventListener('mousedown', onMouseDown)
+        return () => document.removeEventListener('mousedown', onMouseDown)
+    }, [anchorRef, closeModal])
 
     useEffect(() => {
         const onKeyDown = (e: KeyboardEvent) => {
@@ -236,112 +300,98 @@ const RenderProd = ({
         )
     }
 
-
     return createPortal(
         <div
-            className="fixed inset-0 z-[999]"
-            onClick={closeModal}
+            ref={panelRef}
+            role='dialog'
+            style={panelStyle}
+            className={clsx(
+                'flex flex-col gap-4 rounded-xl border p-4 shadow-xl bg-white',
+                borderColor,
+                isDark ? 'text-white' : 'text-black'
+            )}
         >
+            <div className='flex w-full items-center justify-between'>
+                <Text contentAlign='left'>Products</Text>
+                <button onClick={closeModal}>
+                    <MdClose />
+                </button>
+            </div>
+
             <div
-                role="dialog"
-                onClick={e => e.stopPropagation()}
                 className={clsx(
-                    'absolute top-[70px] right-[100px] flex w-[310px] max-h-[70vh] flex-col gap-3 rounded-xl border p-3 shadow-xl bg-white',
-                    borderColor,
-                    bgColor,
-                    isDark ? 'text-white' : 'text-black'
+                    'flex w-full items-center gap-[.5vw] rounded-lg border px-4 py-2',
+                    borderColor
                 )}
             >
-                {/* Header */}
-                <div className="flex w-full items-center justify-between">
-                    <Text contentAlign="left">Products</Text>
-                    <button onClick={closeModal}>
-                        <MdClose />
-                    </button>
-                </div>
-
-                {/* Search */}
-                <div
-                    className={clsx(
-                        'flex w-full items-center gap-2 rounded-lg border px-3 py-2',
-                        borderColor
-                    )}
-                >
+                <span>
                     <LuSearch />
-                    <input
-                        value={searchTerm}
-                        onChange={e => setSearchTerm(e.target.value)}
-                        placeholder="Search"
-                        className={clsx('w-full outline-none', bgColor)}
-                    />
-                </div>
+                </span>
+                <input
+                    value={searchTerm}
+                    onChange={e => setSearchTerm(e.target.value)}
+                    placeholder={'Search'}
+                    className={clsx(`w-full outline-none`, bgColor)}
+                />
+            </div>
 
-                {/* Product List */}
-                <div className="flex max-h-[50vh] flex-col gap-4 overflow-y-auto">
-                    {filteredData.map((prodGrp: ProductGroup) =>
-                        prodGrp?.ps?.length ? (
-                            <div
-                                key={prodGrp.psGrpId}
-                                className="flex flex-col gap-2"
-                            >
-                                <Text contentAlign="left">
-                                    {prodGrp.psGrpName}
-                                </Text>
+            <div className='flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto pr-1 scrollbar-hide'>
+                {filteredData.map((prodGrp: ProductGroup) =>
+                    prodGrp?.ps?.length ? (
+                        <div key={prodGrp.psGrpId} className='flex flex-col gap-2'>
+                            <Text contentAlign='left'>{prodGrp.psGrpName}</Text>
 
-                                <div className="grid grid-cols-1 gap-2">
-                                    {prodGrp.ps.map((prod: Product) => (
-                                        <button
-                                            key={prod.psId}
-                                            title={prod.psName}
-                                            className={clsx(
-                                                'flex h-12 w-full items-center gap-3 rounded-lg border p-2 text-left hover:bg-[var(--hover-color)]',
-                                                borderColor,
-                                                {
-                                                    'bg-[var(--selection-color)]':
-                                                        isProdSelected(prod, prodGrp)
-                                                }
-                                            )}
-                                            onClick={() => {
-                                                onSelectProd(
-                                                    {
-                                                        psGrpCode: prodGrp.psGrpCode,
-                                                        psGrpName: prodGrp.psGrpName,
-                                                        psCode: prod.psCode,
-                                                        psName: prod.psName,
-                                                        psLogo: prod?.psLogo ?? ''
-                                                    },
-                                                    prod
+                            <div className='grid grid-cols-4 gap-3'>
+                                {prodGrp.ps.map((prod: Product) => (
+                                    <button
+                                        key={prod.psId}
+                                        title={prod.psName}
+                                        className={clsx(
+                                            'flex h-24 min-w-0 flex-col justify-between rounded-lg border p-3 text-left transition-colors hover:bg-[var(--hover-color)]',
+                                            borderColor,
+                                            {
+                                                'bg-[var(--selection-color)]': isProdSelected(
+                                                    prod,
+                                                    prodGrp
                                                 )
-                                                closeModal()
-                                            }}
-                                        >
-                                            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-white">
-                                                {prod.psLogo ? (
-                                                    <Image
-                                                        className="h-7 w-7 object-contain"
-                                                        width={40}
-                                                        height={40}
-                                                        src={getCdnImage(prod.psLogo)}
-                                                        alt={prod.psName}
-                                                    />
-                                                ) : (
-                                                    <ProdStructure
-                                                        height="18"
-                                                        width="18"
-                                                    />
-                                                )}
-                                            </span>
-
-                                            <span className="truncate text-sm">
-                                                {prod.psName}
-                                            </span>
-                                        </button>
-                                    ))}
-                                </div>
+                                            }
+                                        )}
+                                        onClick={() => {
+                                            onSelectProd(
+                                                {
+                                                    psGrpCode: prodGrp.psGrpCode,
+                                                    psGrpName: prodGrp.psGrpName,
+                                                    psCode: prod.psCode,
+                                                    psName: prod.psName,
+                                                    psLogo: prod?.psLogo ?? ''
+                                                },
+                                                prod
+                                            )
+                                            closeModal()
+                                        }}
+                                    >
+                                        <span className='flex h-9 w-9 items-center justify-center rounded-md bg-white'>
+                                            {prod.psLogo ? (
+                                                <Image
+                                                    className='h-7 w-7 object-contain'
+                                                    width={40}
+                                                    height={40}
+                                                    src={getCdnImage(prod.psLogo)}
+                                                    alt={prod.psName}
+                                                />
+                                            ) : (
+                                                <LuPackage className='text-black' size={20} />
+                                            )}
+                                        </span>
+                                        <span className='block w-full truncate text-sm'>
+                                            {prod.psName}
+                                        </span>
+                                    </button>
+                                ))}
                             </div>
-                        ) : null
-                    )}
-                </div>
+                        </div>
+                    ) : null
+                )}
             </div>
         </div>,
         document.body
@@ -351,13 +401,15 @@ const RenderProd = ({
 const OPRTemplate = ({
     className,
     fullView = true,
-    popupPlacement
+    productNavigationData
 }: {
     fullView: boolean
     className?: string
-    popupPlacement?: PopupPlacement
+    productNavigationData: any
 }) => {
+    const router = useRouter()
     const [isProdOpen, setIsProdOpen] = React.useState(false)
+    const prodPopupRef = React.useRef<HTMLButtonElement>(null)
     const { matchedAccessProfileData, setMatchedAccessProfileData } = useContext(
         TotalContext
     ) as TotalContextProps
@@ -406,6 +458,25 @@ const OPRTemplate = ({
 
         if (callApi) {
             getAccessToken(role, org, subOrg, prod, profile)
+        }
+    }
+
+    const navigateToWebScreen = (webScreen?: string) => {
+        if (!webScreen) return
+
+        for (const menu of (productNavigationData ?? []) as any[]) {
+            const screen = menu?.screenDetails?.find(
+                (prod: any) => prod?.key === webScreen
+            )
+            if (screen) {
+                const routingName =
+                    '/' +
+                    screen.name.replace(/ /g, '_') +
+                    '_' +
+                    screen.key.split(':').at(-1)
+                router.push(routingName)
+                return
+            }
         }
     }
 
@@ -479,7 +550,7 @@ const OPRTemplate = ({
         return productList
     }, [matchedAccessProfileData, selectedOrg, selectedSubOrg])
 
-    const handleSelectProd = (prod: any, prodItem: Product) => {
+    const handleSelectProd = async (prod: any, prodItem: Product) => {
         const isSameProduct =
             selectedProd?.psCode === prod.psCode &&
             selectedProd?.psGrpCode === prod.psGrpCode
@@ -498,7 +569,17 @@ const OPRTemplate = ({
                 roleName: firstRole.roleName
             }
             setSelectedRole(role)
-            getAccessToken(role, selectedOrg, selectedSubOrg, prod, matchedAccessProfileData)
+
+            const success = await getAccessToken(
+                role,
+                selectedOrg,
+                selectedSubOrg,
+                prod,
+                matchedAccessProfileData
+            )
+            if (success) {
+                navigateToWebScreen(prodItem.webScreen)
+            }
         } else {
             setSelectedRole(null)
         }
@@ -510,7 +591,7 @@ const OPRTemplate = ({
         subOrg: any,
         prod: any,
         profile: any
-    ) => {
+    ): Promise<boolean> => {
         try {
             const selectedCombo = {
                 orgGrpCode: org?.orgGrpCode,
@@ -551,9 +632,12 @@ const OPRTemplate = ({
                         })
                     )
                 )
+                return true
             }
+            return false
         } catch (error) {
             console.error(error)
+            return false
         }
     }
 
@@ -604,6 +688,7 @@ const OPRTemplate = ({
 
             <>
                 <button
+                    ref={prodPopupRef}
                     onClick={() => setIsProdOpen(prev => !prev)}
                     className={clsx(
                         'flex items-center justify-center gap-2 rounded-full bg-[var(--brand-color)]',
@@ -719,6 +804,8 @@ const OPRTemplate = ({
                     selectedProd={selectedProd}
                     onSelectProd={handleSelectProd}
                     closeModal={() => setIsProdOpen(false)}
+                    anchorRef={prodPopupRef}
+                    placement={'bottom'}
                 />
             )}
         </div>

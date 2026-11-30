@@ -449,6 +449,7 @@ const LayoutDecider = ({
           navigationStyles={navigationStyles}
           userDetails={userDetails}
           navBarItemsOrder={navBarItemsOrder}
+          productNavigationData={navData}
         />
       </div>
       <div className='flex h-[90%] 2xl:h-[95%] flex-1'>
