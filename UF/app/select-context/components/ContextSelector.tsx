@@ -35,7 +35,7 @@ const ContextSelector = () => {
     []
   )
   const [navigationStyles] = useState<'vertical' | 'horizontal'>("horizontal");
-  const { userDetails, setUserDetails , setMatchedAccessProfileData, setLockedData } = useContext(
+  const { userDetails, setUserDetails, setMatchedAccessProfileData, setLockedData } = useContext(
     TotalContext
   ) as TotalContextProps
   const tp_ps: any = getCookie('tp_ps')
@@ -45,42 +45,42 @@ const ContextSelector = () => {
   const [accessProfiles, setAccessProfiles] = useState<any[]>([])
   const router = useRouter()
   const [loading, setLoading] = useState(false)
-  const { branding , token } = useGlobal()
+  const { branding, token } = useGlobal()
   const { brandColor } = branding
   const [selectedCombination, setSelectedCombination] = useState<
     Record<string, string>
   >({})
-  const { borderColor , isDark } = useTheme()
+  const { borderColor, isDark } = useTheme()
   const bgHeaderColor = isDark ? "bg-gray-700" : "bg-gray-100"
   const [selectedOrg, setSelectedOrg] = useState<Record<string, string>>({})
   const [selectedPs, setSelectedPs] = useState<Record<string, string>>({})
   const [selectedRole, setSelectedRole] = useState<Record<string, string>>({})
   const [orgGrpData, setOrgGrpData] = useState<any>([])
-  const [isPending, startTransition] = useTransition();  
-  let landingScreen:string = 'CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:transactionProduct:AFVK:v1';
+  const [isPending, startTransition] = useTransition();
+  let landingScreen: string = 'CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:transactionProduct:AFVK:v1';
   let screenDetails: any = {
-           keys:[
-  {
-    "screenName": "transactions",
-    "screensName": "transactions-v1",
-    "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:transactionProduct:AFVK:v1"
-  },
-  {
-    "screenName": "nf transactions",
-    "screensName": "nf_transactions-v1",
-    "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:nfTransactionProduct:AFVK:v1"
-  },
-  {
-    "screenName": "simulator",
-    "screensName": "simulator-v1",
-    "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:ackSimulator:AFVK:v1"
-  },
-  {
-    "screenName": "dashboard",
-    "screensName": "dashboard-v1",
-    "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:dashboard:AFVK:v1"
-  }
-]
+    keys: [
+      {
+        "screenName": "transactions",
+        "screensName": "transactions-v1",
+        "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:transactionProduct:AFVK:v1"
+      },
+      {
+        "screenName": "nf transactions",
+        "screensName": "nf_transactions-v1",
+        "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:nfTransactionProduct:AFVK:v1"
+      },
+      {
+        "screenName": "simulator",
+        "screensName": "simulator-v1",
+        "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:ackSimulator:AFVK:v1"
+      },
+      {
+        "screenName": "dashboard",
+        "screensName": "dashboard-v1",
+        "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:dashboard:AFVK:v1"
+      }
+    ]
   }
   screenDetails = screenDetails.keys
 
@@ -169,33 +169,33 @@ const ContextSelector = () => {
       setSelectedOrg(
         selectedCombinationData
           ? {
-              orgCode: selectedCombinationData?.subOrgCode
-                ? selectedCombinationData.subOrgCode
-                : selectedCombinationData.orgCode,
-              orgGrpCode: selectedCombinationData?.subOrgGrpCode
-                ? selectedCombinationData.subOrgGrpCode
-                : selectedCombinationData.orgGrpCode,
-              orgGrpName: selectedCombinationData?.subOrgGrpName
-                ? selectedCombinationData.subOrgGrpName
-                : selectedCombinationData.orgGrpName,
-              orgName: selectedCombinationData?.subOrgName
-                ? selectedCombinationData.subOrgName
-                : selectedCombinationData.orgName,
-              path: selectedCombinationData?.orgPath,
-              id: selectedCombinationData?.id,
-              mainOrgGrpCode: selectedCombinationData?.subOrgGrpCode
-                ? selectedCombinationData.orgGrpCode
-                : undefined,
-              mainOrgCode: selectedCombinationData?.subOrgCode
-                ? selectedCombinationData.orgCode
-                : undefined,
-              mainOrgGrpName: selectedCombinationData?.subOrgGrpName
-                ? selectedCombinationData.orgGrpName
-                : undefined,
-              mainOrgName: selectedCombinationData?.subOrgName
-                ? selectedCombinationData.orgName
-                : undefined
-            }
+            orgCode: selectedCombinationData?.subOrgCode
+              ? selectedCombinationData.subOrgCode
+              : selectedCombinationData.orgCode,
+            orgGrpCode: selectedCombinationData?.subOrgGrpCode
+              ? selectedCombinationData.subOrgGrpCode
+              : selectedCombinationData.orgGrpCode,
+            orgGrpName: selectedCombinationData?.subOrgGrpName
+              ? selectedCombinationData.subOrgGrpName
+              : selectedCombinationData.orgGrpName,
+            orgName: selectedCombinationData?.subOrgName
+              ? selectedCombinationData.subOrgName
+              : selectedCombinationData.orgName,
+            path: selectedCombinationData?.orgPath,
+            id: selectedCombinationData?.id,
+            mainOrgGrpCode: selectedCombinationData?.subOrgGrpCode
+              ? selectedCombinationData.orgGrpCode
+              : undefined,
+            mainOrgCode: selectedCombinationData?.subOrgCode
+              ? selectedCombinationData.orgCode
+              : undefined,
+            mainOrgGrpName: selectedCombinationData?.subOrgGrpName
+              ? selectedCombinationData.orgGrpName
+              : undefined,
+            mainOrgName: selectedCombinationData?.subOrgName
+              ? selectedCombinationData.orgName
+              : undefined
+          }
           : {}
       )
     }
@@ -270,17 +270,17 @@ const ContextSelector = () => {
     }
     setLoading(true)
     try {
-     const res = await axios.post(`${basePath}/next-api/auth/get-access-token`, 
+      const accessProfileObj = accessProfiles.find(
+        item => item.accessProfile === selectedAccessProfile[0]
+      )
+      const res = await axios.post(`${basePath}/next-api/auth/get-access-token`,
         {
           selectedCombination: selectedCombo,
           selectedAccessProfile: selectedAccessProfile[0],
-          dap:
-            accessProfiles.find(
-              item => item.accessProfile === selectedAccessProfile[0]
-            )?.dap ?? undefined,
+          dap: accessProfileObj?.dap ?? undefined,
           ufClientType: 'UFW'
         }
-)
+      )
       if (res.status == 200) {
         setCookie(
           'tp_ps',
@@ -293,14 +293,25 @@ const ContextSelector = () => {
         )
         setMatchedAccessProfileData({})
         startTransition(() => {
-          router.push(landingScreen)
+          if (accessProfileObj?.landingScreen?.webScreen) {
+            screenDetails.forEach((screen: any) => {
+              if (accessProfileObj?.landingScreen?.webScreen === screen.ufKey) {
+                landingScreen = screen.screensName
+              }
+            })
+            landingScreen =
+              landingScreen.split('-')[0] + '_' + landingScreen.split('-').at(-1)
+            router.push(landingScreen)
+          } else {
+            router.push(landingScreen)
+          }
         })
         router.refresh()
         // here we have to set the default authentication route
         setLoading(false)
-      }  else {
-      setLoading(false)
-      toast('Error Fetching AccessToken', 'danger')
+      } else {
+        setLoading(false)
+        toast('Error Fetching AccessToken', 'danger')
       }
     } catch (error) {
       setLoading(false)
@@ -336,26 +347,26 @@ const ContextSelector = () => {
     'gridColumn'?: string
     'gridRow'?: string
   }[] = [
-  {
-    "name": "app logo",
-    "gridColumn": "1/3"
-  },
-  {
-    "name": "menu items",
-    "gridRow": "1/6",
-    "gridColumn": "3/8"
-  },
-  {
-    "name": "profile",
-    "gridRow": "12/13",
-    "gridColumn": "12/13"
-  },
-  {
-    "name": "opr matrix",
-    "gridRow": "6/9",
-    "gridColumn": "9/12"
-  }
-]
+      {
+        "name": "app logo",
+        "gridColumn": "1/3"
+      },
+      {
+        "name": "menu items",
+        "gridRow": "1/6",
+        "gridColumn": "3/8"
+      },
+      {
+        "name": "profile",
+        "gridRow": "12/13",
+        "gridColumn": "12/13"
+      },
+      {
+        "name": "opr matrix",
+        "gridRow": "6/9",
+        "gridColumn": "9/12"
+      }
+    ]
 
   const logo: string = ""
   const appLogo: string = "torus/9.1/CT005/resources/images/White global payment hub.png"
@@ -369,7 +380,7 @@ const ContextSelector = () => {
         brandColor={brandColor}
         mode='closed'
         listMenuItems={false}
-        navBarItemsOrder={navigationStyles === 'vertical' ? [] :navBarItemsOrder}
+        navBarItemsOrder={navigationStyles === 'vertical' ? [] : navBarItemsOrder}
         appLogo={appLogo}
         logo={logo}
       />

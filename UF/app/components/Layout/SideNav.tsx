@@ -216,8 +216,7 @@ const SideNav = ({
     if (sidebarStyle == 'compact') {
       return 'flex flex-col gap-[0.25vh] cursor-pointer items-center'
     }
-    return `flex ${
-      sidebarStyle === 'condensed' ? 'flex-col' : 'flex-row'
+    return `flex ${sidebarStyle === 'condensed' ? 'flex-col' : 'flex-row'
       } gap-[0.95vh] cursor-pointer items-center`
   }
 
@@ -519,7 +518,7 @@ const SideNav = ({
   const oprMatrixSection = (
     <div
       className={clsx('px-0 col-span-full flex flex-col justify-start overflow-x-hidden [&>*]:h-auto [&>*]:flex-none', {
-        hidden: !tp_ps,
+        hidden: !tp_ps && oprTemplate !== "wallet",
         '': fullView
       })}
       style={getGridStyle('opr matrix')}

@@ -177,9 +177,7 @@ const buildSelectionFromCombination = (profile: any, combo: any) => {
 
     const valid = !!o && subOrgFound && !!ps && roleFound
 
-    const webScreen = ps?.webScreen
-
-    return { org, subOrg, prod, role, valid, webScreen }
+    return { org, subOrg, prod, role, valid }
 }
 
 const RenderProd = ({
@@ -597,10 +595,7 @@ const OPRTemplate = ({
             return
         }
 
-        const { org, subOrg, prod, role, webScreen } = buildSelectionFromCombination(
-            profile,
-            combo
-        )
+        const { org, subOrg, prod, role } = buildSelectionFromCombination(profile, combo)
 
         setSelectedOrg(org)
         setSelectedSubOrg(subOrg)
@@ -608,10 +603,7 @@ const OPRTemplate = ({
         setSelectedRole(role)
 
         if (callApi) {
-            const success = await getAccessToken(role, org, subOrg, prod, profile)
-            if (success) {
-                navigateToWebScreen(webScreen)
-            }
+            await getAccessToken(role, org, subOrg, prod, profile)
         }
     }
 
@@ -778,7 +770,7 @@ const OPRTemplate = ({
 
     return (
         <div className={clsx(`h-full flex items-center gap-2  ${fullView ? "justify-evenly" : "justify-around px-4"} overflow-visible min-w-0`, className)}>
-            <>
+            {/* <>
                 <button
                     className={clsx(
                         'flex items-center justify-center gap-2 rounded-full bg-[var(--brand-color)]',
@@ -819,7 +811,7 @@ const OPRTemplate = ({
                         </div>
                     )}
                 </button>
-            </>
+            </> */}
 
             <>
                 <button
@@ -872,7 +864,7 @@ const OPRTemplate = ({
                 </button>
             </>
 
-            <>
+            {/* <>
                 <button
                     className={clsx(
                         'flex items-center justify-center gap-2 rounded-full bg-[var(--brand-color)]',
@@ -913,7 +905,7 @@ const OPRTemplate = ({
                         </div>
                     )}
                 </button>
-            </>
+            </> */}
 
             {fullView ? (
                 <div title={selectedAccessProfile.length ? selectedAccessProfile[0] : "Select Access Profile"} className='w-[8vw]'>

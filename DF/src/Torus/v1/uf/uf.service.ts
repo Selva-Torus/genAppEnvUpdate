@@ -25,7 +25,7 @@ import * as FormData from 'form-data'; // Use this
 import { Readable } from 'stream';
 import { Pool } from 'pg';
 //import { v4 as uuidv4 } from 'uuid';
-import { FusionAuthApplicatonAssign, FusionAuthUserApplicatonGet, FusionAutRoleCRUDAlongWithApp,FusionAuthUserGet, FusionAuthUserCreation, FusionAuthGetTenantList, FusionAuthGetApplicationList, handleFusionAuthUserRegistrationForTokenLambda } from 'src/fusionAuth.api';
+import { FusionAuthApplicatonAssign, FusionAuthUserApplicatonGet, FusionAutRoleCRUDAlongWithApp, FusionAuthUserGet, FusionAuthUserCreation, FusionAuthGetTenantList, FusionAuthGetApplicationList, handleFusionAuthUserRegistrationForTokenLambda } from 'src/fusionAuth.api';
 import { EnvData } from 'src/envData/envData.service';
 import { decrypt } from 'src/decrypt';
 import { format } from 'date-fns';
@@ -58,7 +58,7 @@ const app = process.env.APPCODE;
 const appName = process.env.APPNAME;
 const version = process.env.VERSION;
 const schemaName = new URL(process.env.PG_URL).searchParams.get('schema')
-const oprTemplate : "standard"| "wallet" ="wallet"
+const oprTemplate: "standard" | "wallet" = "wallet"
 @Injectable()
 export class UfService implements OnModuleInit, OnModuleDestroy {
   constructor(
@@ -67,33 +67,33 @@ export class UfService implements OnModuleInit, OnModuleDestroy {
     private readonly redisService: RedisService,
     private readonly commonService: CommonService,
     private readonly envData: EnvData,
-  ) {}
-    private pool : Pool;
-    
-    async onModuleInit() {
-      this.pool = new Pool({
-       connectionString: process.env.PG_URL,
-       application_name: `${tenant}_${ag}_${app}_ufService`,
-    //   // Pool sizing
-       max: 10,                // max connections in pool
-       min: 2,                 // keep at least 2 alive
-       idleTimeoutMillis: 30000,       // close idle connections after 30s
-       connectionTimeoutMillis: 30000,  // fail fast if can't connect in 5s
-       allowExitOnIdle: false,         // keep pool alive
-       keepAlive: true,
-       keepAliveInitialDelayMillis: 10000, // start TCP keepalive probes after 10s so dead idle connections are detected before reuse
-     });
+  ) { }
+  private pool: Pool;
+
+  async onModuleInit() {
+    this.pool = new Pool({
+      connectionString: process.env.PG_URL,
+      application_name: `${tenant}_${ag}_${app}_ufService`,
+      //   // Pool sizing
+      max: 10,                // max connections in pool
+      min: 2,                 // keep at least 2 alive
+      idleTimeoutMillis: 30000,       // close idle connections after 30s
+      connectionTimeoutMillis: 30000,  // fail fast if can't connect in 5s
+      allowExitOnIdle: false,         // keep pool alive
+      keepAlive: true,
+      keepAliveInitialDelayMillis: 10000, // start TCP keepalive probes after 10s so dead idle connections are detected before reuse
+    });
     // // 🔑 Key: handle pool-level errors so they don't crash the process
-     this.pool.on('error', (err, client) => {
-       console.error('Unexpected error on idle pg client:', err.message);
-    //   // Do NOT re-throw — just log. Pool will recover automatically.
-     });
+    this.pool.on('error', (err, client) => {
+      console.error('Unexpected error on idle pg client:', err.message);
+      //   // Do NOT re-throw — just log. Pool will recover automatically.
+    });
 
 
-     // Also handle process-level unhandled errors as safety net
-     process.on('unhandledRejection', (reason) => {
-       console.error('Unhandled Rejection:', reason);
-     });
+    // Also handle process-level unhandled errors as safety net
+    process.on('unhandledRejection', (reason) => {
+      console.error('Unhandled Rejection:', reason);
+    });
 
     try {
       const client = await this.pool.connect();
@@ -106,12 +106,12 @@ export class UfService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
-   async onModuleDestroy() {
-       if (this.pool) {
+  async onModuleDestroy() {
+    if (this.pool) {
       await this.pool.end();
       console.log('PostgreSQL pool closed');
     }
-    }
+  }
 
   private isTransientPgError(err: any): boolean {
     return (
@@ -179,51 +179,51 @@ export class UfService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
- async updateTable(
-  tableName: string,
-  data: Record<string, any>,
-  primaryKey: string,
-  tenantId?: string
-) {
-  try {
-    if (!tableName) throw new Error('Table name missing');
+  async updateTable(
+    tableName: string,
+    data: Record<string, any>,
+    primaryKey: string,
+    tenantId?: string
+  ) {
+    try {
+      if (!tableName) throw new Error('Table name missing');
 
-    const columns = Object.keys(data).filter((col) => col !== primaryKey);
+      const columns = Object.keys(data).filter((col) => col !== primaryKey);
 
-    const setClause = columns
-      .map((col, i) => `${col} = $${i + 1}`)
-      .join(', ');
+      const setClause = columns
+        .map((col, i) => `${col} = $${i + 1}`)
+        .join(', ');
 
-    const values = columns.map((col) => data[col]);
+      const values = columns.map((col) => data[col]);
 
-    const whereValue = data[primaryKey];
+      const whereValue = data[primaryKey];
 
-    let whereClause = `${primaryKey} = $${columns.length + 1}`;
-    let params = [...values, whereValue];
+      let whereClause = `${primaryKey} = $${columns.length + 1}`;
+      let params = [...values, whereValue];
 
-    // 👉 Tenant condition
-    if (tenantId) {
-      whereClause += ` AND at_id = $${params.length + 1}`;
-      params.push(tenantId);
-    }
+      // 👉 Tenant condition
+      if (tenantId) {
+        whereClause += ` AND at_id = $${params.length + 1}`;
+        params.push(tenantId);
+      }
 
-    const query = `
+      const query = `
       UPDATE ${schemaName}.${tableName}
       SET ${setClause}
       WHERE ${whereClause}
       RETURNING *;
     `;
 
-    const result = await this.query(query, params);
+      const result = await this.query(query, params);
 
-    return {
-      message: `${tableName} updated successfully`,
-      data: result,
-    };
-  } catch (error) {
-    throw error;
+      return {
+        message: `${tableName} updated successfully`,
+        data: result,
+      };
+    } catch (error) {
+      throw error;
+    }
   }
-}
 
   async insertIntoTable(
     tableName: string,
@@ -231,23 +231,23 @@ export class UfService implements OnModuleInit, OnModuleDestroy {
   ) {
     try {
       if (!tableName) throw new Error('Table or schema missing');
-      
+
       // Column names
       const columns = Object.keys(data);
       // Values placeholders $1, $2 ...
       const placeholders = columns.map((_, i) => `$${i + 1}`);
       // Values array
       const values = Object.values(data);
- 
+
       // Final query
       const query = `
       INSERT INTO ${schemaName}.${tableName} (${columns.join(',')})
       VALUES (${placeholders.join(',')})
       RETURNING *;
     `;
- 
+
       const result = await this.query(query, values);
- 
+
       return {
         message: `${tableName} inserted successfully`,
         data: result,
@@ -257,21 +257,21 @@ export class UfService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
-getConfig(): FusionAuthConfig {
-  return {
-    fusionAuthBaseUrl: this.envData.getFusionAuthBaseUrl(),
-    fusionAuthApiKey: this.envData.getFusionAuthApiKey(),
-    authSecret: this.envData.getAuthSecret(),
-    authAccessTokenExpiryTime: this.envData.getAuthAccessTokenExpiryTime(),
-    authRefreshTokenExpiryTime: this.envData.getAuthRefreshTokenExpiryTime(),
-    fusionauthRefreshTokenExpiryTimeinMinutes: this.envData.getFusionAuthRefreshTokenExpiryTimeInMinutes()
-  };
-}
+  getConfig(): FusionAuthConfig {
+    return {
+      fusionAuthBaseUrl: this.envData.getFusionAuthBaseUrl(),
+      fusionAuthApiKey: this.envData.getFusionAuthApiKey(),
+      authSecret: this.envData.getAuthSecret(),
+      authAccessTokenExpiryTime: this.envData.getAuthAccessTokenExpiryTime(),
+      authRefreshTokenExpiryTime: this.envData.getAuthRefreshTokenExpiryTime(),
+      fusionauthRefreshTokenExpiryTimeinMinutes: this.envData.getFusionAuthRefreshTokenExpiryTimeInMinutes()
+    };
+  }
 
   async getTenantAndApplicationFusionAuthIdSecret() {
     try {
       let tenantUniqueId = '';
-      const { fusionAuthBaseUrl , fusionAuthApiKey } = this.getConfig();
+      const { fusionAuthBaseUrl, fusionAuthApiKey } = this.getConfig();
 
       const possible_FA_tenant_name = `${tenant}-Tenant`;
       // CHECK EXISTENCE OF THE APPLICATION TENANT IN FUSIONAUTH
@@ -314,7 +314,7 @@ getConfig(): FusionAuthConfig {
   }
 
   async screenRoute(keys: any[], token: string, header: any) {
-    try {      
+    try {
       for (let i = 0; i < keys.length; i++) {
         const UO: any = await this.commonService.readAPI(
           keys[i].ufKey + ':UO',
@@ -364,13 +364,13 @@ getConfig(): FusionAuthConfig {
     }
   }
 
- async insertDocToVgphSourceTranDocMain(category: string, doc_name: string, url: string, size?: number, doc_group?: string, decodedToken?: any): Promise<any> {
+  async insertDocToVgphSourceTranDocMain(category: string, doc_name: string, url: string, size?: number, doc_group?: string, decodedToken?: any): Promise<any> {
     try {
       const insertUrl = `${process.env.APP_MANAGER_URL}/ct005/attachments`;
       //const vgphstm_uuid = uuid();
       const currentDate = new Date().toISOString().slice(0, 19) + '+00:00';
 
-      const payload = { 
+      const payload = {
         category: category,
         doc_group: doc_group,
         doc_name: doc_name,
@@ -621,14 +621,14 @@ getConfig(): FusionAuthConfig {
     }
   }
 
-   async setUpKey(key: string, token: string,tag?: string) {
+  async setUpKey(key: string, token: string, tag?: string) {
     try {
       const sKey: any = await this.commonService.readAPI(
         key,
         process.env.CLIENTCODE,
         token,
       );
-      if (sKey ) {
+      if (sKey) {
         if (sKey?.tenantAppearancekey) {
           const presetData: any = await this.commonService.readAPI(
             sKey?.tenantAppearancekey,
@@ -636,15 +636,15 @@ getConfig(): FusionAuthConfig {
             token,
           );
           if (sKey?.selectedPresetKey) {
-            return {...presetData[sKey?.selectedPresetKey] || {},localization:sKey?.appInfo?.localization||{}};
+            return { ...presetData[sKey?.selectedPresetKey] || {}, localization: sKey?.appInfo?.localization || {} };
           } else {
-            return {...presetData['default'] || {},localization:sKey?.appInfo?.localization||{}};
+            return { ...presetData['default'] || {}, localization: sKey?.appInfo?.localization || {} };
           }
-        }else{
+        } else {
           if (sKey?.tag) {
-            return {...sKey[tag] || {},localization:sKey?.appInfo?.localization||{}};
+            return { ...sKey[tag] || {}, localization: sKey?.appInfo?.localization || {} };
           } else {
-            return {...sKey['default'] || {},localization:sKey?.appInfo?.localization||{}};
+            return { ...sKey['default'] || {}, localization: sKey?.appInfo?.localization || {} };
           }
         }
         return sKey || {};
@@ -693,7 +693,7 @@ getConfig(): FusionAuthConfig {
           ':' +
           readMDdto.AFSK;
       //var request: any = await redis.call('JSON.GET', key);
-      var request:any = await this.redisService.getJsonData(key,process.env.CLIENTCODE)
+      var request: any = await this.redisService.getJsonData(key, process.env.CLIENTCODE)
       return request;
     } catch (error) {
       throw new BadGatewayException(error);
@@ -810,7 +810,7 @@ getConfig(): FusionAuthConfig {
     }
   }
 
-    async getpaginationwithLogicCenter(
+  async getpaginationwithLogicCenter(
     key: any,
     page,
     count,
@@ -821,71 +821,71 @@ getConfig(): FusionAuthConfig {
     sortingDetails?
   ) {
     try {
-      
+
       let filterobj = {}
-      let afkey = key.replace(':FNGK:AFP:FNK:DF-DST:',':FNGK:AF:FNK:DF-DFD:')  
-         
-        let dbnodeid = Object.keys(JSON.parse(await this.redisService.getJsonData(afkey+'NDP',process.env.CLIENTCODE)))[0]
-        if(filterData && Object.keys(filterData).length > 0){
-          filterobj = filterData?.find(n => n.nodeId === dbnodeid);
-          if(!filterobj) filterobj = {}
-        }
-        if((filter && Object.keys(filter).length > 0) || (searchObj && Object.keys(searchObj).length > 0)){        
-          filterobj['nodeId'] = dbnodeid;
-        }
-        
+      let afkey = key.replace(':FNGK:AFP:FNK:DF-DST:', ':FNGK:AF:FNK:DF-DFD:')
+
+      let dbnodeid = Object.keys(JSON.parse(await this.redisService.getJsonData(afkey + 'NDP', process.env.CLIENTCODE)))[0]
+      if (filterData && Object.keys(filterData).length > 0) {
+        filterobj = filterData?.find(n => n.nodeId === dbnodeid);
+        if (!filterobj) filterobj = {}
+      }
+      if ((filter && Object.keys(filter).length > 0) || (searchObj && Object.keys(searchObj).length > 0)) {
+        filterobj['nodeId'] = dbnodeid;
+      }
+
       //if(searchObj) filterobj = Object.assign(filterobj,searchObj)    
 
       if (!page) page = 1;
-      let rule: any;       
-      let start,end;
-      if(count){
+      let rule: any;
+      let start, end;
+      if (count) {
         start = (page - 1) * count;
         end = start + count;
-      }       
-       let payload = { key: afkey, count: count, page: page, afiflag:'Y',searchFilter:searchObj};
-        const requestConfig: AxiosRequestConfig = {
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
-              timeout: 300000,
-            };        
-          
-            
+      }
+      let payload = { key: afkey, count: count, page: page, afiflag: 'Y', searchFilter: searchObj };
+      const requestConfig: AxiosRequestConfig = {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        timeout: 300000,
+      };
+
+
 
       if (filter) {
-        var json = JSON.parse(await this.redisService.getJsonDataWithPath(filter.ufKey,'.mappedData.artifact.node',process.env.CLIENTCODE,));
-        if(json){
-                             
+        var json = JSON.parse(await this.redisService.getJsonDataWithPath(filter.ufKey, '.mappedData.artifact.node', process.env.CLIENTCODE,));
+        if (json) {
+
           rule = json.find(f => f.nodeId === filter.nodeId)
-          if(!rule) throw `Node Id not found ${filter.nodeId}`
+          if (!rule) throw `Node Id not found ${filter.nodeId}`
           rule = rule.rule
-         
-           let fobj = {};
-          if(filterData && Object.keys(filterData).length > 0)
-          fobj = Object.assign(fobj,filterData[0])
-        
-          let {sobj,SessionInfo} = await this.commonService.sessionDecode(token, '')
-          fobj =  Object.assign(fobj,{session:SessionInfo})
-          const result = await this.gorule.goRule(rule, fobj); 
+
+          let fobj = {};
+          if (filterData && Object.keys(filterData).length > 0)
+            fobj = Object.assign(fobj, filterData[0])
+
+          let { sobj, SessionInfo } = await this.commonService.sessionDecode(token, '')
+          fobj = Object.assign(fobj, { session: SessionInfo })
+          const result = await this.gorule.goRule(rule, fobj);
           let queryobj
           if (result?.result) {
-           
-            let ruleRes = result.result                    
-            let query:any = Object.values(ruleRes)[0] 
-           if(typeof query == 'string') {
-             if(query?.includes('$$session.')){ 
-                 Object.keys(sobj).forEach(key => {
-                 const regex = new RegExp(`\\$\\$${key}`, 'g');
-                 const value = sobj[key];               
-                 query = query.replace(regex, value);               
-             });
-             }            
-             queryobj = {[`${process.env.CLIENTCODE}_condition`]:query}                      
-           } else {
-            throw new CustomException('rule value does not exist',403)
-           }      
-          }          
+
+            let ruleRes = result.result
+            let query: any = Object.values(ruleRes)[0]
+            if (typeof query == 'string') {
+              if (query?.includes('$$session.')) {
+                Object.keys(sobj).forEach(key => {
+                  const regex = new RegExp(`\\$\\$${key}`, 'g');
+                  const value = sobj[key];
+                  query = query.replace(regex, value);
+                });
+              }
+              queryobj = { [`${process.env.CLIENTCODE}_condition`]: query }
+            } else {
+              throw new CustomException('rule value does not exist', 403)
+            }
+          }
           // let decisionTable = rule.nodes?.find(n => n.type === "decisionTableNode");
           // if (decisionTable) {
           //   let ruleInputs = decisionTable.content?.inputs
@@ -935,7 +935,7 @@ getConfig(): FusionAuthConfig {
           //                console.log("value",value);
           //               parsedValue = parsedValue.replace(regex, value);
           //               console.log("conditionValue",parsedValue);
-                        
+
           //           });
           //           }
           //       if (!ruleobj[ruleField]) {
@@ -954,126 +954,126 @@ getConfig(): FusionAuthConfig {
           //     ruleobj[key] = [...new Set(ruleobj[key])]
           //   })
 
-            filterobj = Object.assign(filterobj, queryobj)
+          filterobj = Object.assign(filterobj, queryobj)
           // }
-        }          
-      }   
-      
+        }
+      }
+
 
       if (Object.keys(filterobj)?.length > 0) {
-            payload['filterData'] = [filterobj];
+        payload['filterData'] = [filterobj];
+      }
+
+      if (sortingDetails && Object.keys(sortingDetails)?.length > 0) {
+        payload['sortingDetails'] = sortingDetails;
+      }
+
+      let event_response = await this.commonService.postCall(
+        // process.env.BE_URL + '/te/eventEmitter',
+        this.envData.getBeUrl() + '/te/eventEmitter',
+        payload,
+        requestConfig,
+      );
+      let data = []
+      if (event_response?.status == 'Success' && event_response?.statusCode == 201) {
+        let upid = event_response?.result?.upId
+        let tokenDecode = await this.jwtService.verifyToken(token);
+        if (!tokenDecode?.loginId) throw 'loginId not found'
+
+        data = await this.redisService.getAllRecordshash(`${key}${upid}:${tokenDecode.loginId}_DS_Object`)
+        let keys = await this.redisService.getKeys(`${key}${upid}:${tokenDecode.loginId}_DS_Object`, process.env.CLIENTCODE)
+
+        if (keys && keys.length > 0) {
+          await Promise.all(keys.map(key =>
+            this.redisService.deleteKey(key, process.env.CLIENTCODE,)
+          ));
         }
-        
-        if (sortingDetails && Object.keys(sortingDetails)?.length > 0) {
-          payload['sortingDetails'] = sortingDetails;
-        }
-          
-        let event_response = await this.commonService.postCall(
-          // process.env.BE_URL + '/te/eventEmitter',
-          this.envData.getBeUrl() + '/te/eventEmitter',          
-          payload,
-          requestConfig,
-        );
-        let data = []
-        if(event_response?.status == 'Success' && event_response?.statusCode == 201){
-          let upid = event_response?.result?.upId
-          let tokenDecode = await this.jwtService.verifyToken(token);           
-          if(!tokenDecode?.loginId) throw 'loginId not found'
-         
-          data = await this.redisService.getAllRecordshash(`${key}${upid}:${tokenDecode.loginId}_DS_Object`)  
-          let keys = await this.redisService.getKeys(`${key}${upid}:${tokenDecode.loginId}_DS_Object`,process.env.CLIENTCODE)
-        
-          if(keys && keys.length > 0){
-            await Promise.all(keys.map(key =>
-              this.redisService.deleteKey(key, process.env.CLIENTCODE,)
-            ));
-          }  
-        }
-        return { records: data, totalRecords: Number(data?.[0]?.total_records) || data.length } 
-      
-       
-    } catch (err:any) {     
+      }
+      return { records: data, totalRecords: Number(data?.[0]?.total_records) || data.length }
+
+
+    } catch (err: any) {
       await this.commonService.errorLog(
         'Technical',
         'AK',
         'Fatal',
-        'TG036', 
+        'TG036',
         `Error in pagination:${err.message}`,
         key,
         token,
       );
-       throw err?.response?.data ?  err?.response?.data : err;
+      throw err?.response?.data ? err?.response?.data : err;
     }
   }
 
   async applyFilters(data, searchFilter) {
-    if(data?.length == 0 || !Array.isArray(data)) return data
+    if (data?.length == 0 || !Array.isArray(data)) return data
     return data.filter(item => {
 
-        return searchFilter.every(filter => {
+      return searchFilter.every(filter => {
 
-            const {key,operator,value,value2,type} = filter;
+        const { key, operator, value, value2, type } = filter;
 
-            const fieldValue = item[key];
+        const fieldValue = item[key];
 
-            const field = fieldValue != null? String(fieldValue).toLowerCase(): '';
+        const field = fieldValue != null ? String(fieldValue).toLowerCase() : '';
 
-            const searchValue = value != null? String(value).toLowerCase(): '';
+        const searchValue = value != null ? String(value).toLowerCase() : '';
 
-            switch (operator) {
+        switch (operator) {
 
-                case '=':                 
-                  if(type == 'date'){
-                    return new Date(fieldValue)
-                    .toISOString()
-                    .startsWith(value);
-                  }
-                  return fieldValue == value;
-
-                case '!=':
-                case '<>':
-                    return fieldValue != value;
-
-                case '>':
-                    return fieldValue > value;
-
-                case '<':
-                    return fieldValue < value;
-
-                case '>=':
-                    return fieldValue >= value;
-
-                case '<=':
-                    return fieldValue <= value;
-                
-                case 'LIKE':
-                    return field.includes(searchValue);
-                
-                case 'LIKE_START':
-                    return field.startsWith(searchValue);
-                
-                case 'LIKE_END':
-                    return field.endsWith(searchValue);
-
-                case 'BETWEEN':
-
-                    if (value == null || value2 == null) {
-                      return false;
-                    }                    
-                    return fieldValue >= value &&
-                        fieldValue <= value2;
-                
-
-                case 'IS NULL':
-                    return fieldValue == null;
-
-                case 'IS NOT NULL':
-                    return fieldValue != null;
-
-                default:
-                    return true;
+          case '=':
+            if (type == 'date') {
+              return new Date(fieldValue)
+                .toISOString()
+                .startsWith(value);
             }
-        });
+            return fieldValue == value;
+
+          case '!=':
+          case '<>':
+            return fieldValue != value;
+
+          case '>':
+            return fieldValue > value;
+
+          case '<':
+            return fieldValue < value;
+
+          case '>=':
+            return fieldValue >= value;
+
+          case '<=':
+            return fieldValue <= value;
+
+          case 'LIKE':
+            return field.includes(searchValue);
+
+          case 'LIKE_START':
+            return field.startsWith(searchValue);
+
+          case 'LIKE_END':
+            return field.endsWith(searchValue);
+
+          case 'BETWEEN':
+
+            if (value == null || value2 == null) {
+              return false;
+            }
+            return fieldValue >= value &&
+              fieldValue <= value2;
+
+
+          case 'IS NULL':
+            return fieldValue == null;
+
+          case 'IS NOT NULL':
+            return fieldValue != null;
+
+          default:
+            return true;
+        }
+      });
     });
   }
 
@@ -1103,7 +1103,7 @@ getConfig(): FusionAuthConfig {
         await this.redisService.getJsonData(key.replace(':FNGK:AFP:FNK:DF-DST:', ':FNGK:AF:FNK:DF-DFD:') + 'AFI', process.env.CLIENTCODE),
       );
 
-      if (!afi.logicCenter) {       
+      if (!afi.logicCenter) {
         return await this.getpaginationwithLogicCenter(
           key,
           page,
@@ -1113,10 +1113,10 @@ getConfig(): FusionAuthConfig {
           token,
           filterData,
           sortingDetails
-        );     
+        );
       }
 
-       // ✅ Build session object
+      // ✅ Build session object
       const sobj: any = {
         orgGrpCode: tokenDecode?.orgGrpCode,
         orgCode: tokenDecode?.orgCode,
@@ -1155,7 +1155,7 @@ getConfig(): FusionAuthConfig {
       const start = count ? (page - 1) * count : 0;
       const end = count ? start + count : data.length;
 
-      if(sortingDetails && Object.keys(sortingDetails).length>0)
+      if (sortingDetails && Object.keys(sortingDetails).length > 0)
         data = this.sortRecords(data, sortingDetails);
 
       let finalData: any[] = [];
@@ -1198,16 +1198,16 @@ getConfig(): FusionAuthConfig {
           }
 
           if (!fieldarr.length) throw new Error('Field not found in rule');
-          let parts,root,nestedPath
+          let parts, root, nestedPath
           // ✅ Build gparamreq safely
-          for (const fieldPath of fieldarr) {         
-            if(fieldPath.includes('.')){
+          for (const fieldPath of fieldarr) {
+            if (fieldPath.includes('.')) {
               parts = fieldPath.split('.');
-            root = parts.shift();
-            nestedPath = parts.join('.');
-            }else{
+              root = parts.shift();
+              nestedPath = parts.join('.');
+            } else {
               nestedPath = fieldPath
-            } 
+            }
             let source;
             if (root === 'session') {
               source = sobj;
@@ -1217,8 +1217,8 @@ getConfig(): FusionAuthConfig {
             const value = await this.commonService.getNestedValue(
               source,
               nestedPath,
-            );         
-            
+            );
+
             if (value !== undefined) {
               await this.commonService.setNestedValue(
                 gparamreq,
@@ -1226,8 +1226,8 @@ getConfig(): FusionAuthConfig {
                 value,
               );
             }
-          }      
-          
+          }
+
           // ✅ Execute rule
           const result = await this.gorule.goRule(rule, gparamreq);
 
@@ -1240,33 +1240,33 @@ getConfig(): FusionAuthConfig {
       }
 
       // ================= SEARCH =================
-      if (searchObj && !Array.isArray(searchObj) && Object.keys(searchObj).length > 0) { 
+      if (searchObj && !Array.isArray(searchObj) && Object.keys(searchObj).length > 0) {
         finalData = finalData.filter((item) =>
           Object.entries(searchObj).every(([key, value]) => {
-          const itemVal = item[key];
- 
-          if (Array.isArray(value)) {
-            return value.some(v =>
-              typeof v === "string" && typeof itemVal === "string"
-                ? itemVal.toLowerCase().includes(v.toLowerCase())
-                : v === itemVal
-            );
-          }
- 
-          if (typeof value === "string" && typeof itemVal === "string") {
-            return itemVal.toLowerCase().includes(value.toLowerCase());
-          }
- 
-          return itemVal == value;
-        })
-      );
-      }else if(Array.isArray(searchObj) && searchObj?.length>0){                                    
-        finalData = await this.applyFilters(finalData, searchObj)                                
+            const itemVal = item[key];
+
+            if (Array.isArray(value)) {
+              return value.some(v =>
+                typeof v === "string" && typeof itemVal === "string"
+                  ? itemVal.toLowerCase().includes(v.toLowerCase())
+                  : v === itemVal
+              );
+            }
+
+            if (typeof value === "string" && typeof itemVal === "string") {
+              return itemVal.toLowerCase().includes(value.toLowerCase());
+            }
+
+            return itemVal == value;
+          })
+        );
+      } else if (Array.isArray(searchObj) && searchObj?.length > 0) {
+        finalData = await this.applyFilters(finalData, searchObj)
       }
 
       // ================= PAGINATION =================
       return await this.filterpagination(start, end, finalData);
-    } catch (err:any) {      
+    } catch (err: any) {
       await this.commonService.errorLog(
         'Technical',
         'AK',
@@ -1275,86 +1275,86 @@ getConfig(): FusionAuthConfig {
         `Error in pagination: ${err.message}`,
         key,
         token,
-      );     
-      throw new CustomException(err.message,err.statusCode)
-    }
-  }
-
-  private sortRecords(records: any[],sortingDetails: Record< string, 'asc' | 'desc'>): any[] {
-
-  const sortingColumn = Object.keys(sortingDetails)[0];
-  const sortDirection = sortingDetails[sortingColumn];
-
-  if (!sortingColumn || !sortDirection) {
-    return records;
-  }
-
-  return [...records].sort((a, b) => {
-    const valueA = a[sortingColumn];
-    const valueB = b[sortingColumn];
-
-    if (valueA == null && valueB == null) {
-      return 0;
-    }
-
-    if (valueA == null) {
-      return sortDirection === 'asc' ? -1 : 1;
-    }
-
-    if (valueB == null) {
-      return sortDirection === 'asc' ? 1 : -1;
-    }
-
-    let result = 0;
-
-    // Number sorting (including numeric strings)
-    if (
-      !isNaN(Number(valueA)) &&
-      !isNaN(Number(valueB))
-    ) {
-      result = Number(valueA) - Number(valueB);
-    }
-
-    // Date sorting
-    else if (
-      !isNaN(Date.parse(valueA)) &&
-      !isNaN(Date.parse(valueB))
-    ) {
-      result =
-        new Date(valueA).getTime() -
-        new Date(valueB).getTime();
-    }
-
-    // String sorting
-    else {
-      result = String(valueA).localeCompare(
-        String(valueB),
-        undefined,
-        {
-          sensitivity: 'base',
-        }
       );
+      throw new CustomException(err.message, err.statusCode)
+    }
+  }
+
+  private sortRecords(records: any[], sortingDetails: Record<string, 'asc' | 'desc'>): any[] {
+
+    const sortingColumn = Object.keys(sortingDetails)[0];
+    const sortDirection = sortingDetails[sortingColumn];
+
+    if (!sortingColumn || !sortDirection) {
+      return records;
     }
 
-    return sortDirection === 'desc' ? -result : result;
-  });
-}
+    return [...records].sort((a, b) => {
+      const valueA = a[sortingColumn];
+      const valueB = b[sortingColumn];
+
+      if (valueA == null && valueB == null) {
+        return 0;
+      }
+
+      if (valueA == null) {
+        return sortDirection === 'asc' ? -1 : 1;
+      }
+
+      if (valueB == null) {
+        return sortDirection === 'asc' ? 1 : -1;
+      }
+
+      let result = 0;
+
+      // Number sorting (including numeric strings)
+      if (
+        !isNaN(Number(valueA)) &&
+        !isNaN(Number(valueB))
+      ) {
+        result = Number(valueA) - Number(valueB);
+      }
+
+      // Date sorting
+      else if (
+        !isNaN(Date.parse(valueA)) &&
+        !isNaN(Date.parse(valueB))
+      ) {
+        result =
+          new Date(valueA).getTime() -
+          new Date(valueB).getTime();
+      }
+
+      // String sorting
+      else {
+        result = String(valueA).localeCompare(
+          String(valueB),
+          undefined,
+          {
+            sensitivity: 'base',
+          }
+        );
+      }
+
+      return sortDirection === 'desc' ? -result : result;
+    });
+  }
 
   async filterpagination(start, end, searcharr) {
     try {
       var filArray = [];
-      if(end){
+      if (end) {
         for (let i = start; i < end; i++) {
           if (searcharr[i] != null) filArray.push(searcharr[i]);
         }
-      }else{       
+      } else {
         for (let i = 0; i < searcharr.length; i++) {
           if (searcharr[i] != null) filArray.push(searcharr[i]);
         }
       }
 
-     // return { records: filArray, totalRecords: searcharr.length };
-     return { records: filArray, totalRecords:searcharr?.length };
+      // return { records: filArray, totalRecords: searcharr.length };
+      return { records: filArray, totalRecords: searcharr?.length };
     } catch (error) {
       throw new BadGatewayException(error);
     }
@@ -1367,7 +1367,7 @@ getConfig(): FusionAuthConfig {
   }
 
   async OrchestrationBatch(key: string, token: string, accessProfile: any[]) {
-  
+
     const UO: any = await this.commonService.readAPI(
       key + ':UO',
       process.env.CLIENTCODE,
@@ -1375,7 +1375,7 @@ getConfig(): FusionAuthConfig {
     );
 
     if (!UO) return "UO not found";
-    
+
     const pageData = await this.Orchestration(key, null, null, token, false, accessProfile, UO);
     const groupData: Record<string, any> = {};
     const controlData: Record<string, Record<string, any>> = {};
@@ -1388,24 +1388,24 @@ getConfig(): FusionAuthConfig {
       throw new Error(`Expected UFSData to be an array, got: ${typeof UFSData}`);
     }
 
-    for(const UFS of UFSData){
-      if(UFS.type==="Canvas"){
+    for (const UFS of UFSData) {
+      if (UFS.type === "Canvas") {
         continue;
       }
-      if(UFS.groupType == 'group'|| UFS?.groupType=="subscreen" || UFS?.groupType=="artifactgroup"  || UFS.type === 'tab_group' || UFS.type === 'stepper_group' || UFS.type === "stepper_header" || UFS.groupType == 'table' || UFS.type === 'tab_header' || UFS.groupType == 'dynamictable' || UFS.groupType == 'dynamicactions' || UFS.groupType == 'grouparray'){
+      if (UFS.groupType == 'group' || UFS?.groupType == "subscreen" || UFS?.groupType == "artifactgroup" || UFS.type === 'tab_group' || UFS.type === 'stepper_group' || UFS.type === "stepper_header" || UFS.groupType == 'table' || UFS.type === 'tab_header' || UFS.groupType == 'dynamictable' || UFS.groupType == 'dynamicactions' || UFS.groupType == 'grouparray') {
         const isTable = UFS.groupType === 'table';
         const result = await this.Orchestration(key, UFS.id, null, token, isTable, accessProfile, UO, UFSData, NDPData);
         groupData[UFS.id] = result;
-      }else{
+      } else {
         const result = await this.Orchestration(key, UFS.T_parentId, UFS.id, token, false, accessProfile, UO, UFSData, NDPData);
         controlData[UFS.T_parentId] = { ...controlData[UFS.T_parentId], [UFS.id]: result };
       }
     }
-    
-    return {pageData, groupData, controlData};
+
+    return { pageData, groupData, controlData };
   }
 
-  async Orchestration(  
+  async Orchestration(
     key: string,
     componentId: string,
     controlId: string,
@@ -1427,7 +1427,7 @@ getConfig(): FusionAuthConfig {
       const securityData: any = UO.securityData;
       let templateArray: any[] = securityData.accessProfile;
       const decodedToken: any = await this.jwtService.verifyToken(token);
-      let object:any = {};
+      let object: any = {};
       let dataType: string;
       let security: any;
       let allowedGroup: any = [];
@@ -1439,7 +1439,7 @@ getConfig(): FusionAuthConfig {
       let sourceData: any[];
       let dfData: any;
       let DS_Object: any = [];
-      let accessProfileCheck:boolean = false;
+      let accessProfileCheck: boolean = false;
       if (UO) {
         if (key && !componentId && !controlId) {
           /*---------security start-------------*/
@@ -1460,19 +1460,19 @@ getConfig(): FusionAuthConfig {
                 });
                 break;
               }
-              
+
             }
-            if(!accessProfileCheck){
-                //--------------------------
-                mappedData?.map((nodes: any) => {
-                  allowedGroup.push({
-                    groupName: nodes?.nodeName,
-                    security: "AA",
-                  });
+            if (!accessProfileCheck) {
+              //--------------------------
+              mappedData?.map((nodes: any) => {
+                allowedGroup.push({
+                  groupName: nodes?.nodeName,
+                  security: "AA",
                 });
-                security = "AA";
-                //--------------------------
-              }
+              });
+              security = "AA";
+              //--------------------------
+            }
           } else {
             await this.commonService.errorLog(
               'Technical',
@@ -1505,28 +1505,26 @@ getConfig(): FusionAuthConfig {
             ); */
           }
           /*---------get dfKey end-------------*/
-          let artfactPFRule={}
-          if("rulekey" in UO.mappedData.artifact?.rule && UO.mappedData.artifact?.rule?.rulekey?.length>0){
+          let artfactPFRule = {}
+          if ("rulekey" in UO.mappedData.artifact?.rule && UO.mappedData.artifact?.rule?.rulekey?.length > 0) {
             let RuleKey = UO.mappedData.artifact?.rule?.rulekey[0]?.split(':')
-            if(RuleKey?.length == 7){
+            if (RuleKey?.length == 7) {
               let pfRuleKey = `CK:${RuleKey[0]}:FNGK:${RuleKey[1]}:FNK:${RuleKey[2]}:CATK:${RuleKey[3]}:AFGK:${RuleKey[4]}:AFK:${RuleKey[5]}:AFVK:${RuleKey[6]}`
               const tempRule: any = await this.commonService.readAPI(
-                  pfRuleKey + ':NDP',
-                  process.env.CLIENTCODE,
-                  token,
-                );
-              if(tempRule!=null && tempRule!=undefined)
-              {
-                Object.keys(tempRule).map((keys:any)=>{
-                  if(tempRule[keys]?.rule)
-                  {
-                     artfactPFRule=tempRule[keys].rule
+                pfRuleKey + ':NDP',
+                process.env.CLIENTCODE,
+                token,
+              );
+              if (tempRule != null && tempRule != undefined) {
+                Object.keys(tempRule).map((keys: any) => {
+                  if (tempRule[keys]?.rule) {
+                    artfactPFRule = tempRule[keys].rule
                   }
                 })
               }
             }
           }
- 
+
           object = {
             action: UO.mappedData.artifact?.action,
             code: UO.mappedData.artifact?.code,
@@ -1540,7 +1538,7 @@ getConfig(): FusionAuthConfig {
           };
           return object;
         } else if (key && componentId && !controlId) {
-          let controllerRule:any = {}
+          let controllerRule: any = {}
           /*---------security start-------------*/
           if (key === securityData.afk) {
             for (let i = 0; i < templateArray.length; i++) {
@@ -1549,13 +1547,13 @@ getConfig(): FusionAuthConfig {
                 j < templateArray[i].security.artifact.node.length;
                 j++
               ) {
-                  if (
+                if (
                   accessProfile.includes(templateArray[i].accessProfile)
                 ) {
-                accessProfileCheck = true;
-                if(screenName === templateArray[i].security.artifact.resource &&
+                  accessProfileCheck = true;
+                  if (screenName === templateArray[i].security.artifact.resource &&
                     componentId ===
-                    templateArray[i].security.artifact.node[j].resourceId){
+                    templateArray[i].security.artifact.node[j].resourceId) {
                     let selectedValues: any = [];
                     for (
                       let l = 0;
@@ -1567,10 +1565,10 @@ getConfig(): FusionAuthConfig {
                           .selectedValue,
                       );
                     }
-                  for(let m = 0;m < templateArray[i].security.artifact.node.length;m++){
-                    if(selectedValues.includes('ATO')){
-                      if(templateArray[i].security.artifact.node[m].SIFlag
-                          .selectedValue === 'ATO'){
+                    for (let m = 0; m < templateArray[i].security.artifact.node.length; m++) {
+                      if (selectedValues.includes('ATO')) {
+                        if (templateArray[i].security.artifact.node[m].SIFlag
+                          .selectedValue === 'ATO') {
                           componentNameArray.push(
                             templateArray[i].security.artifact.node[
                               m
@@ -1578,17 +1576,17 @@ getConfig(): FusionAuthConfig {
                           );
                           break;
                         }
-                    }else{
-                      if(templateArray[i].security.artifact.node[m].SIFlag
-                        .selectedValue === 'AA'){
+                      } else {
+                        if (templateArray[i].security.artifact.node[m].SIFlag
+                          .selectedValue === 'AA') {
                           componentNameArray.push(
                             templateArray[i].security.artifact.node[
                               m
                             ].resource.toLowerCase(),
                           );
                         }
-                        if(templateArray[i].security.artifact.node[m].SIFlag
-                          .selectedValue === 'RA'){
+                        if (templateArray[i].security.artifact.node[m].SIFlag
+                          .selectedValue === 'RA') {
                           componentNameArray.push(
                             templateArray[i].security.artifact.node[
                               m
@@ -1772,19 +1770,19 @@ getConfig(): FusionAuthConfig {
                 }
               }
             }
-            if(!accessProfileCheck){
-                  //--------------
-                  for(let m = 1;m < mappedData.length;m++){
-                    componentNameArray.push(mappedData[m].nodeName.toLowerCase(),);
-                    for (let k = 0;k < mappedData[m].objElements.length;k++) {
-                        controlNames.push(mappedData[m].objElements[k].elementName.toLowerCase());
-                    }
-                  }
-                  controlNames = controlNames.map((item) =>
-                          item.toLowerCase(),
-                        );
-                  //--------------
+            if (!accessProfileCheck) {
+              //--------------
+              for (let m = 1; m < mappedData.length; m++) {
+                componentNameArray.push(mappedData[m].nodeName.toLowerCase(),);
+                for (let k = 0; k < mappedData[m].objElements.length; k++) {
+                  controlNames.push(mappedData[m].objElements[k].elementName.toLowerCase());
                 }
+              }
+              controlNames = controlNames.map((item) =>
+                item.toLowerCase(),
+              );
+              //--------------
+            }
           } else {
             await this.commonService.errorLog(
               'Technical',
@@ -1799,20 +1797,19 @@ getConfig(): FusionAuthConfig {
           /*---------security end-------------*/
           for (let i = 0; i < mappedData.length; i++) {
             if (componentId === mappedData[i].nodeId) {
-              for (let j = 0;j < mappedData[i].objElements.length;j++) {
-                if(mappedData[i].objElements[j].mapper.length > 0){
-                let mapperDetails:any ={};
-                mapperDetails["elementname"] = mappedData[i].objElements[j].elementName;
-                mapperDetails["sourcekey"] = mappedData[i].objElements[j].mapper[0].sourceKey[0];
-                mapperDetails["targetkey"] = mappedData[i].objElements[j].mapper[0].targetKey;
+              for (let j = 0; j < mappedData[i].objElements.length; j++) {
+                if (mappedData[i].objElements[j].mapper.length > 0) {
+                  let mapperDetails: any = {};
+                  mapperDetails["elementname"] = mappedData[i].objElements[j].elementName;
+                  mapperDetails["sourcekey"] = mappedData[i].objElements[j].mapper[0].sourceKey[0];
+                  mapperDetails["targetkey"] = mappedData[i].objElements[j].mapper[0].targetKey;
                   mappedData[i]?.mapper.push(mapperDetails);
                 }
-                if(componentId==mappedData[i].objElements[j]?.parentId)
-                {
-                  let tempRule:any=mappedData[i].objElements[j]?.rule
-                  if((("nodes" in tempRule)&&("edges" in tempRule))){
+                if (componentId == mappedData[i].objElements[j]?.parentId) {
+                  let tempRule: any = mappedData[i].objElements[j]?.rule
+                  if ((("nodes" in tempRule) && ("edges" in tempRule))) {
 
-                    controllerRule={...controllerRule,[mappedData[i].objElements[j]?.elementName]:tempRule}
+                    controllerRule = { ...controllerRule, [mappedData[i].objElements[j]?.elementName]: tempRule }
                   }
 
                 }
@@ -1821,15 +1818,15 @@ getConfig(): FusionAuthConfig {
                 action: mappedData[i]?.action,
                 code: mappedData[i]?.code,
                 rule: mappedData[i]?.rule,
-                events:  { eventSummary: mappedData[i].events?.eventSummary },
+                events: { eventSummary: mappedData[i].events?.eventSummary },
                 mapper: mappedData[i]?.mapper,
-                GoRuleData:controllerRule
+                GoRuleData: controllerRule
               };
 
             }
-       
+
           }
-          let mappperNodeId:any=""
+          let mappperNodeId: any = ""
           /*---------get dfKey start-------------*/
           if (mappedData) {
             for (let i = 0; i < mappedData.length; i++) {
@@ -1841,8 +1838,8 @@ getConfig(): FusionAuthConfig {
                 ) {
                   if (mappedData[i].objElements[node].mapper.length > 0) {
                     mappperNodeId = mappedData[i].objElements[
-                        node
-                      ].mapper[0].sourceKey[0].split('|')[1];
+                      node
+                    ].mapper[0].sourceKey[0].split('|')[1];
                     dfKey =
                       mappedData[i].objElements[
                         node
@@ -1897,7 +1894,7 @@ getConfig(): FusionAuthConfig {
                 schemaData,
                 dfKey: dfKey,
                 dfdNodeType: nodeType,
-                mappperNodeId:mappperNodeId
+                mappperNodeId: mappperNodeId
               };
             } catch (err) {
               object = {
@@ -1906,7 +1903,7 @@ getConfig(): FusionAuthConfig {
                 allowedGroups: componentNameArray,
                 readableControls: readableControls,
                 dfKey: dfKey,
-                mappperNodeId:mappperNodeId
+                mappperNodeId: mappperNodeId
               };
             }
           } else {
@@ -1917,7 +1914,7 @@ getConfig(): FusionAuthConfig {
               allowedGroups: componentNameArray,
               readableControls: readableControls,
               dfKey: dfKey,
-              mappperNodeId:mappperNodeId
+              mappperNodeId: mappperNodeId
             };
           }
           // Fallback: if no security entry found for this componentId, return basic object
@@ -1941,75 +1938,67 @@ getConfig(): FusionAuthConfig {
                   if (mappedData[i].objElements[j].mapper.length == 0) {
                     dfData = [];
                     const UFSData = preloadedUFS ?? await this.commonService.readAPI(
-                                  key + ':UFS',
-                                  process.env.CLIENTCODE,
-                                  token,
-                                );
-                    let tempAPIData={parentId:"",
-                      virtualControllerKey:"",
-                      apiKey:""
+                      key + ':UFS',
+                      process.env.CLIENTCODE,
+                      token,
+                    );
+                    let tempAPIData = {
+                      parentId: "",
+                      virtualControllerKey: "",
+                      apiKey: ""
                     };
-                    if(UFSData?.length>0)
-                    {   
+                    if (UFSData?.length > 0) {
                       for (let o = 0; o < UFSData?.length; o++) {
-                        if(UFSData[o].id==mappedData[i].nodeId&&"virtualControllerKey" in UFSData[o])
-                        {
-                         tempAPIData={...tempAPIData,
-                          virtualControllerKey:UFSData[o]?.virtualControllerKey,
-                          parentId:UFSData[o]?.T_parentId
-                         }
-                        break;
+                        if (UFSData[o].id == mappedData[i].nodeId && "virtualControllerKey" in UFSData[o]) {
+                          tempAPIData = {
+                            ...tempAPIData,
+                            virtualControllerKey: UFSData[o]?.virtualControllerKey,
+                            parentId: UFSData[o]?.T_parentId
+                          }
+                          break;
                         }
-                      }   
-                      if(tempAPIData?.parentId !="" && tempAPIData?.virtualControllerKey !="")
-                      {
+                      }
+                      if (tempAPIData?.parentId != "" && tempAPIData?.virtualControllerKey != "") {
                         for (let o = 0; o < UFSData?.length; o++) {
-                          if(UFSData[o].id==tempAPIData?.parentId &&"virtualControllerKey" in UFSData[o]&&UFSData[o]?.virtualControllerKey==tempAPIData?.virtualControllerKey)
-                          {
-                            tempAPIData={...tempAPIData,apiKey:UFSData[o]?.apiKey}
+                          if (UFSData[o].id == tempAPIData?.parentId && "virtualControllerKey" in UFSData[o] && UFSData[o]?.virtualControllerKey == tempAPIData?.virtualControllerKey) {
+                            tempAPIData = { ...tempAPIData, apiKey: UFSData[o]?.apiKey }
                             break;
                           }
-                        }           
+                        }
                       }
-                      if(tempAPIData?.apiKey!=undefined && tempAPIData?.apiKey != "")
-                      {
-                        let NDPScehemaData =await this.commonService.readAPI(
-                                  tempAPIData?.apiKey,
-                                  process.env.CLIENTCODE,
-                                  token,
-                                );
-                        if(Object.keys(NDPScehemaData)?.length>0)
-                        {
-                          let schema:any = {}
-                          Object.keys(NDPScehemaData)?.map((keys:any)=>{
-                            if(NDPScehemaData[keys]?.nodeType== "datasetschemanode")
-                            {
-                              if("properties" in NDPScehemaData[keys]?.dataset)
-                              {
+                      if (tempAPIData?.apiKey != undefined && tempAPIData?.apiKey != "") {
+                        let NDPScehemaData = await this.commonService.readAPI(
+                          tempAPIData?.apiKey,
+                          process.env.CLIENTCODE,
+                          token,
+                        );
+                        if (Object.keys(NDPScehemaData)?.length > 0) {
+                          let schema: any = {}
+                          Object.keys(NDPScehemaData)?.map((keys: any) => {
+                            if (NDPScehemaData[keys]?.nodeType == "datasetschemanode") {
+                              if ("properties" in NDPScehemaData[keys]?.dataset) {
                                 schema = NDPScehemaData[keys]?.dataset?.properties
-                              }else if("items" in NDPScehemaData[keys]?.dataset)
-                              {
+                              } else if ("items" in NDPScehemaData[keys]?.dataset) {
                                 schema = NDPScehemaData[keys]?.dataset?.items?.properties
                               }
                             }
                           })
-                          if(Object.keys(schema)?.length>0)
-                          {
-                            if(mappedData[i].objElements[j]?.elementName in schema){
-                              dataType= schema[mappedData[i].objElements[j]?.elementName]?.type
+                          if (Object.keys(schema)?.length > 0) {
+                            if (mappedData[i].objElements[j]?.elementName in schema) {
+                              dataType = schema[mappedData[i].objElements[j]?.elementName]?.type
                             }
                           }
                         }
                       }
                     }
                   } else {
-                    if(mappedData[i].objElements[j].elementType == "dropdown"){
-                      for(let k=0;k<mappedData[i].objElements[j].mapper.length;k++){
-                        if(mappedData[i].objElements[j].mapper[k].targetKey.split('|').at(-1) == "value"){
+                    if (mappedData[i].objElements[j].elementType == "dropdown") {
+                      for (let k = 0; k < mappedData[i].objElements[j].mapper.length; k++) {
+                        if (mappedData[i].objElements[j].mapper[k].targetKey.split('|').at(-1) == "value") {
                           dfKey = mappedData[i].objElements[j].mapper[k].sourceKey[0].split('|')[0];
                         }
                       }
-                    }else{
+                    } else {
                       dfKey = mappedData[i].objElements[j].mapper[0].sourceKey[0].split('|')[0];
                     }
                     let dfdNode: string =
@@ -2020,21 +2009,21 @@ getConfig(): FusionAuthConfig {
                       mappedData[i].objElements[j].mapper[0].sourceKey[0].split(
                         '|',
                       )[2].split('.').at(-1);
-                    let dfPath: string =  mappedData[i].objElements[j].mapper[0].sourceKey[0].split(
-                        '|',
-                      )[2];
+                    let dfPath: string = mappedData[i].objElements[j].mapper[0].sourceKey[0].split(
+                      '|',
+                    )[2];
                     let dfSchemaKey = await this.commonService.readAPI(
                       dfKey + ':DFO',
                       process.env.CLIENTCODE,
                       token,
                     );
-                    
+
                     for (let dfo = 0; dfo < dfSchemaKey.length; dfo++) {
                       if (dfSchemaKey[dfo].nodeId == dfdNode) {
-                        dataType = await this.getValueByPath(dfSchemaKey[dfo].schema,dfPath+'.type');
+                        dataType = await this.getValueByPath(dfSchemaKey[dfo].schema, dfPath + '.type');
 
                       }
-                      
+
                     }
                     // return dfSchemaKey
                     try {
@@ -2065,47 +2054,42 @@ getConfig(): FusionAuthConfig {
                     // }
                   }
 
-                  if(mappedData[i].objElements[j]?.elementType == "dynamicjsonform")
-                  {
-                    let ruleKey:string =''
-                    let pfRuleData:any={}
+                  if (mappedData[i].objElements[j]?.elementType == "dynamicjsonform") {
+                    let ruleKey: string = ''
+                    let pfRuleData: any = {}
                     const NDPData = preloadedNDP ?? await this.commonService.readAPI(
-                                  key + ':NDP',
-                                  process.env.CLIENTCODE,
-                                  token,
-                                );
-                    if(controlId in NDPData)
-                    {
-                      ruleKey= NDPData[controlId]?.apiKey || ''
-                      if(ruleKey)
-                      {
-                      let temp:any  =await this.commonService.readAPI(
-                                  ruleKey,
-                                  process.env.CLIENTCODE,
-                                  token,
-                                );
-                      Object.keys(temp)?.map((eachKey)=>{
-                        if(temp[eachKey]?.rule)
-                        {
-                          pfRuleData = temp[eachKey]?.rule;
-                        }
-                      })
+                      key + ':NDP',
+                      process.env.CLIENTCODE,
+                      token,
+                    );
+                    if (controlId in NDPData) {
+                      ruleKey = NDPData[controlId]?.apiKey || ''
+                      if (ruleKey) {
+                        let temp: any = await this.commonService.readAPI(
+                          ruleKey,
+                          process.env.CLIENTCODE,
+                          token,
+                        );
+                        Object.keys(temp)?.map((eachKey) => {
+                          if (temp[eachKey]?.rule) {
+                            pfRuleData = temp[eachKey]?.rule;
+                          }
+                        })
                       }
                     }
                     object = {
-                              action: mappedData[i].objElements[j]?.action,
-                              code: mappedData[i].objElements[j]?.code,
-                              pfRuleData:pfRuleData,
-                              rule: mappedData[i].objElements[j]?.rule,
-                              events: {
-                                eventSummary: mappedData[i].objElements[j]?.events?.eventSummary
-                              },                              mapper: mappedData[i].objElements[j]?.mapper,
-                              // dstData: DS_Object?.data || [],
-                              schemaData,
-                            };
+                      action: mappedData[i].objElements[j]?.action,
+                      code: mappedData[i].objElements[j]?.code,
+                      pfRuleData: pfRuleData,
+                      rule: mappedData[i].objElements[j]?.rule,
+                      events: {
+                        eventSummary: mappedData[i].objElements[j]?.events?.eventSummary
+                      }, mapper: mappedData[i].objElements[j]?.mapper,
+                      // dstData: DS_Object?.data || [],
+                      schemaData,
+                    };
                   }
-                  else
-                  {
+                  else {
                     object = {
                       action: mappedData[i].objElements[j]?.action,
                       code: mappedData[i].objElements[j]?.code,
@@ -2118,17 +2102,16 @@ getConfig(): FusionAuthConfig {
                       dataType
                     };
                   }
-                  if(mappedData[i].objElements[j]?.elementType== "editor")
-                  {
-                    let editorMapper:any=[]
-                    object?.mapper?.map((eachResource:any)=>{
-                      let temp:any={
-                        sourceKey:eachResource?.sourceKey[0]?.split('/')?.at(-1)|| "",
-                        targetKey:eachResource?.targetKey?.split('|')?.at(-1) || ""
+                  if (mappedData[i].objElements[j]?.elementType == "editor") {
+                    let editorMapper: any = []
+                    object?.mapper?.map((eachResource: any) => {
+                      let temp: any = {
+                        sourceKey: eachResource?.sourceKey[0]?.split('/')?.at(-1) || "",
+                        targetKey: eachResource?.targetKey?.split('|')?.at(-1) || ""
                       }
                       editorMapper.push(temp)
                     })
-                    object.mapper=editorMapper
+                    object.mapper = editorMapper
                   }
                   return object;
                 }
@@ -3394,7 +3377,7 @@ getConfig(): FusionAuthConfig {
             targetKeys.push({
               targetKey:
                 mapperData[i].targetKey.split('|')[
-                  mapperData[i].targetKey.split('|').length - 1
+                mapperData[i].targetKey.split('|').length - 1
                 ],
               columnKey: temp,
             });
@@ -3586,7 +3569,7 @@ getConfig(): FusionAuthConfig {
           token,
         );
       }
-    } catch (error:any) {
+    } catch (error: any) {
       await this.commonService.errorLog(
         'Technical',
         'AK',
@@ -3900,7 +3883,7 @@ getConfig(): FusionAuthConfig {
                     templateArray[i].accessProfile,
                   ) &&
                   nodeId ===
-                    templateArray[i].security.artifact.node[j].resourceId
+                  templateArray[i].security.artifact.node[j].resourceId
                 ) {
                   let selectedValues: any = [];
                   let controlNames: any = [];
@@ -4203,11 +4186,11 @@ getConfig(): FusionAuthConfig {
     try {
       const config = this.getConfig();
 
-      const accessProfileList = await this.getAccessTemplate(token , true)
+      const accessProfileList = await this.getAccessTemplate(token, true)
       const filteredAccessprofile = accessProfileList.find(
         (t: any) => t?.accessProfile === selectedAccessProfile,
       );
-      if(!filteredAccessprofile){
+      if (!filteredAccessprofile) {
         throw new NotFoundException('Selected access profile not found')
       }
       const filteredCombination: any = this.transformToCombinations([
@@ -4329,103 +4312,104 @@ getConfig(): FusionAuthConfig {
       );
       throw new BadGatewayException(error);
     }
-  } 
+  }
 
   transformToCombinations(data: any[]) {
-  try {
-    return data.map((profile) => {
-      const combinations: any[] = [];
+    try {
+      return data.map((profile) => {
+        const combinations: any[] = [];
 
-      profile.orgGrp?.forEach((orgGrp: any) => {
-        const { orgGrpCode, orgGrpName } = orgGrp;
+        profile.orgGrp?.forEach((orgGrp: any) => {
+          const { orgGrpCode, orgGrpName } = orgGrp;
 
-        orgGrp.org?.forEach((org: any) => {
-          const { orgCode, orgName } = org;
+          orgGrp.org?.forEach((org: any) => {
+            const { orgCode, orgName } = org;
 
-          /* ------------------------------
-             1️⃣ ORG-LEVEL COMBINATIONS
-             org → psGrp → ps → roleGrp → role
-          --------------------------------*/
-          org.psGrp?.forEach((psGrp: any) => {
-            const { psGrpCode, psGrpName } = psGrp;
+            /* ------------------------------
+               1️⃣ ORG-LEVEL COMBINATIONS
+               org → psGrp → ps → roleGrp → role
+            --------------------------------*/
+            org.psGrp?.forEach((psGrp: any) => {
+              const { psGrpCode, psGrpName } = psGrp;
 
-            psGrp.ps?.forEach((ps: any) => {
-              const { psCode, psName } = ps;
+              psGrp.ps?.forEach((ps: any) => {
+                const { psCode, psName } = ps;
 
-              ps.roleGrp?.forEach((roleGrp: any) => {
-                const { roleGrpCode, roleGrpName } = roleGrp;
+                ps.roleGrp?.forEach((roleGrp: any) => {
+                  const { roleGrpCode, roleGrpName } = roleGrp;
 
-                roleGrp.roles?.forEach((role: any) => {
-                  const { roleCode, roleName } = role;
+                  roleGrp.roles?.forEach((role: any) => {
+                    const { roleCode, roleName } = role;
 
-                  combinations.push({
-                    orgGrpCode,
-                    orgGrpName,
-                    orgCode,
-                    orgName,
+                    combinations.push({
+                      orgGrpCode,
+                      orgGrpName,
+                      orgCode,
+                      orgName,
 
-                    subOrgGrpCode: '',
-                    subOrgGrpName: '',
-                    subOrgCode: '',
-                    subOrgName: '',
+                      subOrgGrpCode: '',
+                      subOrgGrpName: '',
+                      subOrgCode: '',
+                      subOrgName: '',
 
-                    psGrpCode,
-                    psGrpName,
-                    psCode,
-                    psName,
+                      psGrpCode,
+                      psGrpName,
+                      psCode,
+                      psName,
 
-                    roleGrpCode,
-                    roleGrpName,
-                    roleCode,
-                    roleName,
+                      roleGrpCode,
+                      roleGrpName,
+                      roleCode,
+                      roleName,
+                    });
                   });
                 });
               });
             });
-          });
 
-          /* ------------------------------
-             2️⃣ SUB-ORG-LEVEL COMBINATIONS
-             org → subOrgGrp → subOrg → psGrp → ps → roleGrp → role
-          --------------------------------*/
-          org.subOrgGrp?.forEach((subOrgGrp: any) => {
-            const { subOrgGrpCode, subOrgGrpName } = subOrgGrp;
+            /* ------------------------------
+               2️⃣ SUB-ORG-LEVEL COMBINATIONS
+               org → subOrgGrp → subOrg → psGrp → ps → roleGrp → role
+            --------------------------------*/
+            org.subOrgGrp?.forEach((subOrgGrp: any) => {
+              const { subOrgGrpCode, subOrgGrpName } = subOrgGrp;
 
-            subOrgGrp.subOrg?.forEach((subOrg: any) => {
-              const { subOrgCode, subOrgName } = subOrg;
+              subOrgGrp.subOrg?.forEach((subOrg: any) => {
+                const { subOrgCode, subOrgName } = subOrg;
 
-              subOrg.psGrp?.forEach((psGrp: any) => {
-                const { psGrpCode, psGrpName } = psGrp;
+                subOrg.psGrp?.forEach((psGrp: any) => {
+                  const { psGrpCode, psGrpName } = psGrp;
 
-                psGrp.ps?.forEach((ps: any) => {
-                  const { psCode, psName } = ps;
+                  psGrp.ps?.forEach((ps: any) => {
+                    const { psCode, psName } = ps;
 
-                  ps.roleGrp?.forEach((roleGrp: any) => {
-                    const { roleGrpCode, roleGrpName } = roleGrp;
+                    ps.roleGrp?.forEach((roleGrp: any) => {
+                      const { roleGrpCode, roleGrpName } = roleGrp;
 
-                    roleGrp.roles?.forEach((role: any) => {
-                      const { roleCode, roleName } = role;
+                      roleGrp.roles?.forEach((role: any) => {
+                        const { roleCode, roleName } = role;
 
-                      combinations.push({
-                        orgGrpCode,
-                        orgGrpName,
-                        orgCode,
-                        orgName,
+                        combinations.push({
+                          orgGrpCode,
+                          orgGrpName,
+                          orgCode,
+                          orgName,
 
-                        subOrgGrpCode,
-                        subOrgGrpName,
-                        subOrgCode,
-                        subOrgName,
+                          subOrgGrpCode,
+                          subOrgGrpName,
+                          subOrgCode,
+                          subOrgName,
 
-                        psGrpCode,
-                        psGrpName,
-                        psCode,
-                        psName,
+                          psGrpCode,
+                          psGrpName,
+                          psCode,
+                          psName,
 
-                        roleGrpCode,
-                        roleGrpName,
-                        roleCode,
-                        roleName,
+                          roleGrpCode,
+                          roleGrpName,
+                          roleCode,
+                          roleName,
+                        });
                       });
                     });
                   });
@@ -4434,13 +4418,13 @@ getConfig(): FusionAuthConfig {
             });
           });
         });
-      });
 
         return {
           accessProfile: profile.accessProfile,
           dap: profile?.dap ?? undefined,
           combinations,
           orgGrp: profile.orgGrp,
+          landingScreen: profile?.landingScreen
         };
       });
     } catch (error) {
@@ -4448,7 +4432,7 @@ getConfig(): FusionAuthConfig {
     }
   }
 
-   async getAccessTemplate(token: string , calledInternally: boolean = false, tenantOverride?: string) {
+  async getAccessTemplate(token: string, calledInternally: boolean = false, tenantOverride?: string) {
     try {
       const accountDetails = await this.MyAccountForClient(token, 's', true);
       const { accessProfile } = accountDetails;
@@ -4461,21 +4445,22 @@ getConfig(): FusionAuthConfig {
         users_cnt as "no.ofusers" ,
         trs_created_date::text as "createdOn" ,
         role_unique_id as "roleUniqueId" ,
-        assigned_keys as "assignedKeys"
+        assigned_keys as "assignedKeys",
+        landing_screen as "landingScreen"
         from 
         ${schemaName}.tam_opr_access_profile 
         where 
         tenant_code=$1 and ag_code=$2 and app_code=$3 and trs_tenant_id=$1`
-          , [effectiveTenant , ag , app])
+        , [effectiveTenant, ag, app])
       if (
-        accessProfileList && 
-        Array.isArray(accessProfileList) && 
+        accessProfileList &&
+        Array.isArray(accessProfileList) &&
         accessProfileList.length
       ) {
         const filteredAccessTemplate = accessProfileList.filter((template: any) =>
           accessProfile.includes(template?.accessProfile),
         );
-         if(calledInternally) {
+        if (calledInternally) {
           return filteredAccessTemplate
         }
         return this.transformToCombinations(filteredAccessTemplate);
@@ -4537,13 +4522,13 @@ getConfig(): FusionAuthConfig {
     try {
       const config = this.getConfig();
       const fusionAuthBaseUrl = config.fusionAuthBaseUrl;
-      let ApplicationTenantDetails : any
+      let ApplicationTenantDetails: any
       const fusionAuthTenantANDAppDetails = await this.getTenantAndApplicationFusionAuthIdSecret();
-     
+
       // prepare the tenant id ,application id and secret from the client tpc
       const url = `${fusionAuthBaseUrl}/oauth2/token`;
 
-      if(tenantId !== tenant){
+      if (tenantId !== tenant) {
         ApplicationTenantDetails = await this.getApplicationTenantFusionauthDetails(tenantId)
       }
 
@@ -4556,9 +4541,9 @@ getConfig(): FusionAuthConfig {
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
           Authorization:
-            tenantId !== tenant ? 
-            'Basic ' + btoa(ApplicationTenantDetails.fusionAuthApplicationTenantId + ':' + ApplicationTenantDetails.fusionAuthApplicationTenantClientSecret) : 
-            'Basic ' + btoa(fusionAuthTenantANDAppDetails.applicationId + ':' + fusionAuthTenantANDAppDetails.fusionAuthAppClientSecret),
+            tenantId !== tenant ?
+              'Basic ' + btoa(ApplicationTenantDetails.fusionAuthApplicationTenantId + ':' + ApplicationTenantDetails.fusionAuthApplicationTenantClientSecret) :
+              'Basic ' + btoa(fusionAuthTenantANDAppDetails.applicationId + ':' + fusionAuthTenantANDAppDetails.fusionAuthAppClientSecret),
           'X-FusionAuth-TenantId': tenantId !== tenant ? ApplicationTenantDetails.applicationTenantUniqueId : fusionAuthTenantANDAppDetails.tenantUniqueId,
         },
         body: params.toString(),
@@ -4625,7 +4610,7 @@ getConfig(): FusionAuthConfig {
   async checkSession(sessionList: any[]) {
     try {
       const config = this.getConfig()
-      const refreshTokenExpiryTime = config.authRefreshTokenExpiryTime 
+      const refreshTokenExpiryTime = config.authRefreshTokenExpiryTime
       const fusionauthRefreshTokenExpiryTimeinMinutes = config.fusionauthRefreshTokenExpiryTimeinMinutes
       const timeNow = Math.ceil(new Date().getTime() / 1000);
       const updatedSessionList = new Map();
@@ -4675,7 +4660,7 @@ getConfig(): FusionAuthConfig {
           );
         } else {
           const isSaasTenant = payload?.tenantId != tenant;
-          let foundAppTenant:any
+          let foundAppTenant: any
           if (isSaasTenant) {
             const appTenantList = await this.getAppTenantsLinkedWithApp();
             foundAppTenant = appTenantList.find(
@@ -4717,14 +4702,14 @@ getConfig(): FusionAuthConfig {
 
           let values = [tenant, ag, app, payload.loginId]
 
-          if(isSaasTenant && foundAppTenant){
+          if (isSaasTenant && foundAppTenant) {
             query += ' and tu.at_id=$5'
-            values.push(foundAppTenant.at_id )
-          }else{
+            values.push(foundAppTenant.at_id)
+          } else {
             query += ' and tu.at_id is NULL'
           }
 
-          const userList = await this.query(query,values);
+          const userList = await this.query(query, values);
 
           const reqiredUser = userList.find(
             (user) => user.loginId === payload.loginId,
@@ -4755,7 +4740,7 @@ getConfig(): FusionAuthConfig {
     }
   }
 
-   async introspectToken(headers: any, key: string, tokens: string) {
+  async introspectToken(headers: any, key: string, tokens: string) {
     try {
       const { authorization } = headers;
       if (!authorization || typeof authorization !== 'string') {
@@ -4855,7 +4840,7 @@ getConfig(): FusionAuthConfig {
         throw new UnauthorizedException('Session not available');
       }
 
-      if(!payload?.exp){
+      if (!payload?.exp) {
         await this.commonService.errorLog(
           'Technical',
           'AK',
@@ -4989,19 +4974,19 @@ getConfig(): FusionAuthConfig {
     return currentDate > expiryDate;
   }
 
-   async signIntoTorus(
-  username: string,
-  password: string,
-  ufClientType: string,
-  isOauthUser: boolean = false,
-  app_tenant: string | undefined = undefined,
-  app_tenant_id: number | undefined = undefined,
-  fusionAuthLoginResponse?: any | undefined,
-) {
-  try {
-    const config = this.getConfig();
+  async signIntoTorus(
+    username: string,
+    password: string,
+    ufClientType: string,
+    isOauthUser: boolean = false,
+    app_tenant: string | undefined = undefined,
+    app_tenant_id: number | undefined = undefined,
+    fusionAuthLoginResponse?: any | undefined,
+  ) {
+    try {
+      const config = this.getConfig();
 
-    let query = `
+      let query = `
       SELECT
         au.org_au_id,
         tu.user_unique_id AS "userUniqueId",
@@ -5029,44 +5014,44 @@ getConfig(): FusionAuthConfig {
 
       let values = [tenant, ag, app, username];
 
-    if (app_tenant_id) {
-      query += ` AND tu.at_id = $5`;
-      values.push(String(app_tenant_id));
-    } else {
-      query += ` AND tu.at_id IS NULL`;
-    }
-
-    const tenantUser = await this.query(query, values);
-
-    // Resolve the FusionAuth tenant.
-    let foundAppTenant: any;
-
-    if (app_tenant) {
-      const appTenantList = await this.getAppTenantsLinkedWithApp();
-
-      foundAppTenant = appTenantList.find(
-        (item: any) =>
-          item.tenant_name == app_tenant || item.tenant_id == app_tenant,
-      );
-
-      if (!foundAppTenant) {
-        throw new BadRequestException(
-          `fusionauth configuration details for the tenant ${app_tenant} not found`,
-        );
+      if (app_tenant_id) {
+        query += ` AND tu.at_id = $5`;
+        values.push(String(app_tenant_id));
+      } else {
+        query += ` AND tu.at_id IS NULL`;
       }
-    }
 
-    const tenantId = foundAppTenant?.tenant_id
-      ? foundAppTenant.tenant_id
-      : tenant;
+      const tenantUser = await this.query(query, values);
 
-    const sessionListCacheKey =
-      `CK:TGA:FNGK:SETUP:FNK:SF:CATK:${tenant}:AFGK:${ag}:AFK:${app}:AFVK:v1:session`;
+      // Resolve the FusionAuth tenant.
+      let foundAppTenant: any;
 
-    // Reusable access-profile query.
-    const getAccessProfileList = async () =>
-      this.query(
-        `SELECT
+      if (app_tenant) {
+        const appTenantList = await this.getAppTenantsLinkedWithApp();
+
+        foundAppTenant = appTenantList.find(
+          (item: any) =>
+            item.tenant_name == app_tenant || item.tenant_id == app_tenant,
+        );
+
+        if (!foundAppTenant) {
+          throw new BadRequestException(
+            `fusionauth configuration details for the tenant ${app_tenant} not found`,
+          );
+        }
+      }
+
+      const tenantId = foundAppTenant?.tenant_id
+        ? foundAppTenant.tenant_id
+        : tenant;
+
+      const sessionListCacheKey =
+        `CK:TGA:FNGK:SETUP:FNK:SF:CATK:${tenant}:AFGK:${ag}:AFK:${app}:AFVK:v1:session`;
+
+      // Reusable access-profile query.
+      const getAccessProfileList = async () =>
+        this.query(
+          `SELECT
           opr_ap_id,
           access_profile AS "accessProfile",
           dap,
@@ -5074,227 +5059,161 @@ getConfig(): FusionAuthConfig {
           users_cnt AS "no.ofusers",
           trs_created_date::text AS "createdOn",
           role_unique_id AS "roleUniqueId",
-          assigned_keys AS "assignedKeys"
+          assigned_keys AS "assignedKeys",
+          landing_screen As "landingScreen"
         FROM ${schemaName}.tam_opr_access_profile
         WHERE tenant_code = $1
           AND ag_code = $2
           AND app_code = $3
           AND trs_tenant_id = $1`,
-        [tenant, ag, app],
-      );
-
-    if (tenantUser?.length > 0) {
-      let loggedInUser: any =
-        tenantUser.find((user: any) => {
-          const isUserMatch =
-            user.loginId === username || user.email === username;
-
-          if (!isUserMatch) return false;
-
-          return isOauthUser
-            ? true
-            : user?.password
-              ? this.comparePasswords(password, user.password)
-              : false;
-        }) || null;
-
-      if (!loggedInUser) {
-        if (isOauthUser) return false;
-        throw new NotFoundException('User not found');
-      }
-
-      loggedInUser = {
-        ...loggedInUser,
-        firstName: loggedInUser?.firstName,
-        lastName: loggedInUser?.lastName,
-        profile: loggedInUser?.profile,
-      };
-
-      if (this.isUserAccessExpired(loggedInUser)) {
-        throw new NotAcceptableException(
-          'User access expired, Please contact administrator',
-        );
-      }
-
-      if (!loggedInUser?.accessProfile?.length) {
-        throw new UnauthorizedException(
-          `User access pending for ${loggedInUser.loginId ?? loggedInUser?.email} , you'll be notified when approved`,
-        );
-      }
-
-      await this.query(
-        `UPDATE ${schemaName}.tam_app_user
-         SET last_active = $1
-         WHERE org_au_id = $2 AND trs_tenant_id = $3`,
-        [new Date().toISOString(), loggedInUser?.org_au_id, tenant],
-      );
-
-      delete loggedInUser.password;
-
-      // FusionAuth login response is required to issue tokens.
-      if (!fusionAuthLoginResponse?.refresh_token) {
-        throw new UnauthorizedException(
-          'FusionAuth login response is required to issue tokens',
-        );
-      }
-
-      const sid: string = fusionAuthLoginResponse?.refresh_token_id;
-      let tokenData: any = {
-        loginId: loggedInUser.loginId,
-        tenant,
-        type: 't',
-        ag,
-        app,
-        isAppAdmin: loggedInUser?.isAppAdmin ?? undefined,
-        userCode: loggedInUser?.userCode ?? undefined,
-        tenantId,
-      };
-
-      const fusionAuthTenantAndApplicationDetails =
-        await this.getFusionAuthCredentials(app_tenant ?? undefined);
-
-      const refreshToken: string = fusionAuthLoginResponse.refresh_token;
-      const refreshTokenId: string | undefined =
-        fusionAuthLoginResponse.refresh_token_id;
-
-      let token: string;
-
-      // Reusable FusionAuth registration and access-token generation.
-      const updateFusionAuthRegistration = async (data: any) => {
-        await handleFusionAuthUserRegistrationForTokenLambda(
-          fusionAuthTenantAndApplicationDetails.tenantUniqueId,
-          fusionAuthTenantAndApplicationDetails.applicationId,
-          config.fusionAuthApiKey,
-          config.fusionAuthBaseUrl,
-          loggedInUser.userUniqueId,
-          data,
+          [tenant, ag, app],
         );
 
-        const value = await this.fusionAuthVerifyRefreshToken(
-          refreshToken,
-          tenantId,
-        );
+      if (tenantUser?.length > 0) {
+        let loggedInUser: any =
+          tenantUser.find((user: any) => {
+            const isUserMatch =
+              user.loginId === username || user.email === username;
 
-        return value.access_token;
-      };
+            if (!isUserMatch) return false;
 
-      // Reusable session creation.
-      const saveSession = async () =>
-        this.addSession(
-          {
-            accessToken: token,
-            sid,
-            refreshToken,
-            refreshTokenId,
-            createdOn: new Date().toISOString(),
-          },
-          sessionListCacheKey,
-        );
+            return isOauthUser
+              ? true
+              : user?.password
+                ? this.comparePasswords(password, user.password)
+                : false;
+          }) || null;
 
-      token = await updateFusionAuthRegistration(tokenData);
-
-      // Multiple access profiles.
-      if (
-        Array.isArray(loggedInUser?.accessProfile) &&
-        loggedInUser.accessProfile.length >= 2
-      ) {
-        let redirectToORPSelector = true;
-
-        if (oprTemplate == 'wallet') {
-          const accessProfileList = await getAccessProfileList();
-
-          const filteredAccessprofile = accessProfileList.filter((item: any) =>
-            loggedInUser.accessProfile.includes(item.accessProfile),
-          );
-
-          const filteredCombination = await this.transformToCombinations(
-            filteredAccessprofile,
-          );
-
-          if (
-            !filteredCombination.length ||
-            filteredCombination?.[0]?.combinations?.[0]?.length
-          ) {
-            throw new UnauthorizedException(
-              `User access pending for ${loggedInUser.loginId ?? loggedInUser?.email} , you'll be notified when approved`,
-            );
-          }
-
-          const orpAccessObj: any = {
-            selectedAccessProfile: filteredCombination?.[0]?.accessProfile,
-            dap: filteredCombination?.[0]?.dap,
-            ...filteredCombination?.[0]?.combinations?.[0],
-          };
-
-          redirectToORPSelector = false;
-
-          tokenData = {
-            loginId: loggedInUser.loginId,
-            isAppAdmin: loggedInUser?.isAppAdmin ?? undefined,
-            tenant,
-            type: 't',
-            ag,
-            app,
-            userCode: loggedInUser?.userCode ?? undefined,
-            ...orpAccessObj,
-            tenantId,
-          };
-
-          token = await updateFusionAuthRegistration(tokenData);
+        if (!loggedInUser) {
+          if (isOauthUser) return false;
+          throw new NotFoundException('User not found');
         }
 
-        await saveSession();
-
-        return {
-          token,
-          authorized: true,
-          email: loggedInUser.email,
-          redirectToORPSelector,
+        loggedInUser = {
+          ...loggedInUser,
+          firstName: loggedInUser?.firstName,
+          lastName: loggedInUser?.lastName,
+          profile: loggedInUser?.profile,
         };
-      }
 
-      const accessProfileList = await getAccessProfileList();
+        if (this.isUserAccessExpired(loggedInUser)) {
+          throw new NotAcceptableException(
+            'User access expired, Please contact administrator',
+          );
+        }
 
-      if (accessProfileList.length === 0) {
-        await saveSession();
+        if (!loggedInUser?.accessProfile?.length) {
+          throw new UnauthorizedException(
+            `User access pending for ${loggedInUser.loginId ?? loggedInUser?.email} , you'll be notified when approved`,
+          );
+        }
 
-        return {
-          token,
-          authorized: true,
-          email: loggedInUser.email,
-          redirectToORPSelector: false,
-        };
-      }
-
-      let orpAccessObj: any = {};
-      let redirectToORPSelector = true;
-
-      // Automatically select a single access-profile combination.
-      if (
-        Array.isArray(loggedInUser?.accessProfile) &&
-        loggedInUser.accessProfile.length === 1
-      ) {
-        const filteredAccessprofile = accessProfileList.filter((item: any) =>
-          loggedInUser.accessProfile.includes(item.accessProfile),
+        await this.query(
+          `UPDATE ${schemaName}.tam_app_user
+         SET last_active = $1
+         WHERE org_au_id = $2 AND trs_tenant_id = $3`,
+          [new Date().toISOString(), loggedInUser?.org_au_id, tenant],
         );
 
-        const filteredCombination = await this.transformToCombinations(
-          filteredAccessprofile,
-        );
+        delete loggedInUser.password;
 
-        if (filteredCombination?.length == 1) {
-          const combination = filteredCombination[0].combinations;
+        // FusionAuth login response is required to issue tokens.
+        if (!fusionAuthLoginResponse?.refresh_token) {
+          throw new UnauthorizedException(
+            'FusionAuth login response is required to issue tokens',
+          );
+        }
 
-          if (combination.length == 1) {
-            for (const key in combination[0]) {
-              orpAccessObj[key] = combination[0][key];
-              orpAccessObj.selectedAccessProfile =
-                loggedInUser.accessProfile[0];
-              orpAccessObj.dap =
-                filteredCombination[0].dap || undefined;
+        const sid: string = fusionAuthLoginResponse?.refresh_token_id;
+        let tokenData: any = {
+          loginId: loggedInUser.loginId,
+          tenant,
+          type: 't',
+          ag,
+          app,
+          isAppAdmin: loggedInUser?.isAppAdmin ?? undefined,
+          userCode: loggedInUser?.userCode ?? undefined,
+          tenantId,
+        };
 
-              redirectToORPSelector = false;
+        const fusionAuthTenantAndApplicationDetails =
+          await this.getFusionAuthCredentials(app_tenant ?? undefined);
+
+        const refreshToken: string = fusionAuthLoginResponse.refresh_token;
+        const refreshTokenId: string | undefined =
+          fusionAuthLoginResponse.refresh_token_id;
+
+        let token: string;
+
+        // Reusable FusionAuth registration and access-token generation.
+        const updateFusionAuthRegistration = async (data: any) => {
+          await handleFusionAuthUserRegistrationForTokenLambda(
+            fusionAuthTenantAndApplicationDetails.tenantUniqueId,
+            fusionAuthTenantAndApplicationDetails.applicationId,
+            config.fusionAuthApiKey,
+            config.fusionAuthBaseUrl,
+            loggedInUser.userUniqueId,
+            data,
+          );
+
+          const value = await this.fusionAuthVerifyRefreshToken(
+            refreshToken,
+            tenantId,
+          );
+
+          return value.access_token;
+        };
+
+        // Reusable session creation.
+        const saveSession = async () =>
+          this.addSession(
+            {
+              accessToken: token,
+              sid,
+              refreshToken,
+              refreshTokenId,
+              createdOn: new Date().toISOString(),
+            },
+            sessionListCacheKey,
+          );
+
+        token = await updateFusionAuthRegistration(tokenData);
+
+        // Multiple access profiles.
+        if (
+          Array.isArray(loggedInUser?.accessProfile) &&
+          loggedInUser.accessProfile.length >= 2
+        ) {
+          let redirectToORPSelector = true;
+          let filteredCombination
+
+          if (oprTemplate == 'wallet') {
+            const accessProfileList = await getAccessProfileList();
+
+            const filteredAccessprofile = accessProfileList.filter((item: any) =>
+              loggedInUser.accessProfile.includes(item.accessProfile),
+            );
+
+            filteredCombination = await this.transformToCombinations(
+              filteredAccessprofile,
+            );
+
+            if (
+              !filteredCombination.length ||
+              filteredCombination?.[0]?.combinations?.[0]?.length
+            ) {
+              throw new UnauthorizedException(
+                `User access pending for ${loggedInUser.loginId ?? loggedInUser?.email} , you'll be notified when approved`,
+              );
             }
+
+            const orpAccessObj: any = {
+              selectedAccessProfile: filteredCombination?.[0]?.accessProfile,
+              dap: filteredCombination?.[0]?.dap,
+              ...filteredCombination?.[0]?.combinations?.[0],
+            };
+
+            redirectToORPSelector = false;
 
             tokenData = {
               loginId: loggedInUser.loginId,
@@ -5309,224 +5228,295 @@ getConfig(): FusionAuthConfig {
             };
 
             token = await updateFusionAuthRegistration(tokenData);
-          }else if(oprTemplate == 'wallet'){
-           const orpAccessObj: any = {
-            selectedAccessProfile: filteredCombination?.[0]?.accessProfile,
-            dap: filteredCombination?.[0]?.dap,
-            ...filteredCombination?.[0]?.combinations?.[0],
+          }
+
+          await saveSession();
+
+          return {
+            token,
+            authorized: true,
+            email: loggedInUser.email,
+            redirectToORPSelector,
+            landingScreen: filteredCombination?.[0]?.landingScreen
           };
+        }
 
-          redirectToORPSelector = false;
+        const accessProfileList = await getAccessProfileList();
 
-          tokenData = {
-            loginId: loggedInUser.loginId,
-            isAppAdmin: loggedInUser?.isAppAdmin ?? undefined,
-            tenant,
-            type: 't',
-            ag,
-            app,
-            userCode: loggedInUser?.userCode ?? undefined,
-            ...orpAccessObj,
-            tenantId,
+        if (accessProfileList.length === 0) {
+          await saveSession();
+
+          return {
+            token,
+            authorized: true,
+            email: loggedInUser.email,
+            redirectToORPSelector: false,
           };
+        }
 
-          token = await updateFusionAuthRegistration(tokenData);
+        let orpAccessObj: any = {};
+        let redirectToORPSelector = true;
+        let filteredCombination;
+
+        // Automatically select a single access-profile combination.
+        if (
+          Array.isArray(loggedInUser?.accessProfile) &&
+          loggedInUser.accessProfile.length === 1
+        ) {
+          const filteredAccessprofile = accessProfileList.filter((item: any) =>
+            loggedInUser.accessProfile.includes(item.accessProfile),
+          );
+
+          filteredCombination = await this.transformToCombinations(
+            filteredAccessprofile,
+          );
+
+          if (filteredCombination?.length == 1) {
+            const combination = filteredCombination[0].combinations;
+
+            if (combination.length == 1) {
+              for (const key in combination[0]) {
+                orpAccessObj[key] = combination[0][key];
+                orpAccessObj.selectedAccessProfile =
+                  loggedInUser.accessProfile[0];
+                orpAccessObj.dap =
+                  filteredCombination[0].dap || undefined;
+
+                redirectToORPSelector = false;
+              }
+
+              tokenData = {
+                loginId: loggedInUser.loginId,
+                isAppAdmin: loggedInUser?.isAppAdmin ?? undefined,
+                tenant,
+                type: 't',
+                ag,
+                app,
+                userCode: loggedInUser?.userCode ?? undefined,
+                ...orpAccessObj,
+                tenantId,
+              };
+
+              token = await updateFusionAuthRegistration(tokenData);
+            } else if (oprTemplate == 'wallet') {
+              const orpAccessObj: any = {
+                selectedAccessProfile: filteredCombination?.[0]?.accessProfile,
+                dap: filteredCombination?.[0]?.dap,
+                ...filteredCombination?.[0]?.combinations?.[0],
+              };
+
+              redirectToORPSelector = false;
+
+              tokenData = {
+                loginId: loggedInUser.loginId,
+                isAppAdmin: loggedInUser?.isAppAdmin ?? undefined,
+                tenant,
+                type: 't',
+                ag,
+                app,
+                userCode: loggedInUser?.userCode ?? undefined,
+                ...orpAccessObj,
+                tenantId,
+              };
+
+              token = await updateFusionAuthRegistration(tokenData);
+            }
+          }
         }
-        }
+
+        await saveSession();
+
+        await this.redisService.setJsonData(
+          `CK:${tenant}:FNGK:AFP:FNK:${ufClientType}:CATK:${ag}:AFGK:${app}:AFK:session:AFVK:${version}:${loggedInUser?.loginId}_variables`,
+          JSON.stringify(orpAccessObj),
+          process.env.CLIENTCODE,
+        );
+
+        return {
+          token,
+          authorized: true,
+          email: loggedInUser.email,
+          redirectToORPSelector,
+          landingScreen: redirectToORPSelector ? null : filteredCombination?.[0]?.landingScreen
+        };
       }
 
-      await saveSession();
+      // User does not exist locally: validate the FusionAuth OAuth login.
+      const fusionAuthAccessTokenFromRequest =
+        fusionAuthLoginResponse?.access_token;
 
-      await this.redisService.setJsonData(
-        `CK:${tenant}:FNGK:AFP:FNK:${ufClientType}:CATK:${ag}:AFGK:${app}:AFK:session:AFVK:${version}:${loggedInUser?.loginId}_variables`,
-        JSON.stringify(orpAccessObj),
-        process.env.CLIENTCODE,
-      );
-
-      return {
-        token,
-        authorized: true,
-        email: loggedInUser.email,
-        redirectToORPSelector,
-      };
-    }
-
-    // User does not exist locally: validate the FusionAuth OAuth login.
-    const fusionAuthAccessTokenFromRequest =
-      fusionAuthLoginResponse?.access_token;
-
-    if (!fusionAuthAccessTokenFromRequest) {
-      throw new UnauthorizedException('Invalid Credentials');
-    }
-
-    const fusionPayload = await this.jwtService.verifyToken(
-      fusionAuthAccessTokenFromRequest,
-    );
-
-    if (!fusionPayload) {
-      throw new UnauthorizedException('Invalid Credentials');
-    }
-
-    const authentication_type = fusionPayload?.authenticationType;
-
-    if (!authentication_type || authentication_type != 'OPENID_CONNECT') {
-      throw new UnauthorizedException('Invalid Credentials');
-    }
-
-    const userInfoRes = await fetch(
-      `${config.fusionAuthBaseUrl}/oauth2/userinfo`,
-      {
-        headers: {
-          Authorization: `Bearer ${fusionAuthLoginResponse.access_token}`,
-        },
-      },
-    );
-
-    const userInfo = await userInfoRes.json();
-
-    const now = new Date().toISOString();
-
-    const tam_tenant_user_data = {
-      user_unique_id: userInfo.sub,
-      email: username,
-      password: '',
-      first_name: username,
-      last_name: username,
-      login_id: username,
-      user_code: '',
-      status: '',
-      profile: '',
-      tenant_code: tenant,
-      trs_created_by: username || 'anonymous',
-      trs_modified_date: now,
-      trs_modified_by: username || 'anonymous',
-      trs_access_profile: '',
-      trs_org_grp_code: '',
-      trs_org_code: '',
-      trs_role_grp_code: '',
-      trs_role_code: '',
-      trs_ps_grp_code: '',
-      trs_ps_code: '',
-      trs_sub_org_grp_code: '',
-      trs_sub_org_code: '',
-      trs_tenant_id: tenant,
-    };
-
-    const tamTenantUserRes = await this.insertIntoTable(
-      'tam_tenant_user',
-      tam_tenant_user_data,
-    );
-
-    const org_tu_id = tamTenantUserRes.data[0]?.org_tu_id;
-
-    const tam_app_user_data = {
-      user_unique_id: userInfo.sub,
-      no_of_products_service: '',
-      access_profile: [],
-      is_app_admin: false,
-      last_active: '',
-      access_expires: '',
-      tenant_code: tenant,
-      ag_code: ag,
-      app_code: app,
-      org_tu_id,
-      trs_created_date: now,
-      trs_created_by: username || 'anonymous',
-      trs_modified_date: now,
-      trs_modified_by: username || 'anonymous',
-      trs_status: '',
-      trs_next_status: '',
-      trs_process_id: '',
-      trs_access_profile: '',
-      trs_org_grp_code: '',
-      trs_org_code: '',
-      trs_role_grp_code: '',
-      trs_role_code: '',
-      trs_ps_grp_code: '',
-      trs_ps_code: '',
-      trs_sub_org_grp_code: '',
-      trs_sub_org_code: '',
-      trs_app_code: '',
-      trs_tenant_id: tenant,
-    };
-
-    await this.insertIntoTable('tam_app_user', tam_app_user_data);
-
-    throw new UnauthorizedException(
-      `User access pending for ${tamTenantUserRes.data[0].login_id ?? tamTenantUserRes.data[0]?.email} , you'll be notified when approved`,
-    );
-  } catch (error: any) {
-    await this.commonService.errorLog(
-      'Technical',
-      'AK',
-      'Fatal',
-      'AUTH002',
-      error,
-      'LoginScreen',
-      '',
-      {
-        artifact: 'LoginScreen',
-        users: username,
-      },
-    );
-
-    await this.throwCustomException(error);
-  }
-}
-
-  async getApplicationTenantFusionauthDetails (app_tenant : string | undefined = undefined) {
-      const config = this.getConfig();
-      const fusionAuthBaseUrl = config.fusionAuthBaseUrl;
-      const fusionAuthApiKey = config.fusionAuthApiKey;
-      let applicationTenantUniqueId = ''
-      let fusionAuthApplicationTenantId = '';
-      let fusionAuthApplicationTenantClientSecret = '';
-      
-      const possible_FA_tenant_name = `${tenant}-apptenant-${app_tenant}`;
-        // CHECK EXISTENCE OF THE APPLICATION TENANT IN FUSIONAUTH
-          const tenantList = await FusionAuthGetTenantList({
-            name: possible_FA_tenant_name,
-            fusionAuthBaseUrl: fusionAuthBaseUrl,
-            fusionAuthApiKey: fusionAuthApiKey,
-          });
-
-       const isTenantExist = tenantList.find(
-        (a) => a.name == possible_FA_tenant_name,
-      );
-
-      if(isTenantExist.id){
-        applicationTenantUniqueId = isTenantExist.id
-      } else {
-        return 'Application Tenant does not exist'
+      if (!fusionAuthAccessTokenFromRequest) {
+        throw new UnauthorizedException('Invalid Credentials');
       }
 
+      const fusionPayload = await this.jwtService.verifyToken(
+        fusionAuthAccessTokenFromRequest,
+      );
 
-      // step 2 => check for application existence , create if not exist and return application id
-      const possibleApplicationNameInFusionAuth = `${app_tenant}-defaultApplication`;
-      const applicationList = await FusionAuthGetApplicationList(
-        applicationTenantUniqueId,
+      if (!fusionPayload) {
+        throw new UnauthorizedException('Invalid Credentials');
+      }
+
+      const authentication_type = fusionPayload?.authenticationType;
+
+      if (!authentication_type || authentication_type != 'OPENID_CONNECT') {
+        throw new UnauthorizedException('Invalid Credentials');
+      }
+
+      const userInfoRes = await fetch(
+        `${config.fusionAuthBaseUrl}/oauth2/userinfo`,
         {
-          fusionAuthBaseUrl: fusionAuthBaseUrl,
-          fusionAuthApiKey: fusionAuthApiKey,
-          name: possibleApplicationNameInFusionAuth,
+          headers: {
+            Authorization: `Bearer ${fusionAuthLoginResponse.access_token}`,
+          },
         },
-      )
-      
-      const isApplicationExist = applicationList.find(
-        (a) => a.name == possibleApplicationNameInFusionAuth,
       );
-      if(isApplicationExist.id){
-        fusionAuthApplicationTenantId = isApplicationExist.id;
-        fusionAuthApplicationTenantClientSecret = isApplicationExist.oauthConfiguration.clientSecret;
-      } else {
-        return 'Application does not exist'
-      }
 
-      return {
-        applicationTenantUniqueId,
-        fusionAuthApplicationTenantId,
-        fusionAuthApplicationTenantClientSecret
-      }
+      const userInfo = await userInfoRes.json();
+
+      const now = new Date().toISOString();
+
+      const tam_tenant_user_data = {
+        user_unique_id: userInfo.sub,
+        email: username,
+        password: '',
+        first_name: username,
+        last_name: username,
+        login_id: username,
+        user_code: '',
+        status: '',
+        profile: '',
+        tenant_code: tenant,
+        trs_created_by: username || 'anonymous',
+        trs_modified_date: now,
+        trs_modified_by: username || 'anonymous',
+        trs_access_profile: '',
+        trs_org_grp_code: '',
+        trs_org_code: '',
+        trs_role_grp_code: '',
+        trs_role_code: '',
+        trs_ps_grp_code: '',
+        trs_ps_code: '',
+        trs_sub_org_grp_code: '',
+        trs_sub_org_code: '',
+        trs_tenant_id: tenant,
+      };
+
+      const tamTenantUserRes = await this.insertIntoTable(
+        'tam_tenant_user',
+        tam_tenant_user_data,
+      );
+
+      const org_tu_id = tamTenantUserRes.data[0]?.org_tu_id;
+
+      const tam_app_user_data = {
+        user_unique_id: userInfo.sub,
+        no_of_products_service: '',
+        access_profile: [],
+        is_app_admin: false,
+        last_active: '',
+        access_expires: '',
+        tenant_code: tenant,
+        ag_code: ag,
+        app_code: app,
+        org_tu_id,
+        trs_created_date: now,
+        trs_created_by: username || 'anonymous',
+        trs_modified_date: now,
+        trs_modified_by: username || 'anonymous',
+        trs_status: '',
+        trs_next_status: '',
+        trs_process_id: '',
+        trs_access_profile: '',
+        trs_org_grp_code: '',
+        trs_org_code: '',
+        trs_role_grp_code: '',
+        trs_role_code: '',
+        trs_ps_grp_code: '',
+        trs_ps_code: '',
+        trs_sub_org_grp_code: '',
+        trs_sub_org_code: '',
+        trs_app_code: '',
+        trs_tenant_id: tenant,
+      };
+
+      await this.insertIntoTable('tam_app_user', tam_app_user_data);
+
+      throw new UnauthorizedException(
+        `User access pending for ${tamTenantUserRes.data[0].login_id ?? tamTenantUserRes.data[0]?.email} , you'll be notified when approved`,
+      );
+    } catch (error: any) {
+      await this.commonService.errorLog(
+        'Technical',
+        'AK',
+        'Fatal',
+        'AUTH002',
+        error,
+        'LoginScreen',
+        '',
+        {
+          artifact: 'LoginScreen',
+          users: username,
+        },
+      );
+
+      await this.throwCustomException(error);
+    }
+  }
+
+  async getApplicationTenantFusionauthDetails(app_tenant: string | undefined = undefined) {
+    const config = this.getConfig();
+    const fusionAuthBaseUrl = config.fusionAuthBaseUrl;
+    const fusionAuthApiKey = config.fusionAuthApiKey;
+    let applicationTenantUniqueId = ''
+    let fusionAuthApplicationTenantId = '';
+    let fusionAuthApplicationTenantClientSecret = '';
+
+    const possible_FA_tenant_name = `${tenant}-apptenant-${app_tenant}`;
+    // CHECK EXISTENCE OF THE APPLICATION TENANT IN FUSIONAUTH
+    const tenantList = await FusionAuthGetTenantList({
+      name: possible_FA_tenant_name,
+      fusionAuthBaseUrl: fusionAuthBaseUrl,
+      fusionAuthApiKey: fusionAuthApiKey,
+    });
+
+    const isTenantExist = tenantList.find(
+      (a) => a.name == possible_FA_tenant_name,
+    );
+
+    if (isTenantExist.id) {
+      applicationTenantUniqueId = isTenantExist.id
+    } else {
+      return 'Application Tenant does not exist'
+    }
+
+
+    // step 2 => check for application existence , create if not exist and return application id
+    const possibleApplicationNameInFusionAuth = `${app_tenant}-defaultApplication`;
+    const applicationList = await FusionAuthGetApplicationList(
+      applicationTenantUniqueId,
+      {
+        fusionAuthBaseUrl: fusionAuthBaseUrl,
+        fusionAuthApiKey: fusionAuthApiKey,
+        name: possibleApplicationNameInFusionAuth,
+      },
+    )
+
+    const isApplicationExist = applicationList.find(
+      (a) => a.name == possibleApplicationNameInFusionAuth,
+    );
+    if (isApplicationExist.id) {
+      fusionAuthApplicationTenantId = isApplicationExist.id;
+      fusionAuthApplicationTenantClientSecret = isApplicationExist.oauthConfiguration.clientSecret;
+    } else {
+      return 'Application does not exist'
+    }
+
+    return {
+      applicationTenantUniqueId,
+      fusionAuthApplicationTenantId,
+      fusionAuthApplicationTenantClientSecret
+    }
   }
 
   async signInViaIAM(
@@ -5534,16 +5524,16 @@ getConfig(): FusionAuthConfig {
     password: string,
     ufClientType: string,
     isOauthUser: boolean = false,
-    app_tenant : string | undefined = undefined,
-    app_tenant_id : number | undefined = undefined
+    app_tenant: string | undefined = undefined,
+    app_tenant_id: number | undefined = undefined
   ) {
     try {
       const config = this.getConfig();
       const fusionAuthBaseUrl = config.fusionAuthBaseUrl;
-      let ApplicationTenantDetails : any
+      let ApplicationTenantDetails: any
       const fusionAuthTenantANDAppDetails = await this.getTenantAndApplicationFusionAuthIdSecret();
 
-      if(app_tenant){
+      if (app_tenant) {
         ApplicationTenantDetails = await this.getApplicationTenantFusionauthDetails(app_tenant)
       }
 
@@ -5560,9 +5550,9 @@ getConfig(): FusionAuthConfig {
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
           Authorization:
-          app_tenant ? 
-            'Basic ' + btoa(ApplicationTenantDetails.fusionAuthApplicationTenantId + ':' + ApplicationTenantDetails.fusionAuthApplicationTenantClientSecret) : 
-            'Basic ' + btoa(fusionAuthTenantANDAppDetails.applicationId + ':' + fusionAuthTenantANDAppDetails.fusionAuthAppClientSecret),
+            app_tenant ?
+              'Basic ' + btoa(ApplicationTenantDetails.fusionAuthApplicationTenantId + ':' + ApplicationTenantDetails.fusionAuthApplicationTenantClientSecret) :
+              'Basic ' + btoa(fusionAuthTenantANDAppDetails.applicationId + ':' + fusionAuthTenantANDAppDetails.fusionAuthAppClientSecret),
           'X-FusionAuth-TenantId': app_tenant ? ApplicationTenantDetails.applicationTenantUniqueId : fusionAuthTenantANDAppDetails.tenantUniqueId,
         },
         body: params.toString(),
@@ -5662,11 +5652,11 @@ getConfig(): FusionAuthConfig {
     return `${salt}:${hash}`;
   }
 
-  async getAppSecurityData(token:string) {
+  async getAppSecurityData(token: string) {
     try {
       const payload = await this.jwtService.verifyToken(token);
       const isSaasTenant = payload?.tenantId != tenant;
-      let foundAppTenant:any
+      let foundAppTenant: any
       if (isSaasTenant) {
         const appTenantList = await this.getAppTenantsLinkedWithApp();
         foundAppTenant = appTenantList.find(
@@ -5684,12 +5674,12 @@ getConfig(): FusionAuthConfig {
             token,
           );
       }
-      const action = 
-        {
-          code : "users",
-          parseFields: ["accessProfile"],  // 👈 if stored as text[]  or json string
-          // here the query give the result without password
-          query : `select
+      const action =
+      {
+        code: "users",
+        parseFields: ["accessProfile"],  // 👈 if stored as text[]  or json string
+        // here the query give the result without password
+        query: `select
             tu.org_tu_id,
             tu.user_unique_id as "userUniqueId",
             tu.email,
@@ -5718,35 +5708,35 @@ getConfig(): FusionAuthConfig {
             and au.app_code = $3
           where
             tu.tenant_code = $1 and tu.trs_tenant_id=$1`,
-          params : [tenant , ag , app]  
-        }
+        params: [tenant, ag, app]
+      }
 
-        if(isSaasTenant && foundAppTenant){
-            action.query += ' and tu.at_id=$4'
-            action.params.push(foundAppTenant.at_id )
-          }else{
-            action.query += ' and tu.at_id is NULL'
-          }
-    
+      if (isSaasTenant && foundAppTenant) {
+        action.query += ' and tu.at_id=$4'
+        action.params.push(foundAppTenant.at_id)
+      } else {
+        action.query += ' and tu.at_id is NULL'
+      }
+
       const securityResponse = {};
-          let rows = await this.query(action.query, action.params) ?? [];
-          // Parse any string JSON fields after fetching
-          if (action.parseFields) {
-            rows = rows.map(row => {
-              const parsed = { ...row };
-              for (const field of action.parseFields) {
-                if (typeof parsed[field] === 'string') {
-                  try {
-                    parsed[field] = JSON.parse(parsed[field]);
-                  } catch {
-                    // leave as-is if not valid JSON
-                  }
-                }
+      let rows = await this.query(action.query, action.params) ?? [];
+      // Parse any string JSON fields after fetching
+      if (action.parseFields) {
+        rows = rows.map(row => {
+          const parsed = { ...row };
+          for (const field of action.parseFields) {
+            if (typeof parsed[field] === 'string') {
+              try {
+                parsed[field] = JSON.parse(parsed[field]);
+              } catch {
+                // leave as-is if not valid JSON
               }
-              return parsed;
-            });
+            }
           }
-          securityResponse[action.code] = rows;
+          return parsed;
+        });
+      }
+      securityResponse[action.code] = rows;
 
       return securityResponse;
     } catch (error: any) {
@@ -5792,7 +5782,7 @@ getConfig(): FusionAuthConfig {
     }
   }
 
-  
+
 
   async readAMDKey(key: string, token: string) {
     const valueObj: any = await this.commonService.readAPI(
@@ -5821,7 +5811,7 @@ getConfig(): FusionAuthConfig {
       if (!email) throw new BadRequestException('email is required');
       const otpResetToken = randomBytes(32).toString('hex');
       const otpCacheKey = `CK:TGA:FNGK:SETUP:FNK:SF:CATK:${tenant}:AFGK:${ag}:AFK:${app}:AFVK:v1:otp:${otpResetToken}`;
-      let query = 
+      let query =
         `SELECT
             au.org_au_id,
             tu.user_unique_id AS "userUniqueId",
@@ -5842,16 +5832,16 @@ getConfig(): FusionAuthConfig {
           WHERE au.tenant_code = $1
             AND au.ag_code     = $2
             AND au.app_code    = $3 and au.trs_tenant_id=$1`
-        
-            const values = [tenant , ag , app ]
 
-        if (tenantId) {
-          query += ` AND tu.at_id = $4`;
-          values.push(tenantId);
-        } else {
-          query += ` AND tu.at_id IS NULL`;
-        }
-            
+      const values = [tenant, ag, app]
+
+      if (tenantId) {
+        query += ` AND tu.at_id = $4`;
+        values.push(tenantId);
+      } else {
+        query += ` AND tu.at_id IS NULL`;
+      }
+
       const userList: any[] = await this.query(query, values);
       const foundedUser = userList.find(
         (user) => user.email.toLowerCase() === email.toLowerCase(),
@@ -5872,7 +5862,7 @@ getConfig(): FusionAuthConfig {
       };
       const otp = randomInt(100000, 1000000);
       var otpJson = { email, otp }
-     
+
       await this.redisService.setJsonData(
         otpCacheKey,
         JSON.stringify(otpJson),
@@ -5900,7 +5890,7 @@ getConfig(): FusionAuthConfig {
           console.log('Email sent: ' + info.response);
         }
       });
-      return {message: 'Email sent to the registered email address', id: otpResetToken};
+      return { message: 'Email sent to the registered email address', id: otpResetToken };
     } catch (error: any) {
       await this.commonService.errorLog(
         'Technical',
@@ -5933,7 +5923,7 @@ getConfig(): FusionAuthConfig {
       const isCorrectOtp = otpJson.email.toLowerCase() === email.toLowerCase() && String(otpJson.otp) === String(otp);
       if (!isCorrectOtp) throw new NotFoundException('invalid otp');
       await this.redisService.deleteKey(otpCacheKey, process.env.CLIENTCODE);
-      
+
       // Issue a short-lived, single-use reset token bound to this email and
       // hand it back instead of a bare `true`. resetPassword() below now
       // requires this token -- previously it had no way to know verifyOtp
@@ -5970,7 +5960,7 @@ getConfig(): FusionAuthConfig {
   async resetPassword(email: string, password: string, app_tenant: string | undefined = undefined, tenantId: string | undefined = undefined, resetToken?: string) {
     try {
       if (!email || !password) {
-      throw new BadRequestException('Please provide valid email and password');
+        throw new BadRequestException('Please provide valid email and password');
       }
 
       // resetToken must be the value verifyOtp() returned after a successful
@@ -5992,7 +5982,7 @@ getConfig(): FusionAuthConfig {
         throw new UnauthorizedException('Reset token does not match this email');
       }
 
-      let ApplicationTenantDetails : any
+      let ApplicationTenantDetails: any
       const fusionAuthTenantANDAppDetails = await this.getTenantAndApplicationFusionAuthIdSecret();
 
       let query = `SELECT
@@ -6000,14 +5990,14 @@ getConfig(): FusionAuthConfig {
           FROM ${schemaName}.tam_tenant_user tu
          where tu.email=$1 and trs_tenant_id=$2`
 
-        const values:any = [email , tenant]
+      const values: any = [email, tenant]
 
-        if (tenantId) {
-          query += ` AND tu.at_id = $3`;
-          values.push(tenantId);
-        } else {
-          query += ` AND tu.at_id IS NULL`;
-        }
+      if (tenantId) {
+        query += ` AND tu.at_id = $3`;
+        values.push(tenantId);
+      } else {
+        query += ` AND tu.at_id IS NULL`;
+      }
 
       const tenantList: any[] = await this.query(query, values);
       const index = tenantList.findIndex(
@@ -6018,40 +6008,40 @@ getConfig(): FusionAuthConfig {
       }
       const tenantUser = tenantList[index];
 
-      if(this.comparePasswords(password , tenantUser?.password)){
+      if (this.comparePasswords(password, tenantUser?.password)) {
         throw new NotAcceptableException('New password must be different from your current password.')
       }
 
       // --- FusionAuth flow ---
-        if(app_tenant){
-          ApplicationTenantDetails = await this.getApplicationTenantFusionauthDetails(app_tenant)
-        }
-        
-        const fusionAuthTenantId = app_tenant ? ApplicationTenantDetails?.applicationTenantUniqueId : fusionAuthTenantANDAppDetails.tenantUniqueId;
-        const uniqueId = tenantUser.user_unique_id;
+      if (app_tenant) {
+        ApplicationTenantDetails = await this.getApplicationTenantFusionauthDetails(app_tenant)
+      }
 
-        if (!fusionAuthTenantId || !uniqueId) {
-          throw new NotFoundException(
-            `Missing FusionAuth tenantId or userUniqueId`,
-          );
-        }
+      const fusionAuthTenantId = app_tenant ? ApplicationTenantDetails?.applicationTenantUniqueId : fusionAuthTenantANDAppDetails.tenantUniqueId;
+      const uniqueId = tenantUser.user_unique_id;
 
-        const value = await this.handleFusionResetPassWord(
-          fusionAuthTenantId,
-          password,
-          uniqueId,
+      if (!fusionAuthTenantId || !uniqueId) {
+        throw new NotFoundException(
+          `Missing FusionAuth tenantId or userUniqueId`,
         );
-        if (value.status !== 200) {
-          throw new UnauthorizedException(
-            (value as any)?.error ?? 'FusionAuth password update failed',
-          );
+      }
+
+      const value = await this.handleFusionResetPassWord(
+        fusionAuthTenantId,
+        password,
+        uniqueId,
+      );
+      if (value.status !== 200) {
+        throw new UnauthorizedException(
+          (value as any)?.error ?? 'FusionAuth password update failed',
+        );
       }
 
       // --- Update Redis only after FusionAuth success (or if not fusionauth) ---
-      await this.updateTable('tam_tenant_user' , {
-        password : this.hashPassword(password),
+      await this.updateTable('tam_tenant_user', {
+        password: this.hashPassword(password),
         user_unique_id: uniqueId
-      } , 'user_unique_id', tenantId)
+      }, 'user_unique_id', tenantId)
 
       return 'Password updated successfully';
     } catch (error: any) {
@@ -6071,7 +6061,7 @@ getConfig(): FusionAuthConfig {
       await this.throwCustomException(error);
     }
   }
-  
+
   async handleFusionResetPassWord(
     fusionAuthTenantId: string,
     password: string,
@@ -8089,25 +8079,23 @@ getConfig(): FusionAuthConfig {
     return result;
   }
 
-  async getAccessProfileForArtifact(key:string, clientCode: string, token: string)
-{
+  async getAccessProfileForArtifact(key: string, clientCode: string, token: string) {
     try {
-    const UO: any = await this.commonService.readAPI(
-      key ,
-      clientCode,
-      token,
-    );
-    let templateArray:any = UO?.securityData?.accessProfile||[];
-    let restrictedAccessProfile:any=[]
-    templateArray.map((profile:any)=>{
-      if(profile?.security?.artifact?.SIFlag?.selectedValue=='BA')
-      {
+      const UO: any = await this.commonService.readAPI(
+        key,
+        clientCode,
+        token,
+      );
+      let templateArray: any = UO?.securityData?.accessProfile || [];
+      let restrictedAccessProfile: any = []
+      templateArray.map((profile: any) => {
+        if (profile?.security?.artifact?.SIFlag?.selectedValue == 'BA') {
           restrictedAccessProfile.push(profile?.accessProfile);
         }
-    })
-    return restrictedAccessProfile
+      })
+      return restrictedAccessProfile
     } catch (error) {
-    return []
+      return []
     }
   }
 
@@ -8190,7 +8178,7 @@ getConfig(): FusionAuthConfig {
 
   async getNavbarData(key: string, clientCode: string, token: string) {
     let webAssemblerData: any = await this.commonService.readAPI(
-      key,process.env.CLIENTCODE,token
+      key, process.env.CLIENTCODE, token
     )
     let screenDetailsForNav: any =
       await this.screenDetailsData(webAssemblerData.webArtifacts);
@@ -8201,7 +8189,7 @@ getConfig(): FusionAuthConfig {
     );
     return navbarData;
   }
-  
+
 
   async getAppList(token: string) {
     try {
@@ -8213,7 +8201,7 @@ getConfig(): FusionAuthConfig {
         sub: userUniqueId
       } = payload;
       const tenantProfileCacheKey = `CK:TGA:FNGK:SETUP:FNK:SF:CATK:TENANT:AFGK:${tenant}:AFK:PROFILE:AFVK:v1:tpc`;
-    
+
       const tenantProfileResponse = await this.redisService.getJsonData(
         tenantProfileCacheKey,
         process.env.CLIENTCODE,
@@ -8221,8 +8209,8 @@ getConfig(): FusionAuthConfig {
       const tenantProfile = tenantProfileResponse
         ? JSON.parse(tenantProfileResponse)
         : {};
-      const foundUser = await this.query(`select * from ${schemaName}.tam_tenant_user tu where tu.tenant_code=$1 and tu.user_unique_id=$2 and trs_tenant_id=$1` , [tenant , userUniqueId])
-   
+      const foundUser = await this.query(`select * from ${schemaName}.tam_tenant_user tu where tu.tenant_code=$1 and tu.user_unique_id=$2 and trs_tenant_id=$1`, [tenant, userUniqueId])
+
       const appGroupInfo =
         tenantProfile?.AG?.find((group: any) => group?.code == ag) ?? {};
       const overAllApplicationList =
@@ -8233,7 +8221,7 @@ getConfig(): FusionAuthConfig {
       for (const application of overAllApplicationList) {
         let userList = []
         try {
-           userList = await this.query(`select
+          userList = await this.query(`select
                               *
                             from
                               ${schemaName}.tam_app_user au
@@ -8241,8 +8229,8 @@ getConfig(): FusionAuthConfig {
                               au.tenant_code =$1
                               and au.ag_code =$2
                               and au.app_code =$3
-                              and au.org_tu_id =$4 and trs_tenant_id=$1` , [tenant , ag , application?.code ,foundUser?.[0]?.org_tu_id ])
-          
+                              and au.org_tu_id =$4 and trs_tenant_id=$1` , [tenant, ag, application?.code, foundUser?.[0]?.org_tu_id])
+
         } catch (error) {
           userList = []
         }
@@ -8282,7 +8270,7 @@ getConfig(): FusionAuthConfig {
             // skip nodeId and get data
             let nodeData: any = Object.values(artifactKeyData)[0];
             // for encryption
-            if(typeof nodeData == "string"){
+            if (typeof nodeData == "string") {
               nodeData = decrypt(nodeData)
             }
             const targetAppBaseURL = new URL(nodeData?.data?.api?.release?.HOST).origin ?? "";
@@ -8324,37 +8312,37 @@ getConfig(): FusionAuthConfig {
     }
   }
 
-    async sso(sourceToken: string , ufClientType:string) {
+  async sso(sourceToken: string, ufClientType: string) {
     try {
       const payload = await this.jwtService.verifyToken(sourceToken);
-      const { loginId , tenant:srcTenant , ag:srcAg , app:srcApp , sid , tenantId } = payload;
+      const { loginId, tenant: srcTenant, ag: srcAg, app: srcApp, sid, tenantId } = payload;
       const srcAppSessionListCacheKey = `CK:TGA:FNGK:SETUP:FNK:SF:CATK:${srcTenant}:AFGK:${srcAg}:AFK:${srcApp}:AFVK:v1:session`;
       const srcAppSessionList = JSON.parse(await this.redisService.getJsonData(srcAppSessionListCacheKey, process.env.CLIENTCODE));
       const srcAppUserSession = srcAppSessionList?.find((v) => v.sid == sid);
-      if(!srcAppUserSession) throw new UnauthorizedException('Invalid session')
+      if (!srcAppUserSession) throw new UnauthorizedException('Invalid session')
       const fusionAUthLoginResponse = await this.fusionAuthVerifyRefreshToken(srcAppUserSession?.refreshToken, tenantId);
       const isSaasTenant = tenantId !== tenant
       const appTenantList = await this.getAppTenantsLinkedWithApp()
       let selectedAppTenant;
-      if(appTenantList){
+      if (appTenantList) {
         selectedAppTenant = appTenantList.find((item) => item.tenant_id == tenantId || item.tenant_name == tenantId)
       }
       const loggedInValue = await this.signIntoTorus(
-          loginId,
-          '',
-          ufClientType,
-          true,
-          isSaasTenant ? tenantId : undefined,
-          (isSaasTenant && selectedAppTenant) ? selectedAppTenant?.at_id : undefined,
-          fusionAUthLoginResponse
-        );
-       if(!loggedInValue) throw new UnauthorizedException('Unauthorized access to the application')
+        loginId,
+        '',
+        ufClientType,
+        true,
+        isSaasTenant ? tenantId : undefined,
+        (isSaasTenant && selectedAppTenant) ? selectedAppTenant?.at_id : undefined,
+        fusionAUthLoginResponse
+      );
+      if (!loggedInValue) throw new UnauthorizedException('Unauthorized access to the application')
       await this.redisService.setJsonData(
         srcAppSessionListCacheKey,
         JSON.stringify(srcAppSessionList.filter(s => s.sid == sid)),
         process.env.CLIENTCODE
       )
-      return loggedInValue; 
+      return loggedInValue;
     } catch (error: any) {
       await this.commonService.errorLog(
         'Technical',
@@ -8370,9 +8358,9 @@ getConfig(): FusionAuthConfig {
         },
       );
       await this.throwCustomException(error);
-      }
-}
-  
+    }
+  }
+
   async getAppTenantsLinkedWithApp() {
     try {
       const result = await this.query(`select
@@ -8392,68 +8380,68 @@ getConfig(): FusionAuthConfig {
         return []
       }
     } catch (error) {
-     return [];
+      return [];
     }
   }
 
-    // `includeSecrets` is granted only to a trusted server-to-server caller (see
+  // `includeSecrets` is granted only to a trusted server-to-server caller (see
   // the controller's internal-service-key check). This endpoint has to stay
   // reachable pre-login so the UF server can build the FusionAuth authorization
   // URL, but that flow only needs the non-secret discovery fields below.
   // The FusionAuth admin API key is never returned at all — no consumer uses it,
   // and handing it out over HTTP would hand over the whole identity provider.
-  async getFusionAuthCredentials(app_tenant:string | undefined, includeSecrets = true) {
+  async getFusionAuthCredentials(app_tenant: string | undefined, includeSecrets = true) {
     try {
       const { fusionAuthBaseUrl } = this.getConfig();
-      if(!app_tenant){
+      if (!app_tenant) {
         const credentials = await this.getTenantAndApplicationFusionAuthIdSecret();
-        if(credentials && typeof credentials == 'object'){
+        if (credentials && typeof credentials == 'object') {
           return {
-            tenantUniqueId : credentials.tenantUniqueId,
-            applicationId : credentials.applicationId,
-            ...(includeSecrets ? { fusionAuthAppClientSecret : credentials.fusionAuthAppClientSecret } : {}),
+            tenantUniqueId: credentials.tenantUniqueId,
+            applicationId: credentials.applicationId,
+            ...(includeSecrets ? { fusionAuthAppClientSecret: credentials.fusionAuthAppClientSecret } : {}),
             fusionAuthBaseUrl,
           };
-        }else{
+        } else {
           throw new BadRequestException('fusionauth configuration details not found');
         }
       }
       const appTenantList = await this.getAppTenantsLinkedWithApp();
       const foundAppTenant = appTenantList.find((item: any) => (item.tenant_name == app_tenant) || item.tenant_id == app_tenant);
-      if(!foundAppTenant) throw new BadRequestException(`fusionauth configuration details for the tenant ${app_tenant} not found`);
+      if (!foundAppTenant) throw new BadRequestException(`fusionauth configuration details for the tenant ${app_tenant} not found`);
       const credentials = await this.getApplicationTenantFusionauthDetails(foundAppTenant.tenant_id);
-      if(credentials && typeof credentials == 'object'){
-          return {
-            tenantUniqueId : credentials.applicationTenantUniqueId,
-            applicationId : credentials.fusionAuthApplicationTenantId,
-            ...(includeSecrets ? { fusionAuthAppClientSecret : credentials.fusionAuthApplicationTenantClientSecret } : {}),
-            appTenantId : foundAppTenant.at_id,
-            fusionAuthBaseUrl,
-          };
-        }else{
-          throw new BadRequestException('fusionauth configuration details not found');
-        }
+      if (credentials && typeof credentials == 'object') {
+        return {
+          tenantUniqueId: credentials.applicationTenantUniqueId,
+          applicationId: credentials.fusionAuthApplicationTenantId,
+          ...(includeSecrets ? { fusionAuthAppClientSecret: credentials.fusionAuthApplicationTenantClientSecret } : {}),
+          appTenantId: foundAppTenant.at_id,
+          fusionAuthBaseUrl,
+        };
+      } else {
+        throw new BadRequestException('fusionauth configuration details not found');
+      }
 
     } catch (error) {
       await this.throwCustomException(error);
     }
   }
- 
+
   //___________________________LOGS__________________________________________
 
   @Cron(process.env.MY_CRON)
   async prcLog(): Promise<any> {
     try {
-    let structuredData 
-    let tplstreamName = process.env.TENANT+'-'+ process.env.APPCODE+'-TPL'
-    let tslstreamName = process.env.TENANT+'-'+ process.env.APPCODE+'-TSL'
-    if (await this.redisService.exist(tplstreamName, process.env.CLIENTCODE)){
-      structuredData =await this.structuredPrcLogs(tplstreamName) 
-    } 
-    if (await this.redisService.exist(tslstreamName, process.env.CLIENTCODE)){
-      structuredData = await this.structuredPrcLogs(tslstreamName) 
-    } 
-    return structuredData
+      let structuredData
+      let tplstreamName = process.env.TENANT + '-' + process.env.APPCODE + '-TPL'
+      let tslstreamName = process.env.TENANT + '-' + process.env.APPCODE + '-TSL'
+      if (await this.redisService.exist(tplstreamName, process.env.CLIENTCODE)) {
+        structuredData = await this.structuredPrcLogs(tplstreamName)
+      }
+      if (await this.redisService.exist(tslstreamName, process.env.CLIENTCODE)) {
+        structuredData = await this.structuredPrcLogs(tslstreamName)
+      }
+      return structuredData
     } catch (error) {
       throw error;
     }
@@ -8467,33 +8455,33 @@ getConfig(): FusionAuthConfig {
       let groupName
       let consumerName
       if (await this.redisService.exist(streamName, process.env.CLIENTCODE)) {
-        
-      groupName  = streamName + 'ProcessLog_' + process.pid;
-      consumerName = streamName
-      
+
+        groupName = streamName + 'ProcessLog_' + process.pid;
+        consumerName = streamName
+
         await this.redisService.createConsumerGroup(streamName, groupName);
         let streamData: any = await this.redisService.readConsumerGroup(
-          streamName, 
-          groupName, 
+          streamName,
+          groupName,
           consumerName
         );
-        
-      
+
+
         if (!streamData || streamData === 'No Data available to read') {
           return [];
         }
-        
+
         if (!Array.isArray(streamData)) {
           return [];
         }
 
         if (streamData.length === 0) {
           return [];
-        }        
-        
+        }
+
         for (let i = 0; i < streamData.length; i++) {
-          const item = streamData[i];          
-          
+          const item = streamData[i];
+
           if (item.msgid && item.data) {
             msgid.push(item.msgid);
             strmarr.push(item.data);
@@ -8507,9 +8495,9 @@ getConfig(): FusionAuthConfig {
           }
         }
         if (msgid?.length > 0) {
-          
-          for (let s = 0; s < msgid.length; s++) {           
-            let user,upid = 'logInfo';
+
+          for (let s = 0; s < msgid.length; s++) {
+            let user, upid = 'logInfo';
 
             if (streamName.endsWith('-TPL')) {
               const upidsplit = strmarr[s][0].split(':');
@@ -8518,15 +8506,15 @@ getConfig(): FusionAuthConfig {
                 // AfskValue = upid;
               }
             }
-            
+
             const date = new Date(Number(msgid[s].split('-')[0]));
             const utcDate = date.toISOString()
             const entryId = utcDate.split('T')[0] //format(date, 'yyyy-MM-dd');
 
             const afskvalue: any = JSON.parse(strmarr[s][1]);
-            if(typeof afskvalue == 'object')
+            if (typeof afskvalue == 'object')
               afskvalue['DateAndTime'] = utcDate
-            
+
             if (afskvalue?.sessionInfo && Object.keys(afskvalue.sessionInfo).length > 0 && afskvalue.sessionInfo.user) {
               user = afskvalue.sessionInfo.user;
             } else {
@@ -8578,36 +8566,36 @@ getConfig(): FusionAuthConfig {
                 existingEntry.AFSK[upid] = [];
               }
               existingEntry.AFSK[upid].push(afskvalue);
-            }else{
+            } else {
               existingEntry.AFSK = afskvalue;
             }
           }
-          
-          result.forEach((entry, idx) => { Object.values(entry.AFSK).reduce((sum: number, arr: any[]) => sum + arr.length, 0);});
-          
+
+          result.forEach((entry, idx) => { Object.values(entry.AFSK).reduce((sum: number, arr: any[]) => sum + arr.length, 0); });
+
           if (result && result.length > 0) {
             let upid
-            let bucketName = streamName.endsWith('-TSL')?'ExpLog':'PrcLog'
-            if (streamName.endsWith('-TSL')) {                 
+            let bucketName = streamName.endsWith('-TSL') ? 'ExpLog' : 'PrcLog'
+            if (streamName.endsWith('-TSL')) {
               upid = 'logInfo'
             }
             for (let i = 0; i < result.length; i++) {
-              const { USER, DATE: date,DateAndTime, CK, FNGK, FNK, CATK, AFGK, AFK, AFVK } = result[i];
+              const { USER, DATE: date, DateAndTime, CK, FNGK, FNK, CATK, AFGK, AFK, AFVK } = result[i];
               upid = Object.keys(result[i].AFSK)[0];
               let res;
               if (USER && date && CK && FNGK && FNK && CATK && AFGK && AFK && AFVK) {
-                const path = `${USER}:${date}:${CK}:${FNGK}:${FNK}:${CATK}:${AFGK}:${AFK}:${AFVK}:${upid}`;    
-                
-                res = await this.commonService.seaWeeduploadFile(JSON.stringify(result[i]), bucketName, streamName, path,upid);                
-               
-                if(res?.status == 201){
-                  await this.structuredPrcLogsToPostgres(streamName,path,CK,FNK,CATK,AFGK,upid,USER,DateAndTime)
-                  await this.redisService.ackMessage(streamName,groupName,msgid);
-                  await this.redisService.deleteWithEntryId(streamName,msgid)   
+                const path = `${USER}:${date}:${CK}:${FNGK}:${FNK}:${CATK}:${AFGK}:${AFK}:${AFVK}:${upid}`;
+
+                res = await this.commonService.seaWeeduploadFile(JSON.stringify(result[i]), bucketName, streamName, path, upid);
+
+                if (res?.status == 201) {
+                  await this.structuredPrcLogsToPostgres(streamName, path, CK, FNK, CATK, AFGK, upid, USER, DateAndTime)
+                  await this.redisService.ackMessage(streamName, groupName, msgid);
+                  await this.redisService.deleteWithEntryId(streamName, msgid)
                   let isStreamExist = await this.redisService.getStreamRange(streamName)
-                
-                  if(!isStreamExist || isStreamExist.length == 0){
-                    await this.redisService.deleteKey(streamName,streamName)
+
+                  if (!isStreamExist || isStreamExist.length == 0) {
+                    await this.redisService.deleteKey(streamName, streamName)
                   }
                 }
               }
@@ -8616,18 +8604,18 @@ getConfig(): FusionAuthConfig {
           }
         }
         return result;
-    }
+      }
     } catch (error) {
       throw error;
     }
   }
 
-  async structuredPrcLogsToPostgres(tableName: string,Key:string,tenant:string,fabric:string,appGrp:string,app:string,upid:string,user:string,date) {  
-    try {         
-       tableName = tableName.toLowerCase()
-       await this.query(`CREATE SCHEMA IF NOT EXISTS "processlog"`);
-       await this.query(
-         `CREATE TABLE IF NOT EXISTS "processlog"."${tableName}" (
+  async structuredPrcLogsToPostgres(tableName: string, Key: string, tenant: string, fabric: string, appGrp: string, app: string, upid: string, user: string, date) {
+    try {
+      tableName = tableName.toLowerCase()
+      await this.query(`CREATE SCHEMA IF NOT EXISTS "processlog"`);
+      await this.query(
+        `CREATE TABLE IF NOT EXISTS "processlog"."${tableName}" (
           id BIGSERIAL PRIMARY KEY,
           key TEXT,
           ck_code varchar(50) NULL,
@@ -8639,84 +8627,84 @@ getConfig(): FusionAuthConfig {
           date_and_time TIMESTAMPTZ
         );
         CREATE UNIQUE INDEX IF NOT EXISTS "${tableName}_key_idx" ON "processlog"."${tableName}" ("key")
-      `);   
-     
-      let params = [Key,tenant,fabric,appGrp,app,upid,user,date];
+      `);
+
+      let params = [Key, tenant, fabric, appGrp, app, upid, user, date];
 
       let insertquery =
-       `INSERT INTO "processlog"."${tableName}"(key,ck_code,fnk_code,ag_code,app_code,upid,user_name,date_and_time)
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT (key) DO NOTHING RETURNING *`;      
+        `INSERT INTO "processlog"."${tableName}"(key,ck_code,fnk_code,ag_code,app_code,upid,user_name,date_and_time)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT (key) DO NOTHING RETURNING *`;
 
       const insertRes = await this.query(insertquery, params);
       return insertRes;
     } catch (error) {
-      console.error('structuredPrcLogsToPostgres Error =>',error);
+      console.error('structuredPrcLogsToPostgres Error =>', error);
       throw error;
-    }  
+    }
   }
 
-  async getseaWeedProcessExpLogs(input,type): Promise<any> {
-    try {    
-      if(!input?.tenant || !input?.app?.code) throw 'Invalid Payload'
+  async getseaWeedProcessExpLogs(input, type): Promise<any> {
+    try {
+      if (!input?.tenant || !input?.app?.code) throw 'Invalid Payload'
       let downloadedFile = []
       let filename = `${input?.tenant}-${input?.app?.code}${type}`
-     
-      let response = await this.getPostgresProcessLogs(input,type)
-      
-      let bucketName = type.endsWith('-TSL')?'ExpLog':'PrcLog'
 
-      if(response?.data.length>0){
-        for(let item of response.data){                    
-          downloadedFile.push(await this.commonService.downloadAndParseFile(input?.tenant,`/${bucketName}/${filename}/${item.key}.json`));
+      let response = await this.getPostgresProcessLogs(input, type)
+
+      let bucketName = type.endsWith('-TSL') ? 'ExpLog' : 'PrcLog'
+
+      if (response?.data.length > 0) {
+        for (let item of response.data) {
+          downloadedFile.push(await this.commonService.downloadAndParseFile(input?.tenant, `/${bucketName}/${filename}/${item.key}.json`));
         }
       }
-      
+
       downloadedFile = downloadedFile.flat()
-      
-        if(downloadedFile.length>0){    
+
+      if (downloadedFile.length > 0) {
         const timeZone = process.env.TIMEZONE;
-     
-        if(timeZone && timeZone != 'UTC'){        
 
-          if(type.endsWith('-TPL')){
-          for (const item of downloadedFile) {
+        if (timeZone && timeZone != 'UTC') {
 
-            const utcDate = new Date(item.DateAndTime);
-              item.DateAndTime = this.commonService.convertTimeZone(utcDate);  
+          if (type.endsWith('-TPL')) {
+            for (const item of downloadedFile) {
+
+              const utcDate = new Date(item.DateAndTime);
+              item.DateAndTime = this.commonService.convertTimeZone(utcDate);
 
               let upidVal = item.AFSK ? Object.values(item.AFSK)[0] : null;
-            if (Array.isArray(upidVal)) {
-              for (const upidItem of upidVal) {               
-                const upidutcDate = new Date(upidItem.DateAndTime);
-                  upidItem.DateAndTime = this.commonService.convertTimeZone(upidutcDate)             
+              if (Array.isArray(upidVal)) {
+                for (const upidItem of upidVal) {
+                  const upidutcDate = new Date(upidItem.DateAndTime);
+                  upidItem.DateAndTime = this.commonService.convertTimeZone(upidutcDate)
                 }
-              }    
+              }
             }
-          }else if(type.endsWith('-TSL')){
+          } else if (type.endsWith('-TSL')) {
             for (const item of downloadedFile) {
-              const utcDate = new Date(item.DateAndTime); 
-              item.DateAndTime = this.commonService.convertTimeZone(utcDate);  
-              if(item?.AFSK?.DateAndTime)
-                item.AFSK.DateAndTime = this.commonService.convertTimeZone(item.AFSK.DateAndTime)    
+              const utcDate = new Date(item.DateAndTime);
+              item.DateAndTime = this.commonService.convertTimeZone(utcDate);
+              if (item?.AFSK?.DateAndTime)
+                item.AFSK.DateAndTime = this.commonService.convertTimeZone(item.AFSK.DateAndTime)
             }
           }
         }
       }
       response['data'] = downloadedFile
       return response
-    }catch(error:any){
+    } catch (error: any) {
       console.log("ERROR123", error);
-      if(error.message) error = error.message    
+      if (error.message) error = error.message
       throw new BadRequestException(error)
     }
   }
 
-  async getPostgresProcessLogs(input: any,type:string): Promise<any> {
+  async getPostgresProcessLogs(input: any, type: string): Promise<any> {
     try {
       const {
-        tenant,user,FromDate,ToDate,fabric,appgroup,
-        app,searchParam,page = 1,limit = 10,sortOrder,} = input;
-      
+        tenant, user, FromDate, ToDate, fabric, appgroup,
+        app, searchParam, page = 1, limit = 10, sortOrder, } = input;
+
       const PG_SCHEMANAME = 'processlog';
       const tableName = (`${tenant}-${app?.code}${type}`).toLowerCase();
 
@@ -8817,13 +8805,13 @@ getConfig(): FusionAuthConfig {
       `;
       //console.log('dataQuery',dataQuery);
       //console.log('params',params);
-      
+
       const data = await this.query(dataQuery, [
         ...params,
         limit,
         offset,
       ]);
-      
+
       return {
         data,
         page,
@@ -8831,9 +8819,9 @@ getConfig(): FusionAuthConfig {
         totalPages: Math.ceil(totalDocuments / limit),
         totalDocuments,
       }
-    } catch (error:any) {
+    } catch (error: any) {
       if (error instanceof HttpException) throw error;
-      throw new BadRequestException( error);
+      throw new BadRequestException(error);
     }
   }
 

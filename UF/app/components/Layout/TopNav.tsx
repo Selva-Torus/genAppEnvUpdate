@@ -727,7 +727,7 @@ const TopNav = ({
   const oprMatrixSection = (
     <div
       className={clsx('flex w-full min-w-0 justify-end gap-2', {
-        hidden: !tp_ps
+        hidden: !tp_ps && oprTemplate !== "wallet"
       })}
       style={getGridStyle('opr matrix')}
     >

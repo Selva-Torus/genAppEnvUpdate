@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
   const state = searchParams.get('state')
   const error = searchParams.get('error')
 
-   if (error) {
+  if (error) {
     // ← use APP_URL not request.url
     return NextResponse.redirect(`${APP_URL}${FULL_BASE_PATH}/?error=${error}`)
   }
@@ -37,34 +37,34 @@ export async function GET(request: NextRequest) {
     const storedAppTenantId = request.cookies.get(`${COOKIE_PREFIX}_app_tenant_id`)?.value
     // 1. Exchange code for tokens
     const fusionAuthTokens = await exchangeCodeForTokens(code, codeVerifier, storedAppTenantParam)
-    
-    
+
+
     const queryParams = new URLSearchParams();
     const app_tenant = request.cookies.get(`${COOKIE_PREFIX}_app_tenant`)?.value;
-    
-      if (app_tenant) {
-        queryParams.append('tenant', app_tenant);
-      }
+
+    if (app_tenant) {
+      queryParams.append('tenant', app_tenant);
+    }
 
     const credentialsResponse = await fetch(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/UF/fusionauth-credentials?${queryParams.toString()}`,
-    {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/UF/fusionauth-credentials?${queryParams.toString()}`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
       },
-    },
-  );
-
-  if (!credentialsResponse.ok) {
-    throw new Error(
-      `Failed to fetch FusionAuth registration details: ${credentialsResponse.status}`,
     );
-  }
 
-  const {
-    fusionAuthBaseUrl,
-  } = await credentialsResponse.json();
+    if (!credentialsResponse.ok) {
+      throw new Error(
+        `Failed to fetch FusionAuth registration details: ${credentialsResponse.status}`,
+      );
+    }
+
+    const {
+      fusionAuthBaseUrl,
+    } = await credentialsResponse.json();
 
 
     // 2. Get user info
@@ -97,32 +97,32 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: errBody?.message ?? 'Authentication with Torus failed' }, { status: torusRes.status ?? 500 })
     }
 
-    const { token, redirectToORPSelector } = await torusRes.json()
+    const { token, redirectToORPSelector, landingScreen: routeScreen } = await torusRes.json()
 
-    let screenName:string = 'CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:transactionProduct:AFVK:v1';
+    let screenName: string = 'CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:transactionProduct:AFVK:v1';
     let screenDetails: any = {
-        keys:[
-  {
-    "screenName": "transactions",
-    "screensName": "transactions-v1",
-    "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:transactionProduct:AFVK:v1"
-  },
-  {
-    "screenName": "nf transactions",
-    "screensName": "nf_transactions-v1",
-    "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:nfTransactionProduct:AFVK:v1"
-  },
-  {
-    "screenName": "simulator",
-    "screensName": "simulator-v1",
-    "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:ackSimulator:AFVK:v1"
-  },
-  {
-    "screenName": "dashboard",
-    "screensName": "dashboard-v1",
-    "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:dashboard:AFVK:v1"
-  }
-]
+      keys: [
+        {
+          "screenName": "transactions",
+          "screensName": "transactions-v1",
+          "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:transactionProduct:AFVK:v1"
+        },
+        {
+          "screenName": "nf transactions",
+          "screensName": "nf_transactions-v1",
+          "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:nfTransactionProduct:AFVK:v1"
+        },
+        {
+          "screenName": "simulator",
+          "screensName": "simulator-v1",
+          "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:ackSimulator:AFVK:v1"
+        },
+        {
+          "screenName": "dashboard",
+          "screensName": "dashboard-v1",
+          "ufKey": "CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:dashboard:AFVK:v1"
+        }
+      ]
     }
     screenDetails = screenDetails.keys
 
@@ -131,12 +131,23 @@ export async function GET(request: NextRequest) {
     } else if (screenName === 'Logs Screen') {
       screenName = 'logs'
     } else {
-      screenDetails.forEach((screen: any) => {
-        if (screenName === screen.ufKey) {
-          screenName = screen.screensName
-        }
-      })
-      screenName = screenName.split('-')[0] + '_' + screenName.split('-').at(-1)
+      let screen = screenDetails.find(
+        (item: any) => item.ufKey === routeScreen?.webScreen
+      );
+
+      if (!screen) {
+        screen = screenDetails.find(
+          (item: any) => item.ufKey === screenName
+        );
+      }
+
+      if (screen) {
+        screenName = screen.screensName;
+      }
+
+      const parts = screenName.split('-');
+
+      screenName = parts[0] + '_' + parts[parts.length - 1];
     }
     const landingScreen = `/${screenName}`
 
