@@ -469,6 +469,7 @@ const LayoutDecider = ({
             appName={appName}
             logo={logo}
             appLogo={appLogo}
+            productNavigationData={navData}
           />
         </div>
         <div

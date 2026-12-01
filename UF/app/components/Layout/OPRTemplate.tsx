@@ -9,7 +9,7 @@ import { OrgStructure, ProdStructure, RoleStructure } from '../svgApplication'
 import { Text } from '@/components/Text'
 import { useTheme } from '@/hooks/useTheme'
 import { MdClose } from 'react-icons/md'
-import { LuSearch, LuPackage } from 'react-icons/lu'
+import { LuSearch, LuPackage, LuShieldCheck } from 'react-icons/lu'
 import { TotalContext, TotalContextProps } from '@/app/globalContext'
 import { getCdnImage } from '@/app/utils/getAssets'
 import { isLightColor } from '../utils'
@@ -177,7 +177,9 @@ const buildSelectionFromCombination = (profile: any, combo: any) => {
 
     const valid = !!o && subOrgFound && !!ps && roleFound
 
-    return { org, subOrg, prod, role, valid }
+    const webScreen = ps?.webScreen
+
+    return { org, subOrg, prod, role, valid, webScreen }
 }
 
 const RenderProd = ({
@@ -186,7 +188,7 @@ const RenderProd = ({
     onSelectProd,
     closeModal,
     anchorRef,
-    placement = 'bottom'
+    placement
 }: {
     prodGrpData: ProductGroup[]
     selectedProd: any
@@ -398,18 +400,141 @@ const RenderProd = ({
     )
 }
 
+const RenderAccessProfileMenu = ({
+    profiles,
+    selectedProfile,
+    onSelect,
+    closeMenu,
+    anchorRef
+}: {
+    profiles: string[]
+    selectedProfile?: string
+    onSelect: (profile: string) => void
+    closeMenu: () => void
+    anchorRef: React.RefObject<HTMLElement | null>
+}) => {
+    const { borderColor, isDark } = useTheme()
+    const panelRef = useRef<HTMLDivElement>(null)
+    const [panelStyle, setPanelStyle] = React.useState<React.CSSProperties>({
+        position: 'fixed',
+        visibility: 'hidden'
+    })
+
+    useLayoutEffect(() => {
+        const GAP = 8
+        const MARGIN = 8
+        const PANEL_WIDTH = 220
+
+        const recalc = () => {
+            const anchor = anchorRef.current
+            if (!anchor) return
+            const rect = anchor.getBoundingClientRect()
+
+            const style: React.CSSProperties = {
+                position: 'fixed',
+                width: PANEL_WIDTH,
+                zIndex: 9999
+            }
+
+            if (rect.right + GAP + PANEL_WIDTH + MARGIN <= window.innerWidth) {
+                style.left = rect.right + GAP
+            } else {
+                style.right = window.innerWidth - rect.left + GAP
+            }
+
+            if (rect.top > window.innerHeight / 2) {
+                style.bottom = window.innerHeight - rect.bottom
+                style.maxHeight = Math.max(160, rect.bottom - MARGIN)
+            } else {
+                style.top = rect.top
+                style.maxHeight = Math.max(160, window.innerHeight - rect.top - MARGIN)
+            }
+
+            setPanelStyle(style)
+        }
+
+        recalc()
+        window.addEventListener('resize', recalc)
+        window.addEventListener('scroll', recalc, true)
+        return () => {
+            window.removeEventListener('resize', recalc)
+            window.removeEventListener('scroll', recalc, true)
+        }
+    }, [anchorRef])
+
+    useEffect(() => {
+        const onMouseDown = (e: MouseEvent) => {
+            const target = e.target as Node
+            if (panelRef.current?.contains(target)) return
+            if (anchorRef.current?.contains(target)) return
+            closeMenu()
+        }
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') closeMenu()
+        }
+        document.addEventListener('mousedown', onMouseDown)
+        document.addEventListener('keydown', onKeyDown)
+        return () => {
+            document.removeEventListener('mousedown', onMouseDown)
+            document.removeEventListener('keydown', onKeyDown)
+        }
+    }, [anchorRef, closeMenu])
+
+    return createPortal(
+        <div
+            ref={panelRef}
+            role='listbox'
+            style={panelStyle}
+            className={clsx(
+                'flex flex-col gap-1 overflow-y-auto rounded-xl border bg-white p-2 shadow-xl scrollbar-hide',
+                borderColor,
+                isDark ? 'text-white' : 'text-black'
+            )}
+        >
+            <div className='px-2 py-1'>
+                <Text contentAlign='left'>Access Profile</Text>
+            </div>
+            {profiles.map(profile => (
+                <button
+                    key={profile}
+                    role='option'
+                    aria-selected={profile === selectedProfile}
+                    title={profile}
+                    className={clsx(
+                        'w-full truncate rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-[var(--hover-color)]',
+                        {
+                            'bg-[var(--selection-color)]': profile === selectedProfile
+                        }
+                    )}
+                    onClick={() => {
+                        onSelect(profile)
+                        closeMenu()
+                    }}
+                >
+                    {profile}
+                </button>
+            ))}
+        </div>,
+        document.body
+    )
+}
+
 const OPRTemplate = ({
     className,
     fullView = true,
-    productNavigationData
+    productNavigationData,
+    popupPlacement = 'bottom'
 }: {
     fullView: boolean
     className?: string
     productNavigationData: any
+    popupPlacement?: string
 }) => {
     const router = useRouter()
     const [isProdOpen, setIsProdOpen] = React.useState(false)
+    const [isProfileOpen, setIsProfileOpen] = React.useState(false)
     const prodPopupRef = React.useRef<HTMLButtonElement>(null)
+    const profileBtnRef = React.useRef<HTMLButtonElement>(null)
     const { matchedAccessProfileData, setMatchedAccessProfileData } = useContext(
         TotalContext
     ) as TotalContextProps
@@ -430,41 +555,13 @@ const OPRTemplate = ({
         }
     }, [brandColor])
 
-    const applyAccessProfile = (
-        profile: any,
-        combo: any = profile?.combinations?.[0],
-        callApi: boolean = true
-    ) => {
-        if (!profile) return
-
-        setMatchedAccessProfileData(profile)
-        setSelectedAccessProfile([profile.accessProfile])
-        setIsProdOpen(false)
-
-        if (!combo) {
-            setSelectedOrg(null)
-            setSelectedSubOrg(null)
-            setSelectedProd(null)
-            setSelectedRole(null)
-            return
-        }
-
-        const { org, subOrg, prod, role } = buildSelectionFromCombination(profile, combo)
-
-        setSelectedOrg(org)
-        setSelectedSubOrg(subOrg)
-        setSelectedProd(prod)
-        setSelectedRole(role)
-
-        if (callApi) {
-            getAccessToken(role, org, subOrg, prod, profile)
-        }
-    }
+    const productNavigationDataRef = useRef<any>(productNavigationData)
+    productNavigationDataRef.current = productNavigationData
 
     const navigateToWebScreen = (webScreen?: string) => {
         if (!webScreen) return
 
-        for (const menu of (productNavigationData ?? []) as any[]) {
+        for (const menu of (productNavigationDataRef.current ?? []) as any[]) {
             const screen = menu?.screenDetails?.find(
                 (prod: any) => prod?.key === webScreen
             )
@@ -476,6 +573,44 @@ const OPRTemplate = ({
                     screen.key.split(':').at(-1)
                 router.push(routingName)
                 return
+            }
+        }
+    }
+
+    const applyAccessProfile = async (
+        profile: any,
+        combo: any = profile?.combinations?.[0],
+        callApi: boolean = true
+    ) => {
+        if (!profile) return
+
+        setMatchedAccessProfileData(profile)
+        setSelectedAccessProfile([profile.accessProfile])
+        setIsProdOpen(false)
+        setIsProfileOpen(false)
+
+        if (!combo) {
+            setSelectedOrg(null)
+            setSelectedSubOrg(null)
+            setSelectedProd(null)
+            setSelectedRole(null)
+            return
+        }
+
+        const { org, subOrg, prod, role, webScreen } = buildSelectionFromCombination(
+            profile,
+            combo
+        )
+
+        setSelectedOrg(org)
+        setSelectedSubOrg(subOrg)
+        setSelectedProd(prod)
+        setSelectedRole(role)
+
+        if (callApi) {
+            const success = await getAccessToken(role, org, subOrg, prod, profile)
+            if (success) {
+                navigateToWebScreen(webScreen)
             }
         }
     }
@@ -689,7 +824,10 @@ const OPRTemplate = ({
             <>
                 <button
                     ref={prodPopupRef}
-                    onClick={() => setIsProdOpen(prev => !prev)}
+                    onClick={() => {
+                        setIsProfileOpen(false)
+                        setIsProdOpen(prev => !prev)
+                    }}
                     className={clsx(
                         'flex items-center justify-center gap-2 rounded-full bg-[var(--brand-color)]',
                         {
@@ -777,15 +915,36 @@ const OPRTemplate = ({
                 </button>
             </>
 
-            <div title={selectedAccessProfile.length ? selectedAccessProfile[0] : "Select Access Profile"} className='w-[8vw]'>
-                <Dropdown
-                    placeholder='Select Access Profile'
-                    value={selectedAccessProfile[0]}
-                    staticProps={accessProfiles.map(item => item.accessProfile)}
-                    onChange={handleAccessProfileChange}
-                    className='text-left'
-                />
-            </div>
+            {fullView ? (
+                <div title={selectedAccessProfile.length ? selectedAccessProfile[0] : "Select Access Profile"} className='w-[8vw]'>
+                    <Dropdown
+                        placeholder='Select Access Profile'
+                        value={selectedAccessProfile[0]}
+                        staticProps={accessProfiles.map(item => item.accessProfile)}
+                        onChange={handleAccessProfileChange}
+                        className='text-left'
+                    />
+                </div>
+            ) : (
+                <button
+                    ref={profileBtnRef}
+                    onClick={() => {
+                        setIsProdOpen(false)
+                        setIsProfileOpen(prev => !prev)
+                    }}
+                    className='flex w-[unset] items-center justify-center gap-2 rounded-full bg-[var(--brand-color)] px-3 py-1'
+                    style={{
+                        color: brandTextColor
+                    }}
+                    title={
+                        selectedAccessProfile[0]
+                            ? `Access Profile: \n${selectedAccessProfile[0]}`
+                            : 'Select Access Profile'
+                    }
+                >
+                    <LuShieldCheck size={18} />
+                </button>
+            )}
             {selectedProd?.psLogo && (
                 <Image
                     className={clsx('h-fit w-fit max-h-[3vh] flex-shrink-0', {
@@ -805,7 +964,16 @@ const OPRTemplate = ({
                     onSelectProd={handleSelectProd}
                     closeModal={() => setIsProdOpen(false)}
                     anchorRef={prodPopupRef}
-                    placement={'bottom'}
+                    placement={popupPlacement}
+                />
+            )}
+            {!fullView && isProfileOpen && (
+                <RenderAccessProfileMenu
+                    profiles={accessProfiles.map(item => item.accessProfile)}
+                    selectedProfile={selectedAccessProfile[0]}
+                    onSelect={name => handleAccessProfileChange(name)}
+                    closeMenu={() => setIsProfileOpen(false)}
+                    anchorRef={profileBtnRef}
                 />
             )}
         </div>

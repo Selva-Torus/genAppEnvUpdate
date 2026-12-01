@@ -26,6 +26,7 @@ import { Logo } from '../Logo'
 import { AxiosService } from '@/app/components/axiosService'
 import { useGlobal } from '@/context/GlobalContext'
 import { logout } from "@/app/components/utils";
+import OPRTemplate from './OPRTemplate'
 
 /*
  * GRID CONFIG
@@ -76,7 +77,8 @@ const SideNav = ({
   navBarItemsOrder: navBarItemsOrderProp,
   logo,
   appLogo,
-  appName
+  appName,
+  productNavigationData
 }: {
   navData: MenuStructure
   mode?: 'fluid' | 'closed' | 'detached'
@@ -95,8 +97,10 @@ const SideNav = ({
   navBarItemsOrder?: NavBarOrderItem[],
   logo?: string
   appLogo?: string
-  appName: string
+  appName: string,
+  productNavigationData?: any
 }) => {
+  const oprTemplate = 'wallet'
   const router = useRouter()
   const tp_ps = getCookie('tp_ps')
   const { token } = useGlobal()
@@ -137,9 +141,9 @@ const SideNav = ({
           } else {
             router.push(
               '/' +
-                screen.name.replace(/ /g, '_') +
-                '_' +
-                screen.key.split(':').at(-1)
+              screen.name.replace(/ /g, '_') +
+              '_' +
+              screen.key.split(':').at(-1)
             )
           }
         },
@@ -214,7 +218,7 @@ const SideNav = ({
     }
     return `flex ${
       sidebarStyle === 'condensed' ? 'flex-col' : 'flex-row'
-    } gap-[0.95vh] cursor-pointer items-center`
+      } gap-[0.95vh] cursor-pointer items-center`
   }
 
   const hasMatchingName = (obj: any, input: string): boolean => {
@@ -520,12 +524,20 @@ const SideNav = ({
       })}
       style={getGridStyle('opr matrix')}
     >
-      <OPRTopNavSelector
-        selectedAccessProfile={selectedAccessProfile}
-        className='flex-col justify-start content-start gap-2 pb-2 px-[unset] 2xl:px-4 [&>*]:h-auto [&>*]:flex-none'
-        popupPlacement='right-end'
-        fullView={fullView && !isCompact}
-      />
+      {oprTemplate == 'wallet' ?
+        <OPRTemplate
+          fullView={fullView && !isCompact}
+          productNavigationData={productNavigationData}
+          popupPlacement='bottom-start'
+          className='flex-col justify-start content-start gap-2 pb-2 px-[unset] 2xl:px-4 [&>*]:h-auto [&>*]:flex-none'
+        /> :
+        <OPRTopNavSelector
+          selectedAccessProfile={selectedAccessProfile}
+          className='flex-col justify-start content-start gap-2 pb-2 px-[unset] 2xl:px-4 [&>*]:h-auto [&>*]:flex-none'
+          popupPlacement='right-end'
+          fullView={fullView && !isCompact}
+        />
+      }
     </div>
   )
 

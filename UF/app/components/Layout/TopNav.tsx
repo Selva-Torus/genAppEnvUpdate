@@ -84,7 +84,7 @@ const TopNav = ({
   appLogo?: string
   userDetails: any
   navBarItemsOrder?: NavBarOrderItem[]
-  productNavigationData: any
+  productNavigationData?: any
 }) => {
   const router = useRouter()
   const { token } = useGlobal()
