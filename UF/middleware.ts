@@ -11,7 +11,7 @@ function generateRandomString(length: number): string {
     .join('')
 }
 
-function decodeTokenPayload(token: string): any {
+export function decodeTokenPayload(token: string): any {
   try {
     return JSON.parse(
       Buffer.from(token.split('.')[1], 'base64').toString('utf8')

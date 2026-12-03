@@ -72,7 +72,6 @@ const TopNav = ({
   appLogo,
   userDetails,
   navBarItemsOrder: navBarItemsOrderProp,
-  productNavigationData,
 }: {
   navData: MenuStructure
   listMenuItems?: boolean
@@ -84,7 +83,6 @@ const TopNav = ({
   appLogo?: string
   userDetails: any
   navBarItemsOrder?: NavBarOrderItem[]
-  productNavigationData?: any
 }) => {
   const router = useRouter()
   const { token } = useGlobal()
@@ -734,7 +732,6 @@ const TopNav = ({
       {oprTemplate == "wallet" ?
         <OPRTemplate
           fullView
-          productNavigationData={productNavigationData}
         /> :
         <OPRTopNavSelector
           selectedAccessProfile={selectedAccessProfile}

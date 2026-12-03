@@ -2,6 +2,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { exchangeCodeForTokens } from '@/lib/fusionauth'
 import { COOKIE_PREFIX, FULL_BASE_PATH } from '@/lib/cookies'
+import { DecodedToken } from '@/types/global'
+import { decodeTokenPayload } from '@/middleware'
+import { findScreenByKey, navData } from '@/lib/navDetails'
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL!
 
@@ -98,6 +101,11 @@ export async function GET(request: NextRequest) {
     }
 
     const { token, redirectToORPSelector, landingScreen: routeScreen } = await torusRes.json()
+    const decodedTokenObj: DecodedToken = decodeTokenPayload(token)
+    const accessProfile: string | undefined = decodedTokenObj?.selectedAccessProfile
+
+    //landing screen assigned from accessProfile is restricted or not  
+    const processMenuItems = findScreenByKey(navData, routeScreen?.webScreen)
 
     let screenName: string = 'CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:transactionProduct:AFVK:v1';
     let screenDetails: any = {
@@ -126,29 +134,24 @@ export async function GET(request: NextRequest) {
     }
     screenDetails = screenDetails.keys
 
-    if (screenName === 'User Screen') {
+
+    if (processMenuItems && !processMenuItems?.restrictedAccessProfile?.includes(accessProfile)) {
+      screenName = processMenuItems.name.replace(/ /g, '_') +
+        '_' +
+        processMenuItems.key.split(':').at(-1)
+    } else if (screenName === 'User Screen') {
       screenName = 'user'
     } else if (screenName === 'Logs Screen') {
       screenName = 'logs'
     } else {
-      let screen = screenDetails.find(
-        (item: any) => item.ufKey === routeScreen?.webScreen
-      );
-
-      if (!screen) {
-        screen = screenDetails.find(
-          (item: any) => item.ufKey === screenName
-        );
-      }
-
-      if (screen) {
-        screenName = screen.screensName;
-      }
-
-      const parts = screenName.split('-');
-
-      screenName = parts[0] + '_' + parts[parts.length - 1];
+      screenDetails.forEach((screen: any) => {
+        if (screenName === screen.ufKey) {
+          screenName = screen.screensName
+        }
+      })
+      screenName = screenName.split('-')[0] + '_' + screenName.split('-').at(-1)
     }
+
     const landingScreen = `/${screenName}`
 
     const destination = redirectToORPSelector

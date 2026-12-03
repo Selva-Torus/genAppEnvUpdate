@@ -18,6 +18,7 @@ import axios from 'axios'
 import { useGlobal } from '@/context/GlobalContext'
 import { getPublicEnv } from '@/app/components/public-env'
 import { Dropdown } from '@/components/Dropdown'
+import { findScreenByKey, navData } from '@/lib/navDetails'
 
 interface Role {
     roleCode: string
@@ -520,12 +521,10 @@ const RenderAccessProfileMenu = ({
 const OPRTemplate = ({
     className,
     fullView = true,
-    productNavigationData,
     popupPlacement = 'bottom'
 }: {
     fullView: boolean
     className?: string
-    productNavigationData: any
     popupPlacement?: string
 }) => {
     const router = useRouter()
@@ -553,25 +552,19 @@ const OPRTemplate = ({
         }
     }, [brandColor])
 
-    const productNavigationDataRef = useRef<any>(productNavigationData)
-    productNavigationDataRef.current = productNavigationData
-
     const navigateToWebScreen = (webScreen?: string) => {
         if (!webScreen) return
 
-        for (const menu of (productNavigationDataRef.current ?? []) as any[]) {
-            const screen = menu?.screenDetails?.find(
-                (prod: any) => prod?.key === webScreen
-            )
-            if (screen) {
-                const routingName =
-                    '/' +
-                    screen.name.replace(/ /g, '_') +
-                    '_' +
-                    screen.key.split(':').at(-1)
-                router.push(routingName)
-                return
-            }
+        //landing screen assigned from accessProfile is restricted or not  
+        const processMenuItems = findScreenByKey(navData, webScreen)
+        if (
+            processMenuItems &&
+            !processMenuItems.restrictedAccessProfile.includes(selectedAccessProfile[0])
+        ) {
+            const landingScreen = processMenuItems.name.replace(/ /g, '_') +
+                '_' +
+                processMenuItems.key.split(':').at(-1)
+            return router.push(landingScreen)
         }
     }
 
@@ -681,7 +674,11 @@ const OPRTemplate = ({
         const isSameProduct =
             selectedProd?.psCode === prod.psCode &&
             selectedProd?.psGrpCode === prod.psGrpCode
-        if (isSameProduct) return
+
+        if (isSameProduct) {
+            navigateToWebScreen(prodItem.webScreen)
+            return
+        }
 
         setSelectedProd(prod)
 

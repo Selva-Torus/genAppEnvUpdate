@@ -77,8 +77,7 @@ const SideNav = ({
   navBarItemsOrder: navBarItemsOrderProp,
   logo,
   appLogo,
-  appName,
-  productNavigationData
+  appName
 }: {
   navData: MenuStructure
   mode?: 'fluid' | 'closed' | 'detached'
@@ -97,8 +96,7 @@ const SideNav = ({
   navBarItemsOrder?: NavBarOrderItem[],
   logo?: string
   appLogo?: string
-  appName: string,
-  productNavigationData?: any
+  appName: string
 }) => {
   const oprTemplate = 'wallet'
   const router = useRouter()
@@ -526,7 +524,6 @@ const SideNav = ({
       {oprTemplate == 'wallet' ?
         <OPRTemplate
           fullView={fullView && !isCompact}
-          productNavigationData={productNavigationData}
           popupPlacement='bottom-start'
           className='flex-col justify-start content-start gap-2 pb-2 px-[unset] 2xl:px-4 [&>*]:h-auto [&>*]:flex-none'
         /> :
