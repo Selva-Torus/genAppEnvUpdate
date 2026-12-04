@@ -72,6 +72,8 @@ const TopNav = ({
   appLogo,
   userDetails,
   navBarItemsOrder: navBarItemsOrderProp,
+  selectedAccessProfileForWallet,
+  setSelectedAccessProfileForWallet
 }: {
   navData: MenuStructure
   listMenuItems?: boolean
@@ -83,6 +85,8 @@ const TopNav = ({
   appLogo?: string
   userDetails: any
   navBarItemsOrder?: NavBarOrderItem[]
+  selectedAccessProfileForWallet?: string[]
+  setSelectedAccessProfileForWallet?: React.Dispatch<React.SetStateAction<string[]>>
 }) => {
   const router = useRouter()
   const { token } = useGlobal()
@@ -106,7 +110,7 @@ const TopNav = ({
   const menuTextColor = ""
   const menuSelectionBgColor = ""
   const menuSelectionTextColor = ""
-  const oprTemplate = "wallet"
+  const oprTemplate : "standard"| "wallet" ="wallet"
   // Always work with the 24 grid version of the saved order
   const navBarItemsOrder = useMemo(
     () => normalizeNavBarItems(navBarItemsOrderProp),
@@ -732,6 +736,8 @@ const TopNav = ({
       {oprTemplate == "wallet" ?
         <OPRTemplate
           fullView
+          selectedAccessProfileForWallet={selectedAccessProfileForWallet}
+          setSelectedAccessProfileForWallet={setSelectedAccessProfileForWallet}
         /> :
         <OPRTopNavSelector
           selectedAccessProfile={selectedAccessProfile}

@@ -36,6 +36,7 @@ const LayoutDecider = ({
     | 'hidden'
   children: React.ReactNode
 }) => {
+  const oprTemplate : "standard"| "wallet" ="wallet"
   const [fullView, setFullView] = useState<boolean>(
     sidebarStyle == 'default' || sidebarStyle == 'condensed' ? true : false
   )
@@ -53,6 +54,7 @@ const LayoutDecider = ({
   const toast: Function = useInfoMsg()
   const [loading, setLoading] = useState<boolean>(true)
   const [updatedNavData, setUpdatedNavData] = useState<MenuItem[]>([])
+  const [selectedAccessProfileForWallet, setSelectedAccessProfileForWallet] = useState<string[]>([])
   const aKey :string = "CK:TGA:FNGK:BLDC:FNK:DEV:CATK:CT005:AFGK:GSS:AFK:SMX:AFVK:v1:bldc"
   const [rawNavData, setRawNavData] = useState<MenuItem[] | null>(null);
   const navData: MenuItem[] = [
@@ -218,7 +220,8 @@ const LayoutDecider = ({
         for (const screen of newItem.screenDetails) {
           if (screen.static) validScreens.push(screen)
           if (screen.key && !screen.static) {
-            const isValid: boolean = screen?.restrictedAccessProfile?.includes(user) ? false : true
+            const accessProfile = oprTemplate === 'wallet' ? selectedAccessProfileForWallet[0] : user
+            const isValid: boolean = screen?.restrictedAccessProfile?.includes(accessProfile) ? false : true
             if (isValid) validScreens.push(screen)
           }
         }
@@ -334,7 +337,7 @@ const LayoutDecider = ({
         checkAccessProfile(token, rawNavData)
       }
     }
-  }, [rawNavData])
+  }, [rawNavData, selectedAccessProfileForWallet])
 
   ///////////
   /* async function checkAccessProfile(token: string) {
@@ -449,6 +452,8 @@ const LayoutDecider = ({
           navigationStyles={navigationStyles}
           userDetails={userDetails}
           navBarItemsOrder={navBarItemsOrder}
+          selectedAccessProfileForWallet={selectedAccessProfileForWallet}
+          setSelectedAccessProfileForWallet={setSelectedAccessProfileForWallet}
         />
       </div>
       <div className='flex h-[90%] 2xl:h-[95%] flex-1'>
@@ -468,6 +473,8 @@ const LayoutDecider = ({
             appName={appName}
             logo={logo}
             appLogo={appLogo}
+            selectedAccessProfileForWallet={selectedAccessProfileForWallet}
+            setSelectedAccessProfileForWallet={setSelectedAccessProfileForWallet}
           />
         </div>
         <div

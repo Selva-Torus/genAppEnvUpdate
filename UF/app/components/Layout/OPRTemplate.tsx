@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { setCookie } from '../cookieMgment'
 import { AxiosService } from '../axiosService'
 import clsx from 'clsx'
@@ -18,7 +18,8 @@ import axios from 'axios'
 import { useGlobal } from '@/context/GlobalContext'
 import { getPublicEnv } from '@/app/components/public-env'
 import { Dropdown } from '@/components/Dropdown'
-import { findScreenByKey, navData } from '@/lib/navDetails'
+import { findScreenByKey, findScreenByname, navData } from '@/lib/navDetails'
+import decodeToken from '../decodeToken'
 
 interface Role {
     roleCode: string
@@ -81,26 +82,6 @@ interface OrgGroup {
     orgGrpId: string
     srcId: string
     org: Organization[]
-}
-
-const decodeToken = (token?: string | null): Record<string, any> | null => {
-    try {
-        if (!token) return null
-        const payload = token.split('.')[1]
-        if (!payload) return null
-        const base64 = payload.replace(/-/g, '+').replace(/_/g, '/')
-        const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=')
-        const json = decodeURIComponent(
-            atob(padded)
-                .split('')
-                .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-                .join('')
-        )
-        return JSON.parse(json)
-    } catch (error) {
-        console.error('Token decode failed', error)
-        return null
-    }
 }
 
 const buildSelectionFromCombination = (profile: any, combo: any) => {
@@ -521,11 +502,15 @@ const RenderAccessProfileMenu = ({
 const OPRTemplate = ({
     className,
     fullView = true,
-    popupPlacement = 'bottom'
+    popupPlacement = 'bottom',
+    selectedAccessProfileForWallet,
+    setSelectedAccessProfileForWallet
 }: {
     fullView: boolean
     className?: string
     popupPlacement?: string
+    selectedAccessProfileForWallet?: string[]
+    setSelectedAccessProfileForWallet?: React.Dispatch<React.SetStateAction<string[]>>
 }) => {
     const router = useRouter()
     const [isProdOpen, setIsProdOpen] = React.useState(false)
@@ -540,7 +525,7 @@ const OPRTemplate = ({
     const [selectedProd, setSelectedProd] = React.useState<null | any>(null)
     const [selectedRole, setSelectedRole] = React.useState<null | any>(null)
     const [accessProfiles, setAccessProfiles] = React.useState<any[]>([])
-    const [selectedAccessProfile, setSelectedAccessProfile] = React.useState<string[]>([])
+    const pathname = usePathname()
     const { branding } = useTheme()
     const { token } = useGlobal()
     const { brandColor } = branding
@@ -551,15 +536,17 @@ const OPRTemplate = ({
             return '#000'
         }
     }, [brandColor])
+    let landingScreenFromAccembler: string = 'CK:CT005:FNGK:AF:FNK:UF-UFW:CATK:GSS:AFGK:SMX:AFK:transactionProduct:AFVK:v1';
 
     const navigateToWebScreen = (webScreen?: string) => {
+        //for productChange to navigate
         if (!webScreen) return
 
         //landing screen assigned from accessProfile is restricted or not  
         const processMenuItems = findScreenByKey(navData, webScreen)
         if (
             processMenuItems &&
-            !processMenuItems.restrictedAccessProfile.includes(selectedAccessProfile[0])
+            !processMenuItems.restrictedAccessProfile.includes(selectedAccessProfileForWallet?.[0])
         ) {
             const landingScreen = processMenuItems.name.replace(/ /g, '_') +
                 '_' +
@@ -576,7 +563,7 @@ const OPRTemplate = ({
         if (!profile) return
 
         setMatchedAccessProfileData(profile)
-        setSelectedAccessProfile([profile.accessProfile])
+        setSelectedAccessProfileForWallet?.([profile.accessProfile])
         setIsProdOpen(false)
         setIsProfileOpen(false)
 
@@ -597,6 +584,58 @@ const OPRTemplate = ({
 
         if (callApi) {
             await getAccessToken(role, org, subOrg, prod, profile)
+
+            const processMenuItemsbyname = findScreenByname(navData, pathname
+                .replace(/^\//, "")
+                .replace(/_v\d+$/, "")
+                .replace(/_/g, " "))                
+
+            if (
+                processMenuItemsbyname &&
+                processMenuItemsbyname.restrictedAccessProfile.includes(profile.accessProfile)
+            ) {
+                const currentKey = processMenuItemsbyname.key;
+                const landingScreenKey = profile?.landingScreen?.webScreen;
+
+                const getAccessibleLandingScreen = (key: string) => {
+                    const screen = findScreenByKey(navData, key);
+
+                    if (
+                        screen &&
+                        !screen.restrictedAccessProfile.includes(profile.accessProfile)
+                    ) {
+                        return (
+                            screen.name.replace(/ /g, '_') +
+                            '_' +
+                            screen.key.split(':').at(-1)
+                        );
+                    }
+
+                    return null;
+                };
+
+                // Check access-profile landing screen first
+                if (currentKey !== landingScreenKey) {
+                    const landingScreen = getAccessibleLandingScreen(landingScreenKey);
+
+                    if (landingScreen) {
+                        return router.push(landingScreen);
+                    }
+                }
+
+                // Check assembler landing screen next
+                if (currentKey !== landingScreenFromAccembler) {
+                    const landingScreen = getAccessibleLandingScreen(
+                        landingScreenFromAccembler
+                    );
+
+                    if (landingScreen) {
+                        return router.push(landingScreen);
+                    }
+                }
+
+                return router.push('user');
+            }
         }
     }
 
@@ -905,10 +944,10 @@ const OPRTemplate = ({
             </> */}
 
             {fullView ? (
-                <div title={selectedAccessProfile.length ? selectedAccessProfile[0] : "Select Access Profile"} className='w-[8vw]'>
+                <div title={selectedAccessProfileForWallet?.length ? selectedAccessProfileForWallet?.[0] : "Select Access Profile"} className='w-[8vw]'>
                     <Dropdown
                         placeholder='Select Access Profile'
-                        value={selectedAccessProfile[0]}
+                        value={selectedAccessProfileForWallet?.[0]}
                         staticProps={accessProfiles.map(item => item.accessProfile)}
                         onChange={handleAccessProfileChange}
                         className='text-left'
@@ -926,8 +965,8 @@ const OPRTemplate = ({
                         color: brandTextColor
                     }}
                     title={
-                        selectedAccessProfile[0]
-                            ? `Access Profile: \n${selectedAccessProfile[0]}`
+                        selectedAccessProfileForWallet?.[0]
+                            ? `Access Profile: \n${selectedAccessProfileForWallet?.[0]}`
                             : 'Select Access Profile'
                     }
                 >
@@ -959,7 +998,7 @@ const OPRTemplate = ({
             {!fullView && isProfileOpen && (
                 <RenderAccessProfileMenu
                     profiles={accessProfiles.map(item => item.accessProfile)}
-                    selectedProfile={selectedAccessProfile[0]}
+                    selectedProfile={selectedAccessProfileForWallet?.[0]}
                     onSelect={name => handleAccessProfileChange(name)}
                     closeMenu={() => setIsProfileOpen(false)}
                     anchorRef={profileBtnRef}

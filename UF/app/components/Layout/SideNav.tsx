@@ -77,7 +77,9 @@ const SideNav = ({
   navBarItemsOrder: navBarItemsOrderProp,
   logo,
   appLogo,
-  appName
+  appName,
+  selectedAccessProfileForWallet,
+  setSelectedAccessProfileForWallet
 }: {
   navData: MenuStructure
   mode?: 'fluid' | 'closed' | 'detached'
@@ -97,8 +99,10 @@ const SideNav = ({
   logo?: string
   appLogo?: string
   appName: string
+  selectedAccessProfileForWallet?: string[]
+  setSelectedAccessProfileForWallet?: React.Dispatch<React.SetStateAction<string[]>>
 }) => {
-  const oprTemplate = 'wallet'
+  const oprTemplate : "standard"| "wallet" ="wallet"
   const router = useRouter()
   const tp_ps = getCookie('tp_ps')
   const { token } = useGlobal()
@@ -526,6 +530,8 @@ const SideNav = ({
           fullView={fullView && !isCompact}
           popupPlacement='bottom-start'
           className='flex-col justify-start content-start gap-2 pb-2 px-[unset] 2xl:px-4 [&>*]:h-auto [&>*]:flex-none'
+          selectedAccessProfileForWallet={selectedAccessProfileForWallet}
+          setSelectedAccessProfileForWallet={setSelectedAccessProfileForWallet}
         /> :
         <OPRTopNavSelector
           selectedAccessProfile={selectedAccessProfile}
