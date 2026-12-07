@@ -851,7 +851,7 @@ const TopNav = ({
           <hr className={twMerge('mt-1 w-full border', borderColor)} />
 
           <div className='flex flex-col gap-2 pt-2'>
-            {pathname !== '/select-context' && (
+            {pathname !== '/select-context' && oprTemplate !== "wallet" && (
               <div
                 onClick={() => router.push('/select-context')}
                 className='flex cursor-pointer items-center gap-2'

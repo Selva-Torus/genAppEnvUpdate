@@ -557,6 +557,7 @@ const SideNav = ({
           fullView={fullView}
           userDetails={userDetails}
           selectedAccessProfile={selectedAccessProfile}
+          oprTemplate={oprTemplate}
         />
       ) : (
         <PartialViewAvatar
@@ -565,6 +566,7 @@ const SideNav = ({
           user={user}
           fullView={fullView}
           userDetails={userDetails}
+          oprTemplate={oprTemplate}
         />
       )}
     </div>
@@ -662,7 +664,8 @@ const FullViewAvatar = ({
   brandColor,
   fullView,
   userDetails,
-  selectedAccessProfile
+  selectedAccessProfile,
+  oprTemplate
 }: {
   fullView: boolean
   logout: () => void
@@ -670,6 +673,7 @@ const FullViewAvatar = ({
   brandColor: string
   userDetails: any
   selectedAccessProfile: string
+  oprTemplate: "standard" | "wallet"
 }) => {
   const router = useRouter()
   const [isPopoverOpen, setIsPopoverOpen] = useState(false)
@@ -804,7 +808,7 @@ const FullViewAvatar = ({
             <hr className={twMerge('mt-1 w-full border', borderColor)} />
 
             <div className='flex flex-col gap-2 pt-2'>
-              {pathname !== '/select-context' && (
+              {pathname !== '/select-context' && oprTemplate !== "wallet" && (
                 <div
                   onClick={() => router.push('/select-context')}
                   className='flex cursor-pointer items-center gap-2'
@@ -861,13 +865,15 @@ const PartialViewAvatar = ({
   user,
   brandColor,
   fullView,
-  userDetails
+  userDetails,
+  oprTemplate
 }: {
   fullView: boolean
   logout: () => void
   user: string
   brandColor: string
   userDetails: any
+  oprTemplate: "standard" | "wallet"
 }) => {
   const router = useRouter()
   const tp_ps = getCookie('tp_ps')
@@ -995,7 +1001,7 @@ const PartialViewAvatar = ({
             <hr className={twMerge('mt-1 w-full border', borderColor)} />
 
             <div className='flex flex-col gap-2 pt-2'>
-              {pathname !== '/select-context' && (
+              {pathname !== '/select-context' && oprTemplate !== "wallet" && (
                 <div
                   onClick={() => router.push('/select-context')}
                   className='flex cursor-pointer items-center gap-2'
